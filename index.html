@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Minha Saúde — Guia de Saúde e Emergência</title>
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --bg: #f4f7f8;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --open: #15803d;
+      --open-bg: #dcfce7;
+      --warn: #b45309;
+      --warn-bg: #fef3c7;
+      --closed: #b91c1c;
+      --closed-bg: #fee2e2;
+      --h24: #1d4ed8;
+      --h24-bg: #dbeafe;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 40px; }
+    header {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fff;
+      padding: 18px 16px;
+    }
+    header h1 { font-size: 1.35rem; margin-bottom: 4px; }
+    header p { font-size: 0.9rem; opacity: 0.92; }
+    .container { max-width: 960px; margin: 0 auto; padding: 14px; }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+    .filters-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    label { display: block; font-size: 0.8rem; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+    select, input {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      background: #fff;
+    }
+    .actions-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    button {
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    .btn-gps { background: var(--primary); color: #fff; }
+    .btn-call { background: #16a34a; color: #fff; text-decoration: none; display: inline-block; padding: 8px 12px; border-radius: 8px; font-size: 0.85rem; font-weight: 600; }
+    .toggle-open { display: flex; align-items: center; gap: 8px; font-size: 0.9rem; font-weight: 600; cursor: pointer; }
+    .tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 14px; }
+    .tab-btn { background: #e2e8f0; color: var(--text); white-space: nowrap; }
+    .tab-btn.active { background: var(--primary); color: #fff; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 10px;
+    }
+    .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap; }
+    .badge { padding: 4px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; }
+    .b-open { background: var(--open-bg); color: var(--open); }
+    .b-warn { background: var(--warn-bg); color: var(--warn); }
+    .b-closed { background: var(--closed-bg); color: var(--closed); }
+    .b-24h { background: var(--h24-bg); color: var(--h24); }
+    .meta { font-size: 0.88rem; color: var(--muted); margin-top: 6px; line-height: 1.45; }
+    .card-actions { margin-top: 10px; display: flex; gap: 8px; flex-wrap: wrap; }
+    .emerg-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
+    .emerg-box { border: 1px solid var(--border); border-radius: 10px; padding: 12px; background: #fff; }
+    .emerg-num { font-size: 1.35rem; font-weight: 800; color: var(--primary-dark); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container" style="padding:0;">
+      <h1>Minha Saúde</h1>
+      <p>Médicos, dentistas, hospitais, planos de saúde e emergência em qualquer cidade do Brasil</p>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="panel">
+      <div class="filters-grid">
+        <div>
+          <label for="ufSelect">Estado (UF)</label>
+          <select id="ufSelect"><option value="">Carregando estados...</option></select>
+        </div>
+        <div>
+          <label for="cidadeSelect">Cidade</label>
+          <select id="cidadeSelect"><option value="">Escolha o estado primeiro</option></select>
+        </div>
+        <div>
+          <label for="planoFiltro">Plano ou Atendimento</label>
+          <select id="planoFiltro">
+            <option value="TODOS">Todos (Plano, Particular ou SUS)</option>
+            <option value="GEAP">GEAP</option>
+            <option value="Unimed">Unimed</option>
+            <option value="Bradesco Saúde">Bradesco Saúde</option>
+            <option value="Amil">Amil</option>
+            <option value="PARTICULAR">Particular (Pago na hora)</option>
+            <option value="SUS">SUS (Público gratuito)</option>
+          </select>
+        </div>
+        <div>
+          <label for="buscaTexto">Especialidade ou Nome</label>
+          <input id="buscaTexto" type="text" placeholder="Ex: Pediatra, Dentista, UPA..." />
+        </div>
+      </div>
+
+      <div class="actions-row">
+        <button class="btn-gps" id="btnGps" type="button">Usar minha localização (GPS)</button>
+        <label class="toggle-open">
+          <input type="checkbox" id="somenteAbertos" />
+          Mostrar somente quem está atendendo agora
+        </label>
+        <span id="statusLocal" class="meta" style="margin:0;"></span>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="servicos" type="button">Médicos, Dentistas e Hospitais</button>
+      <button class="tab-btn" data-tab="planos" type="button">Planos na Cidade</button>
+      <button class="tab-btn" data-tab="emergencia" type="button">Emergência e Rede de Apoio</button>
+    </div>
+
+    <div id="conteudo"></div>
+  </div>
+
+  <script>
+    const LOCAIS_EXEMPLO = [
+      {
+        nome: "Pronto-Socorro 24h Zona Sul",
+        tipo: "Hospital Público (SUS)",
+        especialidade: "Urgência e Emergência 24h",
+        cidade: "Manaus",
+        uf: "AM",
+        endereco: "Av. Exemplo, 100 - Manaus/AM",
+        telefone: "192",
+        atendimento: ["SUS"],
+        plantao24h: true,
+        abreMin: 0,
+        fechaMin: 1440
+      },
+      {
+        nome: "Clínica e Odonto Rio Negro",
+        tipo: "Clínica Médica e Odontológica",
+        especialidade: "Clínico Geral, Pediatria e Dentista Urgência",
+        cidade: "Manaus",
+        uf: "AM",
+        endereco: "Rua Central, 250 - Manaus/AM",
+        telefone: "92999990000",
+        atendimento: ["GEAP", "Unimed", "PARTICULAR"],
+        plantao24h: false,
+        abreMin: 8 * 60,
+        fechaMin: 19 * 60
+      },
+      {
+        nome: "Hospital São Lucas Particular",
+        tipo: "Hospital Privado",
+        especialidade: "Pronto Atendimento, Cardiologia e Clínica",
+        cidade: "Fortaleza",
+        uf: "CE",
+        endereco: "Av. Beira Mar, 500 - Fortaleza/CE",
+        telefone: "85988880000",
+        atendimento: ["GEAP", "Bradesco Saúde", "Amil", "PARTICULAR"],
+        plantao24h: true,
+        abreMin: 0,
+        fechaMin: 1440
+      }
+    ];
+
+    const EMERGENCIAS_NACIONAIS = [
+      { num: "192", nome: "SAMU", desc: "Ambulância e urgência médica" },
+      { num: "190", nome: "Polícia Militar", desc: "Emergência policial" },
+      { num: "193", nome: "Corpo de Bombeiros", desc: "Resgate, acidentes e incêndios" },
+      { num: "191", nome: "Polícia Rodoviária Federal", desc: "Emergências nas rodovias federais" },
+      { num: "188", nome: "CVV", desc: "Apoio emocional e prevenção ao suicídio (24h)" },
+      { num: "180", nome: "Central da Mulher", desc: "Atendimento e orientação 24h" },
+      { num: "100", nome: "Direitos Humanos", desc: "Criança, idoso e pessoa com deficiência" },
+      { num: "136", nome: "Disque Saúde", desc: "Informações e serviços do SUS" }
+    ];
+
+    const APOIO_LOCAL = [
+      { cidade: "Manaus", uf: "AM", entidade: "APAE Manaus", area: "Deficiência intelectual e autismo", fone: "9232145000" },
+      { cidade: "Fortaleza", uf: "CE", entidade: "APAE Fortaleza", area: "Apoio à pessoa com deficiência e TEA", fone: "8532721000" },
+      { cidade: "Recife", uf: "PE", entidade: "APAE Recife", area: "Reabilitação e apoio familiar", fone: "8132270000" }
+    ];
+
+    let abaAtual = "servicos";
+    const ufSelect = document.getElementById("ufSelect");
+    const cidadeSelect = document.getElementById("cidadeSelect");
+
+    function statusFuncionamento(item) {
+      if (item.plantao24h) {
+        return { texto: "PLANTÃO 24H", classe: "b-24h", aberta: true };
+      }
+      const agora = new Date();
+      const minAtual = agora.getHours() * 60 + agora.getMinutes();
+      if (minAtual >= item.abreMin && minAtual < item.fechaMin) {
+        const restam = item.fechaMin - minAtual;
+        if (restam <= 45) {
+          return { texto: `FECHA EM ${restam} MIN`, classe: "b-warn", aberta: true };
+        }
+        return { texto: "ABERTO AGORA", classe: "b-open", aberta: true };
+      }
+      return { texto: "FECHADO AGORA", classe: "b-closed", aberta: false };
+    }
+
+    function formatarHora(min) {
+      const h = String(Math.floor(min / 60)).padStart(2, "0");
+      const m = String(min % 60).padStart(2, "0");
+      return `${h}:${m}`;
+    }
+
+    async function carregarEstados() {
+      try {
+        const res = await fetch("https://servicodados.ibge.gov.br/api/v1/localidades/estados?orderBy=nome");
+        const estados = await res.json();
+        ufSelect.innerHTML = `<option value="">Todos os estados</option>` +
+          estados.map(e => `<option value="${e.sigla}">${e.sigla} - ${e.nome}</option>`).join("");
+      } catch {
+        ufSelect.innerHTML = `<option value="">Todos os estados</option><option value="AM">AM</option><option value="CE">CE</option><option value="PE">PE</option>`;
+      }
+    }
+
+    async function carregarCidades(uf) {
+      if (!uf) {
+        cidadeSelect.innerHTML = `<option value="">Todas as cidades</option>`;
+        return;
+      }
+      cidadeSelect.innerHTML = `<option value="">Carregando...</option>`;
+      try {
+        const res = await fetch(`https://servicodados.ibge.gov.br/api/v1/localidades/estados/${uf}/municipios?orderBy=nome`);
+        const cidades = await res.json();
+        cidadeSelect.innerHTML = `<option value="">Todas as cidades de ${uf}</option>` +
+          cidades.map(c => `<option value="${c.nome}">${c.nome}</option>`).join("");
+      } catch {
+        cidadeSelect.innerHTML = `<option value="">Todas as cidades</option>`;
+      }
+    }
+
+    function render() {
+      const div = document.getElementById("conteudo");
+      const uf = ufSelect.value;
+      const cidade = cidadeSelect.value.toLowerCase();
+      const plano = document.getElementById("planoFiltro").value;
+      const texto = document.getElementById("buscaTexto").value.trim().toLowerCase();
+      const soAbertos = document.getElementById("somenteAbertos").checked;
+
+      if (abaAtual === "emergencia") {
+        const locaisApoio = APOIO_LOCAL.filter(a => (!uf || a.uf === uf) && (!cidade || a.cidade.toLowerCase() === cidade));
+        div.innerHTML = `
+          <div class="panel">
+            <h2 style="font-size:1.05rem; margin-bottom:10px;">Números Nacionais de Emergência (1 toque)</h2>
+            <div class="emerg-grid">
+              ${EMERGENCIAS_NACIONAIS.map(e => `
+                <div class="emerg-box">
+                  <div class="emerg-num">${e.num}</div>
+                  <strong>${e.nome}</strong>
+                  <div class="meta">${e.desc}</div>
+                  <div class="card-actions"><a class="btn-call" href="tel:${e.num}">Ligar ${e.num}</a></div>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+          <div class="panel">
+            <h2 style="font-size:1.05rem; margin-bottom:8px;">Rede Local de Apoio (APAEs, Autismo, Saúde Mental)</h2>
+            ${locaisApoio.length ? locaisApoio.map(a => `
+              <div class="card">
+                <strong>${a.entidade}</strong> (${a.cidade}/${a.uf})
+                <div class="meta">${a.area}</div>
+                <div class="card-actions"><a class="btn-call" href="tel:${a.fone}">Ligar</a></div>
+              </div>
+            `).join("") : `<p class="meta">Selecione uma cidade ou estado para ver entidades locais cadastradas (APAEs, CAPS, apoio a autistas). Os números nacionais acima funcionam em todo o país.</p>`}
+          </div>
+        `;
+        return;
+      }
+
+      if (abaAtual === "planos") {
+        const planosEncontrados = new Set();
+        LOCAIS_EXEMPLO.forEach(item => {
+          if ((!uf || item.uf === uf) && (!cidade || item.cidade.toLowerCase() === cidade)) {
+            item.atendimento.forEach(p => planosEncontrados.add(p));
+          }
+        });
+        const lista = Array.from(planosEncontrados);
+        div.innerHTML = `
+          <div class="panel">
+            <h2 style="font-size:1.05rem; margin-bottom:8px;">Planos e Formas de Atendimento na Localidade</h2>
+            <p class="meta" style="margin-bottom:10px;">Base inicial de demonstração (em breve conectada ao Supabase e dados oficiais):</p>
+            ${lista.length ? lista.map(p => `<div class="card"><strong>${p}</strong><div class="meta">Disponível nos registros desta região.</div></div>`).join("") : `<p class="meta">Nenhum registro de exemplo nesta cidade ainda. Use o filtro de estado/cidade ou mude para a aba de Emergência.</p>`}
+          </div>
+        `;
+        return;
+      }
+
+      const filtrados = LOCAIS_EXEMPLO.filter(item => {
+        const st = statusFuncionamento(item);
+        if (uf && item.uf !== uf) return false;
+        if (cidade && item.cidade.toLowerCase() !== cidade) return false;
+        if (plano !== "TODOS" && !item.atendimento.includes(plano)) return false;
+        if (soAbertos && !st.aberta) return false;
+        if (texto) {
+          const alvo = `${item.nome} ${item.especialidade} ${item.tipo}`.toLowerCase();
+          if (!alvo.includes(texto)) return false;
+        }
+        return true;
+      });
+
+      if (!filtrados.length) {
+        div.innerHTML = `<div class="panel"><p class="meta">Nenhum local encontrado com esses filtros nos dados iniciais. Tente limpar o filtro de cidade ou marcar "Todos os estados".</p></div>`;
+        return;
+      }
+
+      div.innerHTML = filtrados.map(item => {
+        const st = statusFuncionamento(item);
+        const horarioTexto = item.plantao24h ? "Atendimento 24 horas" : `Hoje: ${formatarHora(item.abreMin)} às ${formatarHora(item.fechaMin)}`;
+        const rotaUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(item.nome + " " + item.endereco)}`;
+        return `
+          <div class="card">
+            <div class="card-top">
+              <div>
+                <strong>${item.nome}</strong>
+                <div class="meta">${item.tipo} • ${item.especialidade}</div>
+              </div>
+              <span class="badge ${st.classe}">${st.texto}</span>
+            </div>
+            <div class="meta">
+              ${item.endereco} (${item.cidade}/${item.uf})<br/>
+              <strong>Horário:</strong> ${horarioTexto} • <strong>Aceita:</strong> ${item.atendimento.join(", ")}
+            </div>
+            <div class="card-actions">
+              <a class="btn-call" href="tel:${item.telefone}">Ligar / Contato</a>
+              <a class="btn-call" style="background:#0284c7;" target="_blank" rel="noopener" href="${rotaUrl}">Ver no Mapa</a>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    document.getElementById("btnGps").addEventListener("click", () => {
+      const statusEl = document.getElementById("statusLocal");
+      if (!navigator.geolocation) {
+        statusEl.textContent = "GPS não suportado neste navegador.";
+        return;
+      }
+      statusEl.textContent = "Buscando sua localização...";
+      navigator.geolocation.getCurrentPosition(
+        async (pos) => {
+          const { latitude, longitude } = pos.coords;
+          statusEl.textContent = `GPS ativo (${latitude.toFixed(3)}, ${longitude.toFixed(3)})`;
+          try {
+            const r = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${latitude}&lon=${longitude}`);
+            const data = await r.json();
+            const addr = data.address || {};
+            const cidadeDetectada = addr.city || addr.town || addr.municipality || "";
+            if (cidadeDetectada) {
+              document.getElementById("buscaTexto").value = cidadeDetectada;
+              statusEl.textContent = `Você está em: ${cidadeDetectada}`;
+            }
+          } catch {}
+          render();
+        },
+        () => {
+          statusEl.textContent = "Permissão de GPS negada ou indisponível.";
+        }
+      );
+    });
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        abaAtual = btn.dataset.tab;
+        render();
+      });
+    });
+
+    ufSelect.addEventListener("change", async () => {
+      await carregarCidades(ufSelect.value);
+      render();
+    });
+    cidadeSelect.addEventListener("change", render);
+    document.getElementById("planoFiltro").addEventListener("change", render);
+    document.getElementById("buscaTexto").addEventListener("input", render);
+    document.getElementById("somenteAbertos").addEventListener("change", render);
+
+    carregarEstados().then(render);
+  </script>
+</body>
+</html>
