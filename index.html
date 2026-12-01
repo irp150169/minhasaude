@@ -104,9 +104,10 @@
           <label for="ufSelect">Estado (UF)</label>
           <select id="ufSelect"><option value="">Carregando estados...</option></select>
         </div>
-        <div>
-          <label for="cidadeSelect">Cidade</label>
-          <select id="cidadeSelect"><option value="">Escolha o estado primeiro</option></select>
+        <div style="position:relative;">
+          <label for="cidadeInput">Cidade (digite para buscar)</label>
+          <input id="cidadeInput" type="text" autocomplete="off" placeholder="Digite o nome da cidade..." />
+          <div id="cidadeSugestoes" style="display:none; position:absolute; top:100%; left:0; right:0; background:#fff; border:1.5px solid #0284c7; border-radius:10px; max-height:210px; overflow-y:auto; z-index:30; box-shadow:0 6px 18px rgba(15,23,42,0.14); margin-top:4px;"></div>
         </div>
         <div>
           <label for="planoFiltro">Plano ou Atendimento</label>
@@ -216,7 +217,10 @@
 
     let abaAtual = "servicos";
     const ufSelect = document.getElementById("ufSelect");
-    const cidadeSelect = document.getElementById("cidadeSelect");
+   let todasCidades = [];
+    let cidadeSelecionada = "";
+    const cidadeInput = document.getElementById("cidadeInput");
+    const cidadeSugestoes = document.getElementById("cidadeSugestoes");
 
     function statusFuncionamento(item) {
       if (item.plantao24h) {
@@ -252,25 +256,32 @@
     }
 
     async function carregarCidades(uf) {
-      if (!uf) {
-        cidadeSelect.innerHTML = `<option value="">Todas as cidades</option>`;
-        return;
-      }
-      cidadeSelect.innerHTML = `<option value="">Carregando...</option>`;
+      cidadeSelecionada = "";
+      cidadeInput.value = "";
+      cidadeSugestoes.style.display = "none";
       try {
-        const res = await fetch(`https://servicodados.ibge.gov.br/api/v1/localidades/estados/${uf}/municipios?orderBy=nome`);
+        const url = uf
+          ? `https://servicodados.ibge.gov.br/api/v1/localidades/estados/${uf}/municipios?orderBy=nome`
+          : `https://servicodados.ibge.gov.br/api/v1/localidades/municipios?orderBy=nome`;
+        const res = await fetch(url);
         const cidades = await res.json();
-        cidadeSelect.innerHTML = `<option value="">Todas as cidades de ${uf}</option>` +
-          cidades.map(c => `<option value="${c.nome}">${c.nome}</option>`).join("");
+        todasCidades = cidades.map(c => ({
+          nome: c.nome,
+          uf: c.uf?.sigla || c.microrregiao?.mesorregiao?.UF?.sigla || uf || ""
+        }));
       } catch {
-        cidadeSelect.innerHTML = `<option value="">Todas as cidades</option>`;
+        todasCidades = [
+          { nome: "Manaus", uf: "AM" },
+          { nome: "Fortaleza", uf: "CE" },
+          { nome: "Recife", uf: "PE" }
+        ];
       }
     }
 
     function render() {
       const div = document.getElementById("conteudo");
       const uf = ufSelect.value;
-      const cidade = cidadeSelect.value.toLowerCase();
+      const cidade = (cidadeSelecionada || cidadeInput.value.split(" - ")[0]).trim().toLowerCase();
       const plano = document.getElementById("planoFiltro").value;
       const texto = document.getElementById("buscaTexto").value.trim().toLowerCase();
       const soAbertos = document.getElementById("somenteAbertos").checked;
@@ -409,7 +420,16 @@
       await carregarCidades(ufSelect.value);
       render();
     });
-    cidadeSelect.addEventListener("change", render);
+    cidadeInput.addEventListener("input", () => {
+      cidadeSelecionada = "";
+      mostrarSugestoesCidade();
+      render();
+    });
+    document.addEventListener("click", (e) => {
+      if (!e.target.closest("#cidadeInput") && !e.target.closest("#cidadeSugestoes")) {
+        cidadeSugestoes.style.display = "none";
+      }
+    });
     document.getElementById("planoFiltro").addEventListener("change", render);
     document.getElementById("buscaTexto").addEventListener("input", render);
     document.getElementById("somenteAbertos").addEventListener("change", render);
