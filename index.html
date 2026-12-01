@@ -309,10 +309,9 @@
         return;
       }
 
-      const comecaCom = todasCidades.filter(c => normalizarTexto(c.nome).startsWith(termo));
-      const contemNoMeio = todasCidades.filter(c => !normalizarTexto(c.nome).startsWith(termo) && normalizarTexto(c.nome).includes(termo));
-      const matches = [...comecaCom, ...contemNoMeio].slice(0, 25);
-
+      const matches = todasCidades
+        .filter(c => normalizarTexto(c.nome).startsWith(termo))
+        .slice(0, 25);
       if (!matches.length) {
         cidadeSugestoes.innerHTML = `<div style="padding:10px 12px; color:#475569; font-size:0.9rem;">Nenhuma cidade encontrada</div>`;
         cidadeSugestoes.style.display = "block";
