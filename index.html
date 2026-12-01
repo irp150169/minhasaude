@@ -4,6 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Minha Saúde — Guia de Saúde e Emergência</title>
+
+  <!-- =====================================================================
+       BLOCO 1: ESTILOS E APARÊNCIA (CSS)
+       ===================================================================== -->
   <style>
     :root {
       --primary: #0f766e;
@@ -87,9 +91,14 @@
     .emerg-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
     .emerg-box { border: 1px solid var(--border); border-radius: 10px; padding: 12px; background: #fff; }
     .emerg-num { font-size: 1.35rem; font-weight: 800; color: var(--primary-dark); }
+    .sug-cidade:hover { background: #f0f9ff; }
   </style>
 </head>
 <body>
+
+  <!-- =====================================================================
+       BLOCO 2: CABEÇALHO, FILTROS E ABAS (HTML)
+       ===================================================================== -->
   <header>
     <div class="container" style="padding:0;">
       <h1>Minha Saúde</h1>
@@ -111,7 +120,7 @@
         </div>
         <div>
           <label for="planoFiltro">Plano ou Atendimento</label>
-        <select id="planoFiltro">
+          <select id="planoFiltro">
             <option value="TODOS">Todos (Plano, Particular ou SUS)</option>
             <option value="GEAP">GEAP</option>
             <option value="Unimed">Unimed (Sistema Unimed)</option>
@@ -156,6 +165,9 @@
   </div>
 
   <script>
+    /* =====================================================================
+       BLOCO 3: DADOS INICIAIS E ESTADO GLOBAL
+       ===================================================================== */
     const LOCAIS_EXEMPLO = [
       {
         nome: "Pronto-Socorro 24h Zona Sul",
@@ -217,11 +229,14 @@
 
     let abaAtual = "servicos";
     const ufSelect = document.getElementById("ufSelect");
-   let todasCidades = [];
+    let todasCidades = [];
     let cidadeSelecionada = "";
     const cidadeInput = document.getElementById("cidadeInput");
     const cidadeSugestoes = document.getElementById("cidadeSugestoes");
 
+    /* =====================================================================
+       BLOCO 4: HORÁRIOS E UTILITÁRIOS
+       ===================================================================== */
     function statusFuncionamento(item) {
       if (item.plantao24h) {
         return { texto: "PLANTÃO 24H", classe: "b-24h", aberta: true };
@@ -244,6 +259,13 @@
       return `${h}:${m}`;
     }
 
+    function normalizarTexto(str) {
+      return String(str || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+    }
+
+    /* =====================================================================
+       BLOCO 5: BUSCA DE CIDADES (IBGE + SUGESTÕES AO DIGITAR)
+       ===================================================================== */
     async function carregarEstados() {
       try {
         const res = await fetch("https://servicodados.ibge.gov.br/api/v1/localidades/estados?orderBy=nome");
@@ -278,16 +300,58 @@
       }
     }
 
+    function mostrarSugestoesCidade() {
+      const termo = normalizarTexto(cidadeInput.value);
+      if (!termo) {
+        cidadeSelecionada = "";
+        cidadeSugestoes.style.display = "none";
+        render();
+        return;
+      }
+
+      const matches = todasCidades
+        .filter(c => normalizarTexto(c.nome).includes(termo))
+        .slice(0, 25);
+
+      if (!matches.length) {
+        cidadeSugestoes.innerHTML = `<div style="padding:10px 12px; color:#475569; font-size:0.9rem;">Nenhuma cidade encontrada</div>`;
+        cidadeSugestoes.style.display = "block";
+        return;
+      }
+
+      cidadeSugestoes.innerHTML = matches.map(c => `
+        <div class="sug-cidade" data-nome="${c.nome}" data-uf="${c.uf}" style="padding:10px 12px; cursor:pointer; border-bottom:1px solid #f1f5f9; font-size:0.92rem;">
+          <strong>${c.nome}</strong> <span style="color:#475569;">${c.uf ? `(${c.uf})` : ""}</span>
+        </div>
+      `).join("");
+      cidadeSugestoes.style.display = "block";
+
+      document.querySelectorAll(".sug-cidade").forEach(el => {
+        el.addEventListener("click", () => {
+          cidadeSelecionada = el.dataset.nome;
+          cidadeInput.value = el.dataset.uf ? `${el.dataset.nome} - ${el.dataset.uf}` : el.dataset.nome;
+          if (!ufSelect.value && el.dataset.uf) {
+            ufSelect.value = el.dataset.uf;
+          }
+          cidadeSugestoes.style.display = "none";
+          render();
+        });
+      });
+    }
+
+    /* =====================================================================
+       BLOCO 6: RENDERIZAÇÃO DAS ABAS E RESULTADOS
+       ===================================================================== */
     function render() {
       const div = document.getElementById("conteudo");
       const uf = ufSelect.value;
-      const cidade = (cidadeSelecionada || cidadeInput.value.split(" - ")[0]).trim().toLowerCase();
+      const cidade = normalizarTexto(cidadeSelecionada || cidadeInput.value.split(" - ")[0]);
       const plano = document.getElementById("planoFiltro").value;
-      const texto = document.getElementById("buscaTexto").value.trim().toLowerCase();
+      const texto = normalizarTexto(document.getElementById("buscaTexto").value);
       const soAbertos = document.getElementById("somenteAbertos").checked;
 
       if (abaAtual === "emergencia") {
-        const locaisApoio = APOIO_LOCAL.filter(a => (!uf || a.uf === uf) && (!cidade || a.cidade.toLowerCase() === cidade));
+        const locaisApoio = APOIO_LOCAL.filter(a => (!uf || a.uf === uf) && (!cidade || normalizarTexto(a.cidade) === cidade));
         div.innerHTML = `
           <div class="panel">
             <h2 style="font-size:1.05rem; margin-bottom:10px;">Números Nacionais de Emergência (1 toque)</h2>
@@ -319,7 +383,7 @@
       if (abaAtual === "planos") {
         const planosEncontrados = new Set();
         LOCAIS_EXEMPLO.forEach(item => {
-          if ((!uf || item.uf === uf) && (!cidade || item.cidade.toLowerCase() === cidade)) {
+          if ((!uf || item.uf === uf) && (!cidade || normalizarTexto(item.cidade) === cidade)) {
             item.atendimento.forEach(p => planosEncontrados.add(p));
           }
         });
@@ -337,11 +401,11 @@
       const filtrados = LOCAIS_EXEMPLO.filter(item => {
         const st = statusFuncionamento(item);
         if (uf && item.uf !== uf) return false;
-        if (cidade && item.cidade.toLowerCase() !== cidade) return false;
+        if (cidade && normalizarTexto(item.cidade) !== cidade) return false;
         if (plano !== "TODOS" && !item.atendimento.includes(plano)) return false;
         if (soAbertos && !st.aberta) return false;
         if (texto) {
-          const alvo = `${item.nome} ${item.especialidade} ${item.tipo}`.toLowerCase();
+          const alvo = normalizarTexto(`${item.nome} ${item.especialidade} ${item.tipo}`);
           if (!alvo.includes(texto)) return false;
         }
         return true;
@@ -378,6 +442,9 @@
       }).join("");
     }
 
+    /* =====================================================================
+       BLOCO 7: EVENTOS E INICIALIZAÇÃO
+       ===================================================================== */
     document.getElementById("btnGps").addEventListener("click", () => {
       const statusEl = document.getElementById("statusLocal");
       if (!navigator.geolocation) {
@@ -434,7 +501,7 @@
     document.getElementById("buscaTexto").addEventListener("input", render);
     document.getElementById("somenteAbertos").addEventListener("change", render);
 
-    carregarEstados().then(render);
+    Promise.all([carregarEstados(), carregarCidades("")]).then(render);
   </script>
 </body>
 </html>
