@@ -2,97 +2,207 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Minha Saúde — Guia Médico, Hospitais e Emergência</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Minha Saúde — App</title>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <!-- =====================================================================
+       BLOCO 1: ESTILOS E APARÊNCIA (CSS)
+       ===================================================================== -->
   <style>
     :root {
       --primary: #0d9488;
       --primary-dark: #0f766e;
       --primary-soft: #ccfbf1;
-      --accent: #0284c7;
+      --publico: #0369a1;
+      --publico-soft: #e0f2fe;
+      --privado: #0f766e;
+      --privado-soft: #ccfbf1;
       --danger: #dc2626;
       --danger-soft: #fee2e2;
-      --bg: #f1f5f9;
+      --bg-outer: #cbd5e1;
+      --bg-app: #f1f5f9;
       --card: #ffffff;
       --text: #0f172a;
       --muted: #64748b;
       --border: #e2e8f0;
-      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
-    body { background: var(--bg); color: var(--text); padding-bottom: 50px; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
 
-    /* TOPO APP */
-    .topbar {
-      background: linear-gradient(135deg, #0f766e 0%, #0d9488 60%, #0284c7 100%);
+    body {
+      background: var(--bg-outer);
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 480px;
+      min-height: 100vh;
+      background: var(--bg-app);
+      position: relative;
+      padding-bottom: 88px;
+      box-shadow: 0 0 35px rgba(15, 23, 42, 0.22);
+      display: flex;
+      flex-direction: column;
+    }
+
+    button, a.btn-link, .cat-tile {
+      transition: transform 0.12s ease, background-color 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+    button:active, a.btn-link:active, .cat-tile:active {
+      transform: scale(0.96);
+    }
+
+    .onboarding-screen {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 24px 18px;
+      background: linear-gradient(160deg, #0f766e 0%, #0d9488 55%, #0284c7 100%);
       color: #fff;
-      padding: 18px 16px 26px 16px;
-      border-bottom-left-radius: 22px;
-      border-bottom-right-radius: 22px;
-      box-shadow: 0 6px 20px rgba(13, 148, 136, 0.25);
     }
-    .topbar-inner {
-      max-width: 960px;
-      margin: 0 auto;
+    .onboarding-box {
+      background: #ffffff;
+      color: var(--text);
+      border-radius: 24px;
+      padding: 22px 18px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25);
+    }
+    .onboarding-logo {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+    .onboarding-logo h1 {
+      font-size: 1.7rem;
+      font-weight: 900;
+    }
+    .onboarding-logo p {
+      font-size: 0.92rem;
+      opacity: 0.94;
+      margin-top: 4px;
+    }
+
+    .app-header {
+      background: linear-gradient(135deg, #0f766e 0%, #0d9488 100%);
+      color: #fff;
+      padding: 18px 16px 22px 16px;
+      border-bottom-left-radius: 24px;
+      border-bottom-right-radius: 24px;
+      box-shadow: 0 4px 14px rgba(15, 118, 110, 0.22);
+    }
+    .header-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
+      gap: 10px;
     }
-    .brand h1 { font-size: 1.45rem; font-weight: 800; letter-spacing: -0.3px; }
-    .brand p { font-size: 0.85rem; opacity: 0.92; margin-top: 2px; }
-    .top-actions { display: flex; gap: 8px; flex-wrap: wrap; }
-
-    .btn-top {
-      border: none;
-      border-radius: 999px;
-      padding: 9px 15px;
+    .app-title {
+      font-size: 1.35rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .app-sub {
       font-size: 0.85rem;
-      font-weight: 700;
+      opacity: 0.94;
+      margin-top: 3px;
+    }
+    .btn-gps-mini {
+      background: rgba(255, 255, 255, 0.2);
+      color: #fff;
+      border: 1.5px solid rgba(255, 255, 255, 0.45);
+      border-radius: 999px;
+      padding: 9px 14px;
+      font-size: 0.84rem;
+      font-weight: 800;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      transition: transform 0.12s ease;
+      white-space: nowrap;
     }
-    .btn-top:active { transform: scale(0.97); }
-    .btn-sos { background: #dc2626; color: #fff; box-shadow: 0 3px 10px rgba(220, 38, 38, 0.35); }
-    .btn-user { background: rgba(255,255,255,0.18); color: #fff; border: 1px solid rgba(255,255,255,0.35); }
 
-    .container { max-width: 960px; margin: -14px auto 0 auto; padding: 0 14px; }
-
-    /* PAINEL DE BUSCA */
-    .search-box {
-      background: var(--card);
-      border-radius: 18px;
-      padding: 16px;
-      box-shadow: var(--shadow);
-      border: 1px solid var(--border);
-      margin-bottom: 16px;
+    .app-content {
+      padding: 14px;
+      flex: 1;
     }
-    .grid-fields {
+
+    .segment-tabs {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-      gap: 12px;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: #e2e8f0;
+      padding: 6px;
+      border-radius: 18px;
+      margin-bottom: 14px;
+    }
+    .seg-btn {
+      border: none;
+      border-radius: 14px;
+      padding: 12px 8px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      cursor: pointer;
+      background: transparent;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+    .seg-icon { font-size: 1.35rem; line-height: 1; }
+    .seg-btn.active-publico {
+      background: var(--publico);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(3, 105, 161, 0.32);
+    }
+    .seg-btn.active-privado {
+      background: var(--privado);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(15, 118, 110, 0.32);
+    }
+
+    .filter-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 14px;
+      margin-bottom: 14px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+    }
+    .row-2 {
+      display: grid;
+      grid-template-columns: 92px 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
     }
     label {
       display: block;
-      font-size: 0.78rem;
-      font-weight: 700;
+      font-size: 0.74rem;
+      font-weight: 800;
       color: var(--muted);
       text-transform: uppercase;
-      letter-spacing: 0.4px;
-      margin-bottom: 5px;
+      margin-bottom: 4px;
     }
     input, select {
       width: 100%;
-      padding: 11px 12px;
+      height: 44px;
+      padding: 0 12px;
       border: 1.5px solid var(--border);
       border-radius: 12px;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       background: #f8fafc;
       color: var(--text);
       outline: none;
@@ -101,427 +211,544 @@
       border-color: var(--primary);
       background: #fff;
     }
-
-    .search-footer {
-      margin-top: 12px;
-      padding-top: 12px;
-      border-top: 1px solid var(--border);
+    .filter-actions {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      flex-wrap: wrap;
       gap: 10px;
+      margin-top: 12px;
     }
-    .btn-gps {
-      background: var(--primary-soft);
-      color: var(--primary-dark);
-      border: none;
-      border-radius: 10px;
-      padding: 9px 14px;
-      font-weight: 700;
-      font-size: 0.88rem;
-      cursor: pointer;
-    }
-    .btn-buscar {
-      background: var(--primary);
-      color: #fff;
-      border: none;
-      border-radius: 10px;
-      padding: 10px 18px;
-      font-weight: 700;
-      font-size: 0.92rem;
-      cursor: pointer;
-    }
-    .check-inline {
+    .check-24h {
       display: flex;
       align-items: center;
       gap: 8px;
       font-size: 0.88rem;
-      font-weight: 600;
+      font-weight: 800;
       color: var(--text);
+      text-transform: none;
+      margin: 0;
       cursor: pointer;
     }
-    .check-inline input { width: 17px; height: 17px; accent-color: var(--primary); }
-
-    /* CATEGORIAS EM CARDS RÁPIDOS */
-    .cat-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
-      gap: 10px;
-      margin-bottom: 16px;
+    .check-24h input {
+      width: 19px;
+      height: 19px;
+      accent-color: var(--primary);
     }
-    .cat-card {
-      background: var(--card);
-      border: 1.5px solid var(--border);
-      border-radius: 14px;
-      padding: 12px 10px;
-      text-align: center;
-      cursor: pointer;
-      transition: all 0.15s ease;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
-    }
-    .cat-card.active {
+    .btn-primary {
       background: var(--primary);
       color: #fff;
-      border-color: var(--primary);
-      box-shadow: 0 6px 14px rgba(13, 148, 136, 0.25);
-    }
-    .cat-icon { font-size: 1.35rem; display: block; margin-bottom: 4px; }
-    .cat-title { font-size: 0.85rem; font-weight: 700; }
-
-    /* BANNER PATROCINADOR */
-    .sponsor-card {
-      background: linear-gradient(90deg, #eff6ff, #f0fdfa);
-      border: 1px solid #bae6fd;
-      border-radius: 14px;
-      padding: 12px 15px;
-      margin-bottom: 14px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-    .sponsor-tag {
-      font-size: 0.7rem;
+      border: none;
+      border-radius: 12px;
+      height: 44px;
+      padding: 0 18px;
+      font-size: 0.92rem;
       font-weight: 800;
-      text-transform: uppercase;
-      color: #0369a1;
-      background: #e0f2fe;
-      padding: 3px 8px;
-      border-radius: 6px;
-      display: inline-block;
-      margin-bottom: 4px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
     }
 
-    /* CARDS DE RESULTADO */
-    .result-card {
-      background: var(--card);
-      border-radius: 16px;
-      padding: 16px;
-      margin-bottom: 12px;
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow);
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
     }
-    .result-head {
+    .cat-tile {
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+      text-align: left;
+    }
+    .cat-icon-box {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: #f1f5f9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+      flex-shrink: 0;
+    }
+    .cat-label {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.2;
+    }
+    .cat-tile.active {
+      background: #0f172a;
+      border-color: #0f172a;
+      box-shadow: 0 6px 14px rgba(15, 23, 42, 0.18);
+    }
+    .cat-tile.active .cat-icon-box {
+      background: rgba(255, 255, 255, 0.16);
+    }
+    .cat-tile.active .cat-label {
+      color: #ffffff;
+    }
+
+    .status-text {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 10px;
+    }
+    .place-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 15px;
+      margin-bottom: 12px;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04);
+    }
+    .place-top {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      gap: 10px;
-      flex-wrap: wrap;
+      gap: 8px;
     }
-    .result-title { font-size: 1.05rem; font-weight: 800; color: var(--text); }
-    .result-sub { font-size: 0.85rem; color: var(--primary-dark); font-weight: 600; margin-top: 2px; }
-    .badge {
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 0.75rem;
+    .place-name {
+      font-size: 1rem;
       font-weight: 800;
+      color: var(--text);
+      line-height: 1.3;
+    }
+    .place-cat {
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-top: 3px;
+    }
+    .tag-pub { color: var(--publico); }
+    .tag-priv { color: var(--privado); }
+
+    .badge {
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      white-space: nowrap;
     }
     .b-24h { background: #dbeafe; color: #1d4ed8; }
-    .b-open { background: #dcfce7; color: #15803d; }
-    .b-info { background: #f1f5f9; color: #475569; }
-    .result-body { margin-top: 10px; font-size: 0.9rem; color: #334155; line-height: 1.5; }
-    .chips-planos { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .b-std { background: #f1f5f9; color: #475569; }
+
+    .place-addr {
+      font-size: 0.86rem;
+      color: #475569;
+      margin-top: 8px;
+      line-height: 1.45;
+    }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 9px;
+    }
     .chip {
-      background: #f1f5f9;
-      color: #0f172a;
-      font-size: 0.78rem;
-      font-weight: 700;
+      font-size: 0.76rem;
+      font-weight: 800;
       padding: 4px 9px;
       border-radius: 8px;
     }
-    .result-actions { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
-    .btn-action {
-      text-decoration: none;
-      padding: 9px 14px;
-      border-radius: 10px;
-      font-size: 0.86rem;
-      font-weight: 700;
+    .chip-sus { background: #e0f2fe; color: #0369a1; }
+    .chip-priv { background: #ccfbf1; color: #0f766e; }
+
+    .place-btns {
+      display: flex;
+      gap: 8px;
+      margin-top: 13px;
+    }
+    .btn-link {
+      flex: 1;
+      height: 42px;
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 6px;
+      text-decoration: none;
+      border-radius: 12px;
+      font-size: 0.86rem;
+      font-weight: 800;
     }
     .btn-call { background: #16a34a; color: #fff; }
-    .btn-map { background: #0284c7; color: #fff; }
+    .btn-route { background: #0284c7; color: #fff; }
 
-    /* SUGESTÕES DE CIDADE */
+    .sponsor-box {
+      background: linear-gradient(90deg, #eff6ff, #f0fdfa);
+      border: 1.5px solid #bae6fd;
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      max-width: 480px;
+      height: 72px;
+      background: #ffffff;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      padding: 6px 8px;
+      z-index: 150;
+      box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.08);
+    }
+    .nav-item {
+      border: none;
+      background: transparent;
+      border-radius: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .nav-icon { font-size: 1.45rem; line-height: 1; }
+    .nav-item.active {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+    }
+    .nav-sos { color: var(--danger); }
+    .nav-sos.active {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
     .sug-box {
       display: none;
       position: absolute;
       top: 100%;
       left: 0;
       width: 100%;
-      min-width: 240px;
       background: #fff;
       border: 1.5px solid var(--primary);
       border-radius: 12px;
-      max-height: 230px;
+      max-height: 200px;
       overflow-y: auto;
       z-index: 99;
-      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.15);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.15);
       margin-top: 4px;
     }
-    .sug-item { padding: 10px 12px; cursor: pointer; border-bottom: 1px solid #f1f5f9; font-size: 0.92rem; }
-    .sug-item:hover { background: #f0fdfa; }
+    .sug-item { padding: 11px 12px; font-size: 0.9rem; border-bottom: 1px solid #f1f5f9; cursor: pointer; }
 
-    /* MODAL CADASTRO E EMERGÊNCIA */
-    .modal-backdrop {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.6);
-      z-index: 200;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
-    .modal-card {
-      background: #fff;
-      width: 100%;
-      max-width: 480px;
-      border-radius: 20px;
-      padding: 20px;
-      max-height: 90vh;
-      overflow-y: auto;
-      box-shadow: 0 20px 40px rgba(0,0,0,0.25);
-    }
-    .modal-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 14px;
-    }
-    .btn-close {
-      background: #f1f5f9;
-      border: none;
-      border-radius: 50%;
-      width: 34px;
-      height: 34px;
-      font-weight: 800;
-      cursor: pointer;
-    }
+    .sub-screen { display: none; }
     .sos-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 10px;
     }
-    .sos-item {
-      border: 1.5px solid #fecaca;
+    .sos-card {
       background: #fef2f2;
-      border-radius: 14px;
-      padding: 12px;
+      border: 1.5px solid #fecaca;
+      border-radius: 18px;
+      padding: 14px 10px;
       text-align: center;
     }
-    .sos-num { font-size: 1.4rem; font-weight: 900; color: #dc2626; }
-    .status-bar { font-size: 0.85rem; color: var(--primary-dark); font-weight: 600; margin-bottom: 10px; }
+    .sos-num { font-size: 1.6rem; font-weight: 900; color: var(--danger); }
   </style>
 </head>
 <body>
+  <div class="app-shell">
 
-  <!-- TOPO -->
-  <header class="topbar">
-    <div class="topbar-inner">
-      <div class="brand">
-        <h1>Minha Saúde</h1>
-        <p id="subtituloUsuario">Hospitais, UPAs, clínicas, exames e médicos em todo o Brasil</p>
+    <!-- =====================================================================
+         BLOCO 2: TELA INICIAL DE ENTRADA / PRIMEIRO CADASTRO (HTML)
+         ===================================================================== -->
+    <section class="onboarding-screen" id="telaEntrada">
+      <div class="onboarding-logo">
+        <h1>🩺 Minha Saúde</h1>
+        <p>Guia rápido de hospitais, UPAs, clínicas e médicos</p>
       </div>
-      <div class="top-actions">
-        <button type="button" class="btn-top btn-sos" id="btnAbrirSos">SOS Emergência</button>
-        <button type="button" class="btn-top btn-user" id="btnAbrirCadastro">Meu Cadastro</button>
-      </div>
-    </div>
-  </header>
-
-  <main class="container">
-    <!-- PAINEL DE FILTROS -->
-    <section class="search-box">
-      <div class="grid-fields">
-        <div>
-          <label for="ufSelect">Estado (UF)</label>
-          <select id="ufSelect"><option value="">Carregando estados...</option></select>
+      <div class="onboarding-box">
+        <h2 style="font-size:1.15rem; margin-bottom:4px;">Primeiro Acesso</h2>
+        <p style="font-size:0.85rem; color:#64748b; margin-bottom:14px;">
+          Preencha uma única vez para personalizar sua cidade e seu plano.
+        </p>
+        <div style="display:grid; gap:11px;">
+          <div>
+            <label for="cadNome">Seu Nome *</label>
+            <input id="cadNome" type="text" placeholder="Digite seu nome completo" />
+          </div>
+          <div>
+            <label for="cadCelular">Celular com DDD *</label>
+            <input id="cadCelular" type="tel" placeholder="Ex: 92999999999" />
+          </div>
+          <div class="row-2" style="margin-bottom:0;">
+            <div>
+              <label for="cadUf">UF *</label>
+              <select id="cadUf"></select>
+            </div>
+            <div>
+              <label for="cadCidade">Cidade *</label>
+              <input id="cadCidade" type="text" placeholder="Sua cidade" />
+            </div>
+          </div>
+          <div>
+            <label for="cadPlano">Plano de Saúde (Opcional)</label>
+            <select id="cadPlano">
+              <option value="Nenhum">Não tenho plano (Uso SUS ou Particular)</option>
+              <option value="GEAP">GEAP</option>
+              <option value="Unimed">Unimed</option>
+              <option value="Bradesco Saúde">Bradesco Saúde</option>
+              <option value="Amil">Amil</option>
+              <option value="SulAmérica">SulAmérica</option>
+              <option value="Hapvida NotreDame">Hapvida NotreDame</option>
+              <option value="Cassi">Cassi</option>
+              <option value="Saúde Petrobras">Saúde Petrobras</option>
+              <option value="Porto Saúde">Porto Saúde</option>
+              <option value="Prevent Senior">Prevent Senior</option>
+              <option value="Golden Cross">Golden Cross</option>
+              <option value="Care Plus">Care Plus</option>
+              <option value="Omint">Omint</option>
+            </select>
+          </div>
+          <button type="button" class="btn-primary" id="btnSalvarCadastro" style="width:100%; height:48px; margin-top:4px;">
+            Salvar e Entrar no App
+          </button>
+          <div id="msgCadastro" style="font-size:0.84rem; font-weight:700; text-align:center;"></div>
         </div>
-        <div style="position:relative;">
-          <label for="cidadeInput">Cidade</label>
-          <input id="cidadeInput" type="text" autocomplete="off" placeholder="Digite sua cidade..." />
-          <div id="cidadeSugestoes" class="sug-box"></div>
-        </div>
-        <div>
-          <label for="planoFiltro">Plano de Saúde / SUS</label>
-          <select id="planoFiltro">
-            <option value="TODOS">Todos (Plano, Particular ou SUS)</option>
-            <option value="SUS">SUS (Público / Gratuito)</option>
-            <option value="PARTICULAR">Particular</option>
-            <option value="GEAP">GEAP</option>
-            <option value="Unimed">Unimed</option>
-            <option value="Bradesco Saúde">Bradesco Saúde</option>
-            <option value="Amil">Amil</option>
-            <option value="SulAmérica">SulAmérica</option>
-            <option value="Hapvida NotreDame">Hapvida NotreDame</option>
-            <option value="Cassi">Cassi</option>
-            <option value="Saúde Petrobras">Saúde Petrobras</option>
-            <option value="Porto Saúde">Porto Saúde</option>
-            <option value="Prevent Senior">Prevent Senior</option>
-            <option value="Golden Cross">Golden Cross</option>
-            <option value="Care Plus">Care Plus</option>
-            <option value="Omint">Omint</option>
-          </select>
-        </div>
-        <div>
-          <label for="buscaTexto">Especialidade ou Nome</label>
-          <input id="buscaTexto" type="text" placeholder="Ex: UPA, Pediatra, Dentista, Raio-X..." />
-        </div>
-      </div>
-
-      <div class="search-footer">
-        <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
-          <button type="button" class="btn-gps" id="btnGps">Usar meu GPS</button>
-          <label class="check-inline" style="margin:0; text-transform:none; letter-spacing:0;">
-            <input type="checkbox" id="somente24h" />
-            Somente Plantão 24h
-          </label>
-        </div>
-        <button type="button" class="btn-buscar" id="btnBuscarAgora">Buscar na Cidade</button>
       </div>
     </section>
 
-    <!-- CATEGORIAS RÁPIDAS -->
-    <section class="cat-grid" id="categoriasGrid">
-      <div class="cat-card active" data-cat="TODOS">
-        <span class="cat-icon">🏥</span>
-        <span class="cat-title">Todos</span>
-      </div>
-      <div class="cat-card" data-cat="HOSPITAL">
-        <span class="cat-icon">🚑</span>
-        <span class="cat-title">Hospitais / UPA 24h</span>
-      </div>
-      <div class="cat-card" data-cat="CLINICA">
-        <span class="cat-icon">🩺</span>
-        <span class="cat-title">Clínicas</span>
-      </div>
-      <div class="cat-card" data-cat="EXAME">
-        <span class="cat-icon">🔬</span>
-        <span class="cat-title">Exames e Imagem</span>
-      </div>
-      <div class="cat-card" data-cat="MEDICO_DENTISTA">
-        <span class="cat-icon">🦷</span>
-        <span class="cat-title">Médicos / Dentistas</span>
-      </div>
-    </section>
-
-    <!-- STATUS E PATROCINADORES -->
-    <div id="statusBusca" class="status-bar"></div>
-    <div id="areaPatrocinadores"></div>
-
-    <!-- LISTA DE RESULTADOS -->
-    <section id="listaResultados"></section>
-  </main>
-
-  <!-- MODAL CADASTRO ÚNICO -->
-  <div class="modal-backdrop" id="modalCadastro">
-    <div class="modal-card">
-      <div class="modal-header">
-        <h2 style="font-size:1.15rem;">Cadastro Rápido (1 única vez)</h2>
-        <button type="button" class="btn-close" id="fecharCadastro">X</button>
-      </div>
-      <p style="font-size:0.88rem; color:#475569; margin-bottom:14px;">
-        Salve seus dados para abrir o Minha Saúde já na sua cidade e com seu plano selecionado.
-      </p>
-      <div style="display:grid; gap:12px;">
-        <div>
-          <label for="cadNome">Seu Nome *</label>
-          <input id="cadNome" type="text" placeholder="Ex: Isaias Pinheiro" />
-        </div>
-        <div>
-          <label for="cadCelular">Celular com DDD *</label>
-          <input id="cadCelular" type="tel" placeholder="Ex: 92999999999" />
-        </div>
-        <div style="display:grid; grid-template-columns: 110px 1fr; gap:10px;">
+    <!-- =====================================================================
+         BLOCO 3: CABEÇALHO, ABAS PÚBLICO X PRIVADO E FILTROS (HTML)
+         ===================================================================== -->
+    <div id="appPrincipal" style="display:none; flex:1; flex-direction:column;">
+      <header class="app-header">
+        <div class="header-row">
           <div>
-            <label for="cadUf">UF *</label>
-            <select id="cadUf"></select>
+            <div class="app-title">🩺 Minha Saúde</div>
+            <div class="app-sub" id="headerUserInfo">Carregando...</div>
           </div>
-          <div>
-            <label for="cadCidade">Cidade *</label>
-            <input id="cadCidade" type="text" placeholder="Nome da sua cidade" />
+          <button type="button" class="btn-gps-mini" id="btnGps">📍 Meu GPS</button>
+        </div>
+      </header>
+
+      <main class="app-content">
+        <div id="viewInicio">
+          <div class="segment-tabs">
+            <button type="button" class="seg-btn active-publico" id="tabPublico">
+              <span class="seg-icon">🏛️</span>
+              <span>Rede Pública (SUS)</span>
+            </button>
+            <button type="button" class="seg-btn" id="tabPrivado">
+              <span class="seg-icon">🏥</span>
+              <span>Rede Privada / Planos</span>
+            </button>
+          </div>
+
+          <div class="filter-card">
+            <div class="row-2">
+              <div>
+                <label for="ufSelect">UF</label>
+                <select id="ufSelect"></select>
+              </div>
+              <div style="position:relative;">
+                <label for="cidadeInput">Cidade</label>
+                <input id="cidadeInput" type="text" autocomplete="off" placeholder="Digite a cidade..." />
+                <div id="cidadeSugestoes" class="sug-box"></div>
+              </div>
+            </div>
+
+            <div id="boxFiltroPlano" style="display:none; margin-bottom:10px;">
+              <label for="planoFiltro">Filtrar Rede Privada por Convênio / Particular</label>
+              <select id="planoFiltro">
+                <option value="TODOS_PRIVADOS">Todos os Privados (Planos e Particular)</option>
+                <option value="PARTICULAR">Somente Particular</option>
+                <option value="GEAP">GEAP</option>
+                <option value="Unimed">Unimed</option>
+                <option value="Bradesco Saúde">Bradesco Saúde</option>
+                <option value="Amil">Amil</option>
+                <option value="SulAmérica">SulAmérica</option>
+                <option value="Hapvida NotreDame">Hapvida NotreDame</option>
+                <option value="Cassi">Cassi</option>
+                <option value="Saúde Petrobras">Saúde Petrobras</option>
+                <option value="Porto Saúde">Porto Saúde</option>
+                <option value="Prevent Senior">Prevent Senior</option>
+                <option value="Golden Cross">Golden Cross</option>
+                <option value="Care Plus">Care Plus</option>
+                <option value="Omint">Omint</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="buscaTexto">Especialidade ou Nome</label>
+              <input id="buscaTexto" type="text" placeholder="Ex: UPA, Hospital, Clínica, Dentista..." />
+            </div>
+
+            <div class="filter-actions">
+              <label class="check-24h">
+                <input type="checkbox" id="somente24h" />
+                Plantão 24h
+              </label>
+              <button type="button" class="btn-primary" id="btnBuscarAgora">🔍 Buscar Agora</button>
+            </div>
+          </div>
+
+          <!-- ===============================================================
+               BLOCO 4: CATEGORIAS, RESULTADOS, TELA SOS E MEU CADASTRO (HTML)
+               =============================================================== -->
+          <div class="cat-grid" id="categoriasGrid">
+            <button type="button" class="cat-tile active" data-cat="TODOS">
+              <span class="cat-icon-box">📋</span>
+              <span class="cat-label">Todos os Locais</span>
+            </button>
+            <button type="button" class="cat-tile" data-cat="HOSPITAL">
+              <span class="cat-icon-box">🚑</span>
+              <span class="cat-label">Hospitais e UPA 24h</span>
+            </button>
+            <button type="button" class="cat-tile" data-cat="CLINICA">
+              <span class="cat-icon-box">🏥</span>
+              <span class="cat-label">Clínicas e UBS</span>
+            </button>
+            <button type="button" class="cat-tile" data-cat="EXAME">
+              <span class="cat-icon-box">🔬</span>
+              <span class="cat-label">Exames e Imagem</span>
+            </button>
+            <button type="button" class="cat-tile" data-cat="MEDICO">
+              <span class="cat-icon-box">👨‍⚕️</span>
+              <span class="cat-label">Médicos</span>
+            </button>
+            <button type="button" class="cat-tile" data-cat="DENTISTA">
+              <span class="cat-icon-box">🦷</span>
+              <span class="cat-label">Dentistas</span>
+            </button>
+          </div>
+
+          <div id="statusBusca" class="status-text"></div>
+          <div id="areaPatrocinadores"></div>
+          <div id="listaResultados"></div>
+        </div>
+
+        <div id="viewSos" class="sub-screen">
+          <h2 style="font-size:1.15rem; color:#dc2626; margin-bottom:12px;">🚨 Emergência (Ligação Direta)</h2>
+          <div class="sos-grid">
+            <div class="sos-card">
+              <div class="sos-num">192</div>
+              <strong>SAMU</strong>
+              <p style="font-size:0.8rem; margin:4px 0 10px;">Ambulância e Urgência</p>
+              <a class="btn-link btn-call" href="tel:192">📞 Ligar 192</a>
+            </div>
+            <div class="sos-card">
+              <div class="sos-num">193</div>
+              <strong>Bombeiros</strong>
+              <p style="font-size:0.8rem; margin:4px 0 10px;">Resgate e Acidentes</p>
+              <a class="btn-link btn-call" href="tel:193">📞 Ligar 193</a>
+            </div>
+            <div class="sos-card">
+              <div class="sos-num">190</div>
+              <strong>Polícia Militar</strong>
+              <p style="font-size:0.8rem; margin:4px 0 10px;">Emergência Policial</p>
+              <a class="btn-link btn-call" href="tel:190">📞 Ligar 190</a>
+            </div>
+            <div class="sos-card">
+              <div class="sos-num">188</div>
+              <strong>CVV (24h)</strong>
+              <p style="font-size:0.8rem; margin:4px 0 10px;">Apoio Emocional</p>
+              <a class="btn-link btn-call" href="tel:188">📞 Ligar 188</a>
+            </div>
+            <div class="sos-card">
+              <div class="sos-num">180</div>
+              <strong>Central da Mulher</strong>
+              <p style="font-size:0.8rem; margin:4px 0 10px;">Atendimento 24h</p>
+              <a class="btn-link btn-call" href="tel:180">📞 Ligar 180</a>
+            </div>
+            <div class="sos-card">
+              <div class="sos-num">136</div>
+              <strong>Disque Saúde</strong>
+              <p style="font-size:0.8rem; margin:4px 0 10px;">Informações do SUS</p>
+              <a class="btn-link btn-call" href="tel:136">📞 Ligar 136</a>
+            </div>
           </div>
         </div>
-        <div>
-          <label for="cadPlano">Plano de Saúde Principal (Opcional)</label>
-          <select id="cadPlano">
-            <option value="Nenhum">Nenhum / Uso SUS ou Particular</option>
-            <option value="GEAP">GEAP</option>
-            <option value="Unimed">Unimed</option>
-            <option value="Bradesco Saúde">Bradesco Saúde</option>
-            <option value="Amil">Amil</option>
-            <option value="SulAmérica">SulAmérica</option>
-            <option value="Hapvida NotreDame">Hapvida NotreDame</option>
-            <option value="Cassi">Cassi</option>
-            <option value="Saúde Petrobras">Saúde Petrobras</option>
-            <option value="Porto Saúde">Porto Saúde</option>
-            <option value="Prevent Senior">Prevent Senior</option>
-            <option value="SUS">SUS</option>
-          </select>
+
+        <div id="viewPerfil" class="sub-screen">
+          <div class="filter-card">
+            <h2 style="font-size:1.15rem; margin-bottom:4px;">👤 Atualizar Meu Cadastro</h2>
+            <p style="font-size:0.84rem; color:#64748b; margin-bottom:14px;">
+              Altere sua cidade padrão ou seu plano de saúde quando precisar.
+            </p>
+            <div style="display:grid; gap:11px;">
+              <div>
+                <label for="editNome">Seu Nome</label>
+                <input id="editNome" type="text" />
+              </div>
+              <div>
+                <label for="editCelular">Celular</label>
+                <input id="editCelular" type="tel" />
+              </div>
+              <div class="row-2" style="margin-bottom:0;">
+                <div>
+                  <label for="editUf">UF</label>
+                  <select id="editUf"></select>
+                </div>
+                <div>
+                  <label for="editCidade">Cidade</label>
+                  <input id="editCidade" type="text" />
+                </div>
+              </div>
+              <div>
+                <label for="editPlano">Plano de Saúde</label>
+                <select id="editPlano">
+                  <option value="Nenhum">Não tenho plano (Uso SUS ou Particular)</option>
+                  <option value="GEAP">GEAP</option>
+                  <option value="Unimed">Unimed</option>
+                  <option value="Bradesco Saúde">Bradesco Saúde</option>
+                  <option value="Amil">Amil</option>
+                  <option value="SulAmérica">SulAmérica</option>
+                  <option value="Hapvida NotreDame">Hapvida NotreDame</option>
+                  <option value="Cassi">Cassi</option>
+                  <option value="Saúde Petrobras">Saúde Petrobras</option>
+                  <option value="Porto Saúde">Porto Saúde</option>
+                  <option value="Prevent Senior">Prevent Senior</option>
+                  <option value="Golden Cross">Golden Cross</option>
+                  <option value="Care Plus">Care Plus</option>
+                  <option value="Omint">Omint</option>
+                </select>
+              </div>
+              <button type="button" class="btn-primary" id="btnAtualizarPerfil" style="width:100%; height:48px;">
+                Salvar Alterações
+              </button>
+              <div id="msgPerfil" style="font-size:0.85rem; font-weight:700; color:#0f766e;"></div>
+            </div>
+          </div>
         </div>
-        <button type="button" class="btn-buscar" id="btnSalvarCadastro" style="width:100%; margin-top:4px;">
-          Salvar e Entrar no App
+      </main>
+
+      <nav class="bottom-nav">
+        <button type="button" class="nav-item active" id="navInicio">
+          <span class="nav-icon">🏥</span>
+          <span>Buscar Saúde</span>
         </button>
-        <div id="msgCadastro" style="font-size:0.85rem; font-weight:700; color:#0f766e;"></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- MODAL SOS EMERGÊNCIA -->
-  <div class="modal-backdrop" id="modalSos">
-    <div class="modal-card">
-      <div class="modal-header">
-        <h2 style="font-size:1.15rem; color:#dc2626;">Telefones de Emergência (1 Toque)</h2>
-        <button type="button" class="btn-close" id="fecharSos">X</button>
-      </div>
-      <div class="sos-grid">
-        <div class="sos-item">
-          <div class="sos-num">192</div>
-          <strong>SAMU</strong>
-          <p style="font-size:0.8rem; margin:4px 0 8px;">Ambulância e Urgência</p>
-          <a class="btn-action btn-call" href="tel:192">Ligar 192</a>
-        </div>
-        <div class="sos-item">
-          <div class="sos-num">193</div>
-          <strong>Bombeiros</strong>
-          <p style="font-size:0.8rem; margin:4px 0 8px;">Resgate e Acidentes</p>
-          <a class="btn-action btn-call" href="tel:193">Ligar 193</a>
-        </div>
-        <div class="sos-item">
-          <div class="sos-num">190</div>
-          <strong>Polícia Militar</strong>
-          <p style="font-size:0.8rem; margin:4px 0 8px;">Emergência Policial</p>
-          <a class="btn-action btn-call" href="tel:190">Ligar 190</a>
-        </div>
-        <div class="sos-item">
-          <div class="sos-num">188</div>
-          <strong>CVV (24h)</strong>
-          <p style="font-size:0.8rem; margin:4px 0 8px;">Apoio Emocional</p>
-          <a class="btn-action btn-call" href="tel:188">Ligar 188</a>
-        </div>
-        <div class="sos-item">
-          <div class="sos-num">180</div>
-          <strong>Central da Mulher</strong>
-          <p style="font-size:0.8rem; margin:4px 0 8px;">Atendimento 24h</p>
-          <a class="btn-action btn-call" href="tel:180">Ligar 180</a>
-        </div>
-        <div class="sos-item">
-          <div class="sos-num">136</div>
-          <strong>Disque Saúde</strong>
-          <p style="font-size:0.8rem; margin:4px 0 8px;">Informações SUS</p>
-          <a class="btn-action btn-call" href="tel:136">Ligar 136</a>
-        </div>
-      </div>
+        <button type="button" class="nav-item nav-sos" id="navSos">
+          <span class="nav-icon">🚨</span>
+          <span>SOS Emergência</span>
+        </button>
+        <button type="button" class="nav-item" id="navPerfil">
+          <span class="nav-icon">👤</span>
+          <span>Meu Cadastro</span>
+        </button>
+      </nav>
     </div>
   </div>
 
   <script>
     /* =====================================================================
-       CONFIGURAÇÃO SUPABASE — MINHA SAÚDE
+       BLOCO 5: CONFIGURAÇÃO SUPABASE E VARIÁVEIS GLOBAIS (JS)
        ===================================================================== */
     const SUPABASE_URL = "https://xkorbbvjpjzmvjiatkzi.supabase.co";
     const SUPABASE_KEY = "sb_publishable_el47jsFKpsEq08THtdt9XQ__ZbVyUh-";
@@ -529,8 +756,9 @@
 
     let todasCidades = [];
     let cidadeSelecionada = "";
+    let redeAtual = "PUBLICO";
     let categoriaAtiva = "TODOS";
-    let resultadosAtuais = [];
+    let resultadosBrutos = [];
 
     const ufSelect = document.getElementById("ufSelect");
     const cidadeInput = document.getElementById("cidadeInput");
@@ -538,23 +766,44 @@
     const statusBusca = document.getElementById("statusBusca");
     const listaResultados = document.getElementById("listaResultados");
 
+    /* =====================================================================
+       BLOCO 6: CLASSIFICAÇÃO PÚBLICO X PRIVADO E UTILITÁRIOS (JS)
+       ===================================================================== */
     function normalizar(str) {
       return String(str || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
     }
 
+    function isEstabelecimentoPublico(item) {
+      const nomeNorm = normalizar(item.nome);
+      const planos = Array.isArray(item.planos_aceitos) ? item.planos_aceitos : [];
+      const palavrasPublicas = [
+        "sus", "upa", "ubs", "municipal", "estadual", "federal", "publico",
+        "pronto socorro", "pronto-socorro", "spa ", "policlinica", "maternidade estadual",
+        "maternidade municipal", "fundacao", "hospital universitario", "getulio vargas",
+        "28 de agosto", "joao lucio", "platao araujo", "delphina", "francisca mendes",
+        "adriano jorge", "chapota", "hps "
+      ];
+      if (palavrasPublicas.some(p => nomeNorm.includes(p))) return true;
+      if (planos.length === 1 && planos[0] === "SUS") return true;
+      return false;
+    }
+
     /* =====================================================================
-       1. ESTADOS E CIDADES (IBGE)
+       BLOCO 7: ESTADOS E CIDADES VIA IBGE (JS)
        ===================================================================== */
     async function carregarEstados() {
       try {
         const res = await fetch("https://servicodados.ibge.gov.br/api/v1/localidades/estados?orderBy=nome");
         const estados = await res.json();
-        const opts = estados.map(e => `<option value="${e.sigla}">${e.sigla} - ${e.nome}</option>`).join("");
-        ufSelect.innerHTML = `<option value="">Selecione o Estado...</option>` + opts;
-        document.getElementById("cadUf").innerHTML = estados.map(e => `<option value="${e.sigla}">${e.sigla}</option>`).join("");
+        const optsSigla = estados.map(e => `<option value="${e.sigla}">${e.sigla}</option>`).join("");
+        ufSelect.innerHTML = optsSigla;
+        document.getElementById("cadUf").innerHTML = optsSigla;
+        document.getElementById("editUf").innerHTML = optsSigla;
       } catch {
-        ufSelect.innerHTML = `<option value="AM">AM - Amazonas</option><option value="CE">CE - Ceará</option><option value="SP">SP - São Paulo</option>`;
-        document.getElementById("cadUf").innerHTML = `<option value="AM">AM</option><option value="CE">CE</option><option value="SP">SP</option>`;
+        const fallback = `<option value="AM">AM</option><option value="CE">CE</option><option value="SP">SP</option>`;
+        ufSelect.innerHTML = fallback;
+        document.getElementById("cadUf").innerHTML = fallback;
+        document.getElementById("editUf").innerHTML = fallback;
       }
     }
 
@@ -580,10 +829,9 @@
         cidadeSugestoes.style.display = "none";
         return;
       }
-      const matches = todasCidades.filter(c => normalizar(c.nome).startsWith(termo)).slice(0, 20);
+      const matches = todasCidades.filter(c => normalizar(c.nome).startsWith(termo)).slice(0, 15);
       if (!matches.length) {
-        cidadeSugestoes.innerHTML = `<div class="sug-item" style="color:#64748b;">Nenhuma cidade encontrada</div>`;
-        cidadeSugestoes.style.display = "block";
+        cidadeSugestoes.style.display = "none";
         return;
       }
       cidadeSugestoes.innerHTML = matches.map(c => `
@@ -605,36 +853,33 @@
     }
 
     /* =====================================================================
-       2. ROBÔ DE BUSCA AUTOMÁTICA (SUPABASE + OPENSTREETMAP)
+       BLOCO 8: ROBÔ DE BUSCA AUTOMÁTICA E SUPABASE (JS)
        ===================================================================== */
     async function buscarEstabelecimentos() {
       const uf = ufSelect.value.trim();
       const cidade = (cidadeSelecionada || cidadeInput.value).trim();
 
       if (!cidade) {
-        statusBusca.textContent = "Escolha uma cidade ou toque em 'Usar meu GPS' para listar os locais de saúde.";
+        statusBusca.textContent = "Digite uma cidade ou toque em 'Meu GPS' no topo.";
         listaResultados.innerHTML = "";
         return;
       }
 
-      statusBusca.textContent = `Consultando estabelecimentos em ${cidade}${uf ? "/" + uf : ""}...`;
+      statusBusca.textContent = `Buscando rede ${redeAtual === "PUBLICO" ? "pública" : "privada"} em ${cidade}/${uf}...`;
       carregarPatrocinadores(uf, cidade);
 
-      // 1) Consulta primeiro no seu Supabase
       let query = db.from("estabelecimentos_saude").select("*").ilike("cidade", cidade);
       if (uf) query = query.eq("uf", uf);
 
       const { data: existentes, error } = await query.order("nome", { ascending: true });
 
       if (!error && existentes && existentes.length > 0) {
-        resultadosAtuais = existentes;
-        statusBusca.textContent = `${existentes.length} estabelecimento(s) encontrado(s) em ${cidade}${uf ? "/" + uf : ""}.`;
-        renderizarResultados();
+        resultadosBrutos = existentes;
+        renderizarLista();
         return;
       }
 
-      // 2) Se ainda não houver dados salvos no Supabase para essa cidade, aciona o robô automático
-      statusBusca.textContent = `Robô buscando hospitais, UPAs e clínicas em ${cidade} pela primeira vez...`;
+      statusBusca.textContent = `Robô mapeando hospitais e clínicas de ${cidade}...`;
       try {
         const overpassQuery = `
           [out:json][timeout:20];
@@ -643,7 +888,7 @@
             node["amenity"~"hospital|clinic|doctors|dentist"](area.searchArea);
             way["amenity"~"hospital|clinic|doctors|dentist"](area.searchArea);
           );
-          out center 40;
+          out center 50;
         `;
         const resp = await fetch("https://overpass-api.de/api/interpreter", {
           method: "POST",
@@ -653,63 +898,83 @@
         const elementos = (json.elements || []).filter(el => el.tags && el.tags.name);
 
         if (!elementos.length) {
-          resultadosAtuais = [];
-          statusBusca.textContent = `Nenhum estabelecimento automático localizado ainda para ${cidade}.`;
-          renderizarResultados();
+          resultadosBrutos = [];
+          statusBusca.textContent = `Nenhum local encontrado ainda para ${cidade}.`;
+          listaResultados.innerHTML = "";
           return;
         }
 
-        const novosRegistros = elementos.map(el => {
+        const novos = elementos.map(el => {
           const t = el.tags;
           let categoria = "CLINICA";
           if (t.amenity === "hospital") categoria = "HOSPITAL";
-          else if (t.amenity === "doctors" || t.amenity === "dentist") categoria = "MEDICO_DENTISTA";
+          else if (t.amenity === "dentist") categoria = "DENTISTA";
+          else if (t.amenity === "doctors") categoria = "MEDICO";
 
           const rua = t["addr:street"] || "";
           const num = t["addr:housenumber"] || "";
           const bairro = t["addr:suburb"] || "";
-          const endereco = [rua, num, bairro].filter(Boolean).join(", ") || `${cidade}${uf ? "/" + uf : ""}`;
-          const is24h = (t.opening_hours === "24/7") || /upa|pronto|24h|emerg/i.test(t.name);
+          const endereco = [rua, num, bairro].filter(Boolean).join(", ") || `${cidade}/${uf}`;
+          const is24h = (t.opening_hours === "24/7") || /upa|pronto|24h|emerg|spa |hps /i.test(t.name);
+          const ehPub = isEstabelecimentoPublico({ nome: t.name, planos_aceitos: [] });
 
           return {
             nome: t.name,
             categoria: categoria,
-            subcategoria: t.healthcare || t.amenity || "Saúde",
+            subcategoria: t.healthcare || t.amenity || "Atendimento",
             uf: uf || "BR",
             cidade: cidade,
             endereco: endereco,
             telefone: t.phone || t["contact:phone"] || "",
             horario: t.opening_hours || (is24h ? "24 horas" : "Horário comercial"),
             plantao_24h: is24h,
-            planos_aceitos: is24h && /hospital|upa|municipal|estadual/i.test(t.name) ? ["SUS"] : ["SUS", "PARTICULAR"],
+            planos_aceitos: ehPub ? ["SUS"] : ["PARTICULAR", "Convênios (Consultar)"],
             fonte: "robo_osm"
           };
         });
 
-        // Grava no seu Supabase para os próximos usuários já encontrarem salvo
-        const { data: inseridos } = await db.from("estabelecimentos_saude").insert(novosRegistros).select();
-        resultadosAtuais = inseridos && inseridos.length ? inseridos : novosRegistros;
-        statusBusca.textContent = `${resultadosAtuais.length} local(is) encontrado(s) e salvo(s) no banco para ${cidade}!`;
-        renderizarResultados();
+        const { data: inseridos } = await db.from("estabelecimentos_saude").insert(novos).select();
+        resultadosBrutos = inseridos && inseridos.length ? inseridos : novos;
+        renderizarLista();
       } catch {
-        resultadosAtuais = [];
-        statusBusca.textContent = `Não foi possível concluir a busca automática agora. Tente novamente em instantes.`;
-        renderizarResultados();
+        resultadosBrutos = [];
+        statusBusca.textContent = "Tempo esgotado na busca automática. Toque em 'Buscar Agora' novamente.";
+        listaResultados.innerHTML = "";
       }
     }
 
-    function renderizarResultados() {
-      const plano = document.getElementById("planoFiltro").value;
+    /* =====================================================================
+       BLOCO 9: RENDERIZAÇÃO DOS CARTÕES E PATROCINADORES (JS)
+       ===================================================================== */
+    function renderizarLista() {
+      const planoSel = document.getElementById("planoFiltro").value;
       const texto = normalizar(document.getElementById("buscaTexto").value);
       const so24h = document.getElementById("somente24h").checked;
 
-      const filtrados = resultadosAtuais.filter(item => {
-        if (categoriaAtiva !== "TODOS" && item.categoria !== categoriaAtiva) return false;
-        if (so24h && !item.plantao_24h) return false;
-        if (plano !== "TODOS") {
-          const listaPlanos = Array.isArray(item.planos_aceitos) ? item.planos_aceitos : ["SUS"];
-          if (!listaPlanos.includes(plano)) return false;
+      const filtrados = resultadosBrutos.filter(item => {
+        const ehPub = isEstabelecimentoPublico(item);
+
+        if (redeAtual === "PUBLICO" && !ehPub) return false;
+        if (redeAtual === "PRIVADO" && ehPub) return false;
+
+        if (categoriaAtiva !== "TODOS") {
+          const catItem = item.categoria || "";
+          const nomeItem = normalizar(item.nome);
+          if (categoriaAtiva === "MEDICO" && catItem !== "MEDICO" && catItem !== "MEDICO_DENTISTA") return false;
+          if (categoriaAtiva === "DENTISTA" && catItem !== "DENTISTA" && !nomeItem.includes("odonto") && !nomeItem.includes("dent")) return false;
+          if (categoriaAtiva === "EXAME" && catItem !== "EXAME" && !nomeItem.includes("lab") && !nomeItem.includes("imagem") && !nomeItem.includes("diagnost")) return false;
+          if ((categoriaAtiva === "HOSPITAL" || categoriaAtiva === "CLINICA") && catItem !== categoriaAtiva) return false;
         }
+
+        if (so24h && !item.plantao_24h) return false;
+
+        if (redeAtual === "PRIVADO" && planoSel !== "TODOS_PRIVADOS") {
+          const listaPlanos = Array.isArray(item.planos_aceitos) ? item.planos_aceitos : [];
+          const temPlanoExato = listaPlanos.includes(planoSel);
+          const aceitaConsulta = planoSel !== "PARTICULAR" && listaPlanos.includes("Convênios (Consultar)");
+          if (!temPlanoExato && !aceitaConsulta) return false;
+        }
+
         if (texto) {
           const alvo = normalizar(`${item.nome} ${item.subcategoria} ${item.endereco}`);
           if (!alvo.includes(texto)) return false;
@@ -717,75 +982,65 @@
         return true;
       });
 
+      const nomeRede = redeAtual === "PUBLICO" ? "Rede Pública (SUS)" : "Rede Privada";
+      statusBusca.textContent = `${filtrados.length} local(is) encontrado(s) na ${nomeRede}`;
+
       if (!filtrados.length) {
         listaResultados.innerHTML = `
-          <div class="result-card" style="text-align:center; color:#64748b;">
-            Nenhum local encontrado para esse filtro. Experimente clicar na categoria <strong>Todos</strong> ou mudar o plano.
+          <div class="place-card" style="text-align:center; color:#64748b;">
+            Nenhum local encontrado nesta aba com os filtros atuais.
           </div>`;
         return;
       }
 
       listaResultados.innerHTML = filtrados.map(item => {
-        const planos = Array.isArray(item.planos_aceitos) ? item.planos_aceitos : ["SUS"];
+        const ehPub = isEstabelecimentoPublico(item);
+        const planos = Array.isArray(item.planos_aceitos) ? item.planos_aceitos : (ehPub ? ["SUS"] : ["PARTICULAR"]);
         const rota = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(item.nome + " " + item.endereco + " " + item.cidade)}`;
         const foneLimpo = String(item.telefone || "").replace(/\D/g, "");
 
         return `
-          <article class="result-card">
-            <div class="result-head">
+          <article class="place-card">
+            <div class="place-top">
               <div>
-                <div class="result-title">${item.nome}</div>
-                <div class="result-sub">${item.categoria.replace("_", " / ")} • ${item.subcategoria || "Atendimento"}</div>
+                <div class="place-name">${item.nome}</div>
+                <div class="place-cat ${ehPub ? "tag-pub" : "tag-priv"}">
+                  ${ehPub ? "🏛️ Rede Pública (SUS)" : "🏥 Rede Privada"} • ${item.categoria.replace("_", " / ")}
+                </div>
               </div>
-              <span class="badge ${item.plantao_24h ? "b-24h" : "b-info"}">
-                ${item.plantao_24h ? "PLANTÃO 24H" : (item.horario || "Consultar horário")}
+              <span class="badge ${item.plantao_24h ? "b-24h" : "b-std"}">
+                ${item.plantao_24h ? "24H" : (item.horario || "Comercial")}
               </span>
             </div>
-            <div class="result-body">
-              <div><strong>Endereço:</strong> ${item.endereco} — ${item.cidade}/${item.uf}</div>
-              <div class="chips-planos">
-                ${planos.map(p => `<span class="chip">${p}</span>`).join("")}
-              </div>
+            <div class="place-addr">${item.endereco} — ${item.cidade}/${item.uf}</div>
+            <div class="chips">
+              ${planos.map(p => `<span class="chip ${ehPub ? "chip-sus" : "chip-priv"}">${p}</span>`).join("")}
             </div>
-            <div class="result-actions">
-              ${foneLimpo ? `<a class="btn-action btn-call" href="tel:${foneLimpo}">Ligar (${item.telefone})</a>` : ""}
-              <a class="btn-action btn-map" target="_blank" rel="noopener" href="${rota}">Abrir Rota no Mapa</a>
+            <div class="place-btns">
+              ${foneLimpo ? `<a class="btn-link btn-call" href="tel:${foneLimpo}">📞 Ligar</a>` : ""}
+              <a class="btn-link btn-route" target="_blank" rel="noopener" href="${rota}">🗺️ Rota no Mapa</a>
             </div>
           </article>
         `;
       }).join("");
     }
 
-    /* =====================================================================
-       3. PATROCINADORES DO SUPABASE
-       ===================================================================== */
     async function carregarPatrocinadores(uf, cidade) {
       const area = document.getElementById("areaPatrocinadores");
       try {
-        const { data } = await db
-          .from("patrocinadores_saude")
-          .select("*")
-          .eq("ativo", true)
-          .limit(3);
-
+        const { data } = await db.from("patrocinadores_saude").select("*").eq("ativo", true).limit(2);
         if (!data || !data.length) {
           area.innerHTML = "";
           return;
         }
-
-        const relevantes = data.filter(p =>
-          p.uf === "NACIONAL" ||
-          (p.uf === uf && (p.cidade === "TODAS" || normalizar(p.cidade) === normalizar(cidade)))
+        const filtrados = data.filter(p =>
+          p.uf === "NACIONAL" || (p.uf === uf && (p.cidade === "TODAS" || normalizar(p.cidade) === normalizar(cidade)))
         );
-
-        area.innerHTML = relevantes.map(p => `
-          <div class="sponsor-card">
-            <div>
-              <span class="sponsor-tag">Parceiro em Destaque</span>
-              <div style="font-weight:800; font-size:0.98rem;">${p.titulo}</div>
-              <div style="font-size:0.86rem; color:#334155;">${p.descricao || ""}</div>
-            </div>
-            ${p.link_destino ? `<a class="btn-action btn-map" target="_blank" rel="noopener" href="${p.link_destino}">Conhecer</a>` : ""}
+        area.innerHTML = filtrados.map(p => `
+          <div class="sponsor-box">
+            <div style="font-size:0.7rem; font-weight:800; color:#0369a1;">PATROCINADOR</div>
+            <div style="font-weight:800; font-size:0.95rem;">${p.titulo}</div>
+            <div style="font-size:0.82rem; color:#334155;">${p.descricao || ""}</div>
           </div>
         `).join("");
       } catch {
@@ -794,25 +1049,32 @@
     }
 
     /* =====================================================================
-       4. CADASTRO ÚNICO DO USUÁRIO
+       BLOCO 10: CADASTRO ÚNICO, PERFIL, GPS E EVENTOS DE CLIQUE (JS)
        ===================================================================== */
-    function aplicarUsuarioSalvo() {
+    function iniciarSessaoUsuario() {
       const salvo = localStorage.getItem("minha_saude_usuario");
       if (!salvo) {
-        document.getElementById("modalCadastro").style.display = "flex";
+        document.getElementById("telaEntrada").style.display = "flex";
+        document.getElementById("appPrincipal").style.display = "none";
         return;
       }
-      try {
-        const u = JSON.parse(salvo);
-        document.getElementById("subtituloUsuario").textContent = `Olá, ${u.nome} • ${u.cidade}/${u.uf}`;
-        ufSelect.value = u.uf || "";
-        cidadeInput.value = u.cidade || "";
-        cidadeSelecionada = u.cidade || "";
-        if (u.plano_saude && u.plano_saude !== "Nenhum") {
-          document.getElementById("planoFiltro").value = u.plano_saude;
-        }
-        carregarCidades(u.uf).then(() => buscarEstabelecimentos());
-      } catch {}
+
+      const u = JSON.parse(salvo);
+      document.getElementById("telaEntrada").style.display = "none";
+      document.getElementById("appPrincipal").style.display = "flex";
+      document.getElementById("headerUserInfo").textContent = `${u.nome} • ${u.cidade}/${u.uf}`;
+
+      ufSelect.value = u.uf || "AM";
+      cidadeInput.value = u.cidade || "";
+      cidadeSelecionada = u.cidade || "";
+
+      document.getElementById("editNome").value = u.nome || "";
+      document.getElementById("editCelular").value = u.celular || "";
+      document.getElementById("editUf").value = u.uf || "AM";
+      document.getElementById("editCidade").value = u.cidade || "";
+      document.getElementById("editPlano").value = u.plano_saude || "Nenhum";
+
+      carregarCidades(u.uf).then(() => buscarEstabelecimentos());
     }
 
     document.getElementById("btnSalvarCadastro").addEventListener("click", async () => {
@@ -820,64 +1082,109 @@
       const celular = document.getElementById("cadCelular").value.replace(/\D/g, "");
       const uf = document.getElementById("cadUf").value;
       const cidade = document.getElementById("cadCidade").value.trim();
-      const plano = document.getElementById("cadPlano").value;
+      const plano_saude = document.getElementById("cadPlano").value;
       const msg = document.getElementById("msgCadastro");
 
       if (!nome || !celular || !uf || !cidade) {
         msg.style.color = "#dc2626";
-        msg.textContent = "Preencha Nome, Celular, UF e Cidade para continuar.";
+        msg.textContent = "Preencha Nome, Celular, UF e Cidade.";
         return;
       }
 
       msg.style.color = "#0f766e";
-      msg.textContent = "Salvando cadastro...";
+      msg.textContent = "Salvando e abrindo o app...";
 
-      const registro = { nome, celular, uf, cidade, plano_saude: plano };
+      const registro = { nome, celular, uf, cidade, plano_saude };
       await db.from("usuarios_minha_saude").upsert(registro, { onConflict: "celular" });
 
       localStorage.setItem("minha_saude_usuario", JSON.stringify(registro));
-      document.getElementById("modalCadastro").style.display = "none";
-      aplicarUsuarioSalvo();
+      iniciarSessaoUsuario();
     });
 
-    /* =====================================================================
-       5. EVENTOS DE INTERFACE E GPS
-       ===================================================================== */
-    document.getElementById("btnGps").addEventListener("click", () => {
-      if (!navigator.geolocation) {
-        statusBusca.textContent = "GPS não disponível neste navegador.";
+    document.getElementById("btnAtualizarPerfil").addEventListener("click", async () => {
+      const nome = document.getElementById("editNome").value.trim();
+      const celular = document.getElementById("editCelular").value.replace(/\D/g, "");
+      const uf = document.getElementById("editUf").value;
+      const cidade = document.getElementById("editCidade").value.trim();
+      const plano_saude = document.getElementById("editPlano").value;
+      const msg = document.getElementById("msgPerfil");
+
+      if (!nome || !celular || !uf || !cidade) {
+        msg.style.color = "#dc2626";
+        msg.textContent = "Preencha todos os campos obrigatórios.";
         return;
       }
-      statusBusca.textContent = "Localizando sua cidade pelo GPS...";
-      navigator.geolocation.getCurrentPosition(
-        async (pos) => {
-          try {
-            const { latitude, longitude } = pos.coords;
-            const r = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${latitude}&lon=${longitude}`);
-            const d = await r.json();
-            const addr = d.address || {};
-            const cidadeGps = addr.city || addr.town || addr.municipality || "";
-            if (cidadeGps) {
-              cidadeSelecionada = cidadeGps;
-              cidadeInput.value = cidadeGps;
-              buscarEstabelecimentos();
-            }
-          } catch {
-            statusBusca.textContent = "Não foi possível identificar o nome da cidade pelo GPS.";
-          }
-        },
-        () => {
-          statusBusca.textContent = "Permissão de GPS negada.";
-        }
-      );
+
+      const registro = { nome, celular, uf, cidade, plano_saude };
+      await db.from("usuarios_minha_saude").upsert(registro, { onConflict: "celular" });
+      localStorage.setItem("minha_saude_usuario", JSON.stringify(registro));
+
+      msg.style.color = "#0f766e";
+      msg.textContent = "Cadastro atualizado com sucesso!";
+      setTimeout(() => {
+        msg.textContent = "";
+        abrirTelaNav("inicio");
+        iniciarSessaoUsuario();
+      }, 900);
     });
 
-    document.querySelectorAll(".cat-card").forEach(card => {
-      card.addEventListener("click", () => {
-        document.querySelectorAll(".cat-card").forEach(c => c.classList.remove("active"));
-        card.classList.add("active");
-        categoriaAtiva = card.dataset.cat;
-        renderizarResultados();
+    document.getElementById("tabPublico").addEventListener("click", () => {
+      redeAtual = "PUBLICO";
+      document.getElementById("tabPublico").className = "seg-btn active-publico";
+      document.getElementById("tabPrivado").className = "seg-btn";
+      document.getElementById("boxFiltroPlano").style.display = "none";
+      renderizarLista();
+    });
+
+    document.getElementById("tabPrivado").addEventListener("click", () => {
+      redeAtual = "PRIVADO";
+      document.getElementById("tabPrivado").className = "seg-btn active-privado";
+      document.getElementById("tabPublico").className = "seg-btn";
+      document.getElementById("boxFiltroPlano").style.display = "block";
+      renderizarLista();
+    });
+
+    function abrirTelaNav(qual) {
+      document.getElementById("viewInicio").style.display = qual === "inicio" ? "block" : "none";
+      document.getElementById("viewSos").style.display = qual === "sos" ? "block" : "none";
+      document.getElementById("viewPerfil").style.display = qual === "perfil" ? "block" : "none";
+
+      document.getElementById("navInicio").classList.toggle("active", qual === "inicio");
+      document.getElementById("navSos").classList.toggle("active", qual === "sos");
+      document.getElementById("navPerfil").classList.toggle("active", qual === "perfil");
+    }
+
+    document.getElementById("navInicio").addEventListener("click", () => abrirTelaNav("inicio"));
+    document.getElementById("navSos").addEventListener("click", () => abrirTelaNav("sos"));
+    document.getElementById("navPerfil").addEventListener("click", () => abrirTelaNav("perfil"));
+
+    document.querySelectorAll(".cat-tile").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".cat-tile").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        categoriaAtiva = btn.dataset.cat;
+        renderizarLista();
+      });
+    });
+
+    document.getElementById("btnGps").addEventListener("click", () => {
+      if (!navigator.geolocation) return;
+      statusBusca.textContent = "Obtendo localização pelo GPS...";
+      navigator.geolocation.getCurrentPosition(async (pos) => {
+        try {
+          const { latitude, longitude } = pos.coords;
+          const r = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${latitude}&lon=${longitude}`);
+          const d = await r.json();
+          const addr = d.address || {};
+          const cidadeGps = addr.city || addr.town || addr.municipality || "";
+          if (cidadeGps) {
+            cidadeSelecionada = cidadeGps;
+            cidadeInput.value = cidadeGps;
+            buscarEstabelecimentos();
+          }
+        } catch {
+          statusBusca.textContent = "Não foi possível obter a cidade pelo GPS.";
+        }
       });
     });
 
@@ -899,26 +1206,13 @@
     });
 
     document.getElementById("btnBuscarAgora").addEventListener("click", buscarEstabelecimentos);
-    document.getElementById("planoFiltro").addEventListener("change", renderizarResultados);
-    document.getElementById("buscaTexto").addEventListener("input", renderizarResultados);
-    document.getElementById("somente24h").addEventListener("change", renderizarResultados);
-
-    document.getElementById("btnAbrirCadastro").addEventListener("click", () => {
-      document.getElementById("modalCadastro").style.display = "flex";
-    });
-    document.getElementById("fecharCadastro").addEventListener("click", () => {
-      document.getElementById("modalCadastro").style.display = "none";
-    });
-    document.getElementById("btnAbrirSos").addEventListener("click", () => {
-      document.getElementById("modalSos").style.display = "flex";
-    });
-    document.getElementById("fecharSos").addEventListener("click", () => {
-      document.getElementById("modalSos").style.display = "none";
-    });
+    document.getElementById("planoFiltro").addEventListener("change", renderizarLista);
+    document.getElementById("buscaTexto").addEventListener("input", renderizarLista);
+    document.getElementById("somente24h").addEventListener("change", renderizarLista);
 
     carregarEstados().then(() => {
-      carregarCidades("").then(() => {
-        aplicarUsuarioSalvo();
+      carregarCidades("AM").then(() => {
+        iniciarSessaoUsuario();
       });
     });
   </script>
