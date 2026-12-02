@@ -602,32 +602,7 @@
           <!-- ===============================================================
                BLOCO 4: CATEGORIAS, RESULTADOS, TELA SOS E MEU CADASTRO (HTML)
                =============================================================== -->
-          <div class="cat-grid" id="categoriasGrid">
-            <button type="button" class="cat-tile active" data-cat="TODOS">
-              <span class="cat-icon-box">📋</span>
-              <span class="cat-label">Todos os Locais</span>
-            </button>
-            <button type="button" class="cat-tile" data-cat="HOSPITAL">
-              <span class="cat-icon-box">🚑</span>
-              <span class="cat-label">Hospitais e UPA 24h</span>
-            </button>
-            <button type="button" class="cat-tile" data-cat="CLINICA">
-              <span class="cat-icon-box">🏥</span>
-              <span class="cat-label">Clínicas e UBS</span>
-            </button>
-            <button type="button" class="cat-tile" data-cat="EXAME">
-              <span class="cat-icon-box">🔬</span>
-              <span class="cat-label">Exames e Imagem</span>
-            </button>
-            <button type="button" class="cat-tile" data-cat="MEDICO">
-              <span class="cat-icon-box">👨‍⚕️</span>
-              <span class="cat-label">Médicos</span>
-            </button>
-            <button type="button" class="cat-tile" data-cat="DENTISTA">
-              <span class="cat-icon-box">🦷</span>
-              <span class="cat-label">Dentistas</span>
-            </button>
-          </div>
+          <div class="cat-grid" id="categoriasGrid"></div>
 
           <div id="statusBusca" class="status-text"></div>
           <div id="areaPatrocinadores"></div>
@@ -946,6 +921,39 @@
     /* =====================================================================
        BLOCO 9: RENDERIZAÇÃO DOS CARTÕES E PATROCINADORES (JS)
        ===================================================================== */
+    function renderizarCategoriasPorRede() {
+  const grid = document.getElementById("categoriasGrid");
+  const opcoes = redeAtual === "PUBLICO"
+    ? [
+        { cat: "TODOS", icon: "📋", label: "Todos do SUS" },
+        { cat: "HOSPITAL", icon: "🚑", label: "Hospitais e UPA" },
+        { cat: "UBS", icon: "🏛️", label: "UBS e Policlínicas" },
+        { cat: "EXAME", icon: "🔬", label: "Exames SUS" }
+      ]
+    : [
+        { cat: "TODOS", icon: "📋", label: "Todos Privados" },
+        { cat: "HOSPITAL", icon: "🏥", label: "Hospitais Privados" },
+        { cat: "CLINICA", icon: "🩺", label: "Clínicas e Consultórios" },
+        { cat: "EXAME", icon: "🔬", label: "Exames e Imagem" },
+        { cat: "MEDICO", icon: "👨‍⚕️", label: "Médicos" },
+        { cat: "DENTISTA", icon: "🦷", label: "Dentistas" }
+      ];
+
+  grid.innerHTML = opcoes.map(op => `
+    <button type="button" class="cat-tile ${categoriaAtiva === op.cat ? "active" : ""}" data-cat="${op.cat}">
+      <span class="cat-icon-box">${op.icon}</span>
+      <span class="cat-label">${op.label}</span>
+    </button>
+  `).join("");
+
+  grid.querySelectorAll(".cat-tile").forEach(btn => {
+    btn.addEventListener("click", () => {
+      categoriaAtiva = btn.dataset.cat;
+      renderizarCategoriasPorRede();
+      renderizarLista();
+    });
+  });
+}
     function renderizarLista() {
       const planoSel = document.getElementById("planoFiltro").value;
       const texto = normalizar(document.getElementById("buscaTexto").value);
@@ -1133,12 +1141,16 @@
       document.getElementById("tabPublico").className = "seg-btn active-publico";
       document.getElementById("tabPrivado").className = "seg-btn";
       document.getElementById("boxFiltroPlano").style.display = "none";
-      renderizarLista();
+     categoriaAtiva = "TODOS";
+     renderizarCategoriasPorRede();
+     renderizarLista();
     });
 
     document.getElementById("tabPrivado").addEventListener("click", () => {
       redeAtual = "PRIVADO";
       document.getElementById("tabPrivado").className = "seg-btn active-privado";
+      categoriaAtiva = "TODOS";
+   renderizarCategoriasPorRede();
       document.getElementById("tabPublico").className = "seg-btn";
       document.getElementById("boxFiltroPlano").style.display = "block";
       renderizarLista();
@@ -1209,7 +1221,7 @@
     document.getElementById("planoFiltro").addEventListener("change", renderizarLista);
     document.getElementById("buscaTexto").addEventListener("input", renderizarLista);
     document.getElementById("somente24h").addEventListener("change", renderizarLista);
-
+    renderizarCategoriasPorRede();
     carregarEstados().then(() => {
       carregarCidades("AM").then(() => {
         iniciarSessaoUsuario();
