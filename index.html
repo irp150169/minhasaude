@@ -864,7 +864,7 @@
             node["amenity"~"hospital|clinic|doctors|dentist"](area.searchArea);
             way["amenity"~"hospital|clinic|doctors|dentist"](area.searchArea);
           );
-          out center 50;
+          out center 300;
         `;
         const resp = await fetch("https://overpass-api.de/api/interpreter", {
           method: "POST",
