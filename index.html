@@ -990,7 +990,18 @@
         }
         return true;
       });
+      
+       filtrados.sort((a, b) => {
+  const espA = normalizar(a.subcategoria || a.categoria || "");
+  const espB = normalizar(b.subcategoria || b.categoria || "");
+  const cmpEsp = espA.localeCompare(espB, "pt-BR", { sensitivity: "base", numeric: true });
+  if (cmpEsp !== 0) return cmpEsp;
 
+  const nomeA = String(a.nome || "").trim();
+  const nomeB = String(b.nome || "").trim();
+  return nomeA.localeCompare(nomeB, "pt-BR", { sensitivity: "base", numeric: true });
+});
+      
       const nomeRede = redeAtual === "PUBLICO" ? "Rede Pública (SUS)" : "Rede Privada";
       statusBusca.textContent = `${filtrados.length} local(is) encontrado(s) na ${nomeRede}`;
 
