@@ -748,20 +748,21 @@
       return String(str || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
     }
 
-    function isEstabelecimentoPublico(item) {
-      const nomeNorm = normalizar(item.nome);
-      const planos = Array.isArray(item.planos_aceitos) ? item.planos_aceitos : [];
-      const palavrasPublicas = [
-        "sus", "upa", "ubs", "municipal", "estadual", "federal", "publico",
-        "pronto socorro", "pronto-socorro", "spa ", "policlinica", "maternidade estadual",
-        "maternidade municipal", "fundacao", "hospital universitario", "getulio vargas",
-        "28 de agosto", "joao lucio", "platao araujo", "delphina", "francisca mendes",
-        "adriano jorge", "chapota", "hps "
-      ];
-      if (palavrasPublicas.some(p => nomeNorm.includes(p))) return true;
-      if (planos.length === 1 && planos[0] === "SUS") return true;
-      return false;
-    }
+   function isEstabelecimentoPublico(item) {
+  const nomeNorm = normalizar(item.nome);
+  const planos = Array.isArray(item.planos_aceitos) ? item.planos_aceitos : [];
+  const palavrasPublicas = [
+    "sus", "upa", "ubs", "unidade basica", "saude da familia", "ambulatorio",
+    "araujo lima", "municipal", "estadual", "federal", "publico",
+    "pronto socorro", "pronto-socorro", "spa ", "policlinica", "maternidade estadual",
+    "maternidade municipal", "fundacao", "hospital universitario", "getulio vargas",
+    "28 de agosto", "joao lucio", "platao araujo", "delphina", "francisca mendes",
+    "adriano jorge", "chapota", "hps "
+  ];
+  if (palavrasPublicas.some(p => nomeNorm.includes(p))) return true;
+  if (planos.length === 1 && planos[0] === "SUS") return true;
+  return false;
+}
 
     /* =====================================================================
        BLOCO 7: ESTADOS E CIDADES VIA IBGE (JS)
