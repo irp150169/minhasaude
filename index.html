@@ -926,23 +926,25 @@
   const grid = document.getElementById("categoriasGrid");
   const opcoes = redeAtual === "PUBLICO"
     ? [
-        { cat: "TODOS", icon: "📋", label: "Todos do SUS" },
-        { cat: "HOSPITAL", icon: "🚑", label: "Hospitais e UPA" },
-        { cat: "UBS", icon: "🏛️", label: "UBS e Policlínicas" },
-        { cat: "EXAME", icon: "🔬", label: "Exames SUS" }
+        { cat: "URGENCIA", label: "Urgência / Emergência" },
+        { cat: "UPA", label: "UPAs" },
+        { cat: "UBS", label: "UBS" },
+        { cat: "POLICLINICA", label: "Policlínicas e Clínicas" },
+        { cat: "IMAGEM", label: "Exames de Imagem" },
+        { cat: "LABORATORIO", label: "Exames Laboratoriais" },
+        { cat: "ESPECIALIZADO", label: "CAPS / Especializados" }
       ]
     : [
-        { cat: "TODOS", icon: "📋", label: "Todos Privados" },
-        { cat: "HOSPITAL", icon: "🏥", label: "Hospitais Privados" },
-        { cat: "CLINICA", icon: "🩺", label: "Clínicas e Consultórios" },
-        { cat: "EXAME", icon: "🔬", label: "Exames e Imagem" },
-        { cat: "MEDICO", icon: "👨‍⚕️", label: "Médicos" },
-        { cat: "DENTISTA", icon: "🦷", label: "Dentistas" }
+        { cat: "TODOS", label: "Todos Privados" },
+        { cat: "HOSPITAL", label: "Hospitais" },
+        { cat: "CLINICA", label: "Clínicas e Consultórios" },
+        { cat: "EXAME", label: "Exames e Imagem" },
+        { cat: "MEDICO", label: "Médicos" },
+        { cat: "DENTISTA", label: "Dentistas" }
       ];
 
   grid.innerHTML = opcoes.map(op => `
-    <button type="button" class="cat-tile ${categoriaAtiva === op.cat ? "active" : ""}" data-cat="${op.cat}">
-      <span class="cat-icon-box">${op.icon}</span>
+    <button type="button" class="cat-tile ${categoriaAtiva === op.cat ? "active" : ""}" data-cat="${op.cat}" style="justify-content:center; padding:10px 8px;">
       <span class="cat-label">${op.label}</span>
     </button>
   `).join("");
