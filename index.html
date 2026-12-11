@@ -1,4 +1,4 @@
-<!-- PPT 007 — index.html (Minha Saúde) -->
+<!-- PPT 008 — index.html (Minha Saúde) -->
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -21,14 +21,15 @@
       --privado-soft: #ccfbf1;
       --especialista: #4338ca;
       --especialista-soft: #e0e7ff;
+      --odonto: #0284c7;
       --danger: #dc2626;
       --danger-soft: #fee2e2;
       --bg-outer: #cbd5e1;
       --bg-app: #f1f5f9;
       --card: #ffffff;
       --text: #0f172a;
-      --muted: #64748b;
-      --border: #cbd5e1;
+      --muted: #475569;
+      --border: #94a3b8;
     }
 
     * {
@@ -59,10 +60,10 @@
       flex-direction: column;
     }
 
-    button, a.btn-link, .cat-tile, .esp-step-btn {
+    button, a.btn-link, .esp-step-btn {
       transition: transform 0.12s ease, background-color 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
     }
-    button:active, a.btn-link:active, .cat-tile:active, .esp-step-btn:active {
+    button:active, a.btn-link:active, .esp-step-btn:active {
       transform: scale(0.96);
     }
 
@@ -87,21 +88,22 @@
       margin-bottom: 18px;
     }
     .onboarding-logo h1 {
-      font-size: 1.7rem;
+      font-size: 1.75rem;
       font-weight: 900;
     }
     .onboarding-logo p {
-      font-size: 0.92rem;
-      opacity: 0.94;
+      font-size: 0.94rem;
+      font-weight: 700;
+      opacity: 0.95;
       margin-top: 4px;
     }
 
     .app-header {
       background: linear-gradient(135deg, #0f766e 0%, #0d9488 100%);
       color: #fff;
-      padding: 18px 16px 22px 16px;
-      border-bottom-left-radius: 24px;
-      border-bottom-right-radius: 24px;
+      padding: 16px 16px 18px 16px;
+      border-bottom-left-radius: 22px;
+      border-bottom-right-radius: 22px;
       box-shadow: 0 4px 14px rgba(15, 118, 110, 0.22);
     }
     .header-row {
@@ -118,18 +120,19 @@
       gap: 8px;
     }
     .app-sub {
-      font-size: 0.85rem;
-      opacity: 0.94;
+      font-size: 0.88rem;
+      font-weight: 700;
+      opacity: 0.96;
       margin-top: 3px;
     }
     .btn-gps-mini {
-      background: rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.22);
       color: #fff;
-      border: 1.5px solid rgba(255, 255, 255, 0.45);
+      border: 1.5px solid rgba(255, 255, 255, 0.5);
       border-radius: 999px;
       padding: 9px 14px;
-      font-size: 0.84rem;
-      font-weight: 800;
+      font-size: 0.88rem;
+      font-weight: 900;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
@@ -138,85 +141,102 @@
     }
 
     .app-content {
-      padding: 14px;
+      padding: 12px 14px 16px 14px;
       flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ZONA SUPERIOR: Abas independentes, enxutas, sem fotinhas, fonte maior e em negrito */
+    .zona-superior {
+      display: flex;
+      flex-direction: column;
     }
 
     .segment-tabs {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-      background: #cbd5e1;
-      padding: 6px;
-      border-radius: 18px;
-      margin-bottom: 14px;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
     }
     .seg-btn {
-      border: none;
-      border-radius: 14px;
-      padding: 10px 6px;
-      font-size: 0.78rem;
-      font-weight: 800;
+      min-height: 44px;
+      border: 2px solid #94a3b8;
+      border-radius: 12px;
+      padding: 8px 10px;
+      font-size: 0.94rem;
+      font-weight: 900;
       cursor: pointer;
-      background: transparent;
-      color: #334155;
+      background: #ffffff;
+      color: #0f172a;
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 4px;
       text-align: center;
       line-height: 1.15;
     }
-    .seg-icon { font-size: 1.25rem; line-height: 1; }
     .seg-btn.active-publico {
       background: var(--publico);
+      border-color: var(--publico);
       color: #fff;
-      box-shadow: 0 4px 12px rgba(3, 105, 161, 0.32);
+      box-shadow: 0 4px 10px rgba(3, 105, 161, 0.25);
     }
     .seg-btn.active-privado {
       background: var(--privado);
+      border-color: var(--privado);
       color: #fff;
-      box-shadow: 0 4px 12px rgba(15, 118, 110, 0.32);
+      box-shadow: 0 4px 10px rgba(15, 118, 110, 0.25);
     }
     .seg-btn.active-especialista {
       background: var(--especialista);
+      border-color: var(--especialista);
       color: #fff;
-      box-shadow: 0 4px 12px rgba(67, 56, 202, 0.32);
+      box-shadow: 0 4px 10px rgba(67, 56, 202, 0.25);
+    }
+    .seg-btn.active-odonto {
+      background: var(--odonto);
+      border-color: var(--odonto);
+      color: #fff;
+      box-shadow: 0 4px 10px rgba(2, 132, 199, 0.25);
     }
 
     .filter-card {
       background: var(--card);
-      border: 1.5px solid #cbd5e1;
-      border-radius: 20px;
+      border: 1.5px solid #94a3b8;
+      border-radius: 18px;
       padding: 14px;
       margin-bottom: 12px;
-      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
     }
     .row-2 {
       display: grid;
-      grid-template-columns: 92px 1fr;
+      grid-template-columns: 98px 1fr;
       gap: 8px;
       margin-bottom: 10px;
     }
     label {
       display: block;
-      font-size: 0.74rem;
-      font-weight: 800;
-      color: var(--muted);
+      font-size: 0.84rem;
+      font-weight: 900;
+      color: #0f172a;
       text-transform: uppercase;
-      margin-bottom: 4px;
+      margin-bottom: 5px;
     }
     input, select, textarea {
       width: 100%;
       height: 44px;
       padding: 0 12px;
-      border: 1.5px solid #94a3b8;
+      border: 1.5px solid #64748b;
       border-radius: 12px;
-      font-size: 0.94rem;
+      font-size: 0.98rem;
+      font-weight: 700;
       background: #f8fafc;
-      color: var(--text);
+      color: #0f172a;
       outline: none;
+    }
+    input::placeholder, textarea::placeholder {
+      font-weight: 700;
+      color: #64748b;
     }
     textarea {
       height: auto;
@@ -227,27 +247,70 @@
       border-color: var(--primary);
       background: #fff;
     }
-    .filter-actions {
+
+    .saude-publica-acao-row {
+      display: grid;
+      grid-template-columns: 118px 1fr;
+      gap: 10px;
+      align-items: end;
+      margin-top: 12px;
+    }
+    .saude-publica-bloco {
+      display: flex;
+      flex-direction: column;
+    }
+    .saude-publica-titulo {
+      font-size: 0.78rem;
+      font-weight: 900;
+      color: var(--publico);
+      text-transform: uppercase;
+      text-align: center;
+      margin-bottom: 4px;
+      line-height: 1.1;
+    }
+    .btn-saude-publica-box {
+      height: 46px;
+      width: 100%;
+      border: 2px solid var(--publico);
+      background: var(--publico-soft);
+      color: var(--publico);
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 900;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 8px;
+    }
+    .btn-saude-publica-box.ativa {
+      background: var(--publico);
+      color: #ffffff;
+    }
+
+    .filter-footer-superior {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 10px;
       margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid #e2e8f0;
     }
     .check-24h {
       display: flex;
       align-items: center;
       gap: 8px;
-      font-size: 0.88rem;
-      font-weight: 800;
-      color: var(--text);
+      font-size: 0.94rem;
+      font-weight: 900;
+      color: #0f172a;
       text-transform: none;
       margin: 0;
       cursor: pointer;
     }
     .check-24h input {
-      width: 19px;
-      height: 19px;
+      width: 20px;
+      height: 20px;
       accent-color: var(--primary);
     }
     .btn-primary {
@@ -255,10 +318,10 @@
       color: #fff;
       border: none;
       border-radius: 12px;
-      height: 44px;
+      height: 46px;
       padding: 0 18px;
-      font-size: 0.92rem;
-      font-weight: 800;
+      font-size: 0.96rem;
+      font-weight: 900;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
@@ -266,38 +329,48 @@
       gap: 6px;
     }
 
-    .cat-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
+    .coluna-publica-alfabetica {
+      background: #ffffff;
+      border: 2px solid var(--publico);
+      border-radius: 16px;
+      padding: 12px;
       margin-bottom: 12px;
     }
-    .cat-tile {
-      background: #ffffff;
-      border: 2px solid #94a3b8;
-      border-radius: 16px;
-      padding: 11px 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      cursor: pointer;
-      box-shadow: 0 3px 8px rgba(15, 23, 42, 0.08);
-      text-align: center;
+    .coluna-publica-cabecalho {
+      font-size: 0.92rem;
+      font-weight: 900;
+      color: var(--publico);
+      margin-bottom: 8px;
     }
-    .cat-label {
-      font-size: 0.84rem;
+    .coluna-publica-item {
+      width: 100%;
+      text-align: left;
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 6px;
+      font-size: 0.9rem;
       font-weight: 800;
       color: #0f172a;
-      line-height: 1.2;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
     }
-    .cat-tile.active {
-      background: #0f172a;
-      border-color: #0f172a;
-      box-shadow: 0 6px 14px rgba(15, 23, 42, 0.24);
+    .coluna-publica-item.selecionado {
+      background: var(--publico-soft);
+      border-color: var(--publico);
+      color: var(--publico);
     }
-    .cat-tile.active .cat-label {
-      color: #ffffff;
+
+    .clinica-filtro-medico-box {
+      background: #f0fdfa;
+      border: 1.5px solid #5eead4;
+      border-radius: 14px;
+      padding: 10px 12px;
+      margin-top: 10px;
     }
 
     /* 3 Ícones Integrados (Especialidade -> Médico -> Localização/Transporte) */
@@ -310,31 +383,26 @@
     .esp-step-btn {
       background: #ffffff;
       border: 2px solid #94a3b8;
-      border-radius: 16px;
+      border-radius: 14px;
       padding: 10px 6px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 4px;
+      gap: 3px;
       cursor: pointer;
       text-align: center;
-      box-shadow: 0 3px 8px rgba(15, 23, 42, 0.08);
-    }
-    .esp-step-btn .step-ico {
-      font-size: 1.35rem;
-      line-height: 1;
     }
     .esp-step-btn .step-title {
-      font-size: 0.78rem;
-      font-weight: 800;
+      font-size: 0.84rem;
+      font-weight: 900;
       color: #0f172a;
       line-height: 1.15;
     }
     .esp-step-btn .step-sub {
-      font-size: 0.68rem;
-      font-weight: 700;
-      color: #64748b;
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: #475569;
       max-width: 100%;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -343,7 +411,6 @@
     .esp-step-btn.active {
       background: var(--especialista);
       border-color: var(--especialista);
-      box-shadow: 0 6px 14px rgba(67, 56, 202, 0.28);
     }
     .esp-step-btn.active .step-title,
     .esp-step-btn.active .step-sub {
@@ -366,18 +433,18 @@
     }
 
     .status-text {
-      font-size: 0.85rem;
-      font-weight: 800;
+      font-size: 0.9rem;
+      font-weight: 900;
       color: var(--primary-dark);
       margin-bottom: 10px;
     }
     .place-card {
       background: #fff;
       border: 1.5px solid #94a3b8;
-      border-radius: 18px;
-      padding: 15px;
-      margin-bottom: 12px;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.07);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 10px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
     }
     .place-top {
       display: flex;
@@ -387,34 +454,36 @@
     }
     .place-name {
       font-size: 1rem;
-      font-weight: 800;
+      font-weight: 900;
       color: var(--text);
       line-height: 1.3;
     }
     .place-cat {
-      font-size: 0.82rem;
-      font-weight: 700;
+      font-size: 0.84rem;
+      font-weight: 800;
       margin-top: 3px;
     }
     .tag-pub { color: var(--publico); }
     .tag-priv { color: var(--privado); }
     .tag-esp { color: var(--especialista); }
+    .tag-odo { color: var(--odonto); }
 
     .badge {
       padding: 5px 10px;
       border-radius: 999px;
-      font-size: 0.72rem;
-      font-weight: 800;
+      font-size: 0.74rem;
+      font-weight: 900;
       white-space: nowrap;
     }
     .b-24h { background: #dbeafe; color: #1d4ed8; }
     .b-std { background: #e2e8f0; color: #334155; }
 
     .place-addr {
-      font-size: 0.86rem;
-      color: #475569;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #334155;
       margin-top: 8px;
-      line-height: 1.45;
+      line-height: 1.4;
     }
     .chips {
       display: flex;
@@ -423,8 +492,8 @@
       margin-top: 9px;
     }
     .chip {
-      font-size: 0.76rem;
-      font-weight: 800;
+      font-size: 0.78rem;
+      font-weight: 900;
       padding: 4px 9px;
       border-radius: 8px;
     }
@@ -433,7 +502,7 @@
     .place-btns {
       display: flex;
       gap: 8px;
-      margin-top: 13px;
+      margin-top: 12px;
     }
     .btn-link {
       flex: 1;
@@ -444,8 +513,8 @@
       gap: 6px;
       text-decoration: none;
       border-radius: 12px;
-      font-size: 0.86rem;
-      font-weight: 800;
+      font-size: 0.88rem;
+      font-weight: 900;
       border: none;
       cursor: pointer;
     }
@@ -453,21 +522,45 @@
     .btn-route { background: #0284c7; color: #fff; }
     .btn-select-doc { background: var(--especialista); color: #fff; }
 
+    /* ZONA INFERIOR: Divisão separada destinada exclusivamente a propagandas / patrocínio */
+    .zona-inferior-propaganda {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 3px solid #94a3b8;
+    }
+    .zona-inferior-titulo {
+      font-size: 0.82rem;
+      font-weight: 900;
+      color: #334155;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 8px;
+    }
     .sponsor-box {
       background: linear-gradient(90deg, #eff6ff, #f0fdfa);
       border: 1.5px solid #93c5fd;
       border-radius: 16px;
-      padding: 13px 14px;
-      margin-bottom: 12px;
+      padding: 14px;
+      margin-bottom: 10px;
       box-shadow: 0 3px 10px rgba(3, 105, 161, 0.08);
+    }
+    .sponsor-vazio {
+      background: #ffffff;
+      border: 1.5px dashed #94a3b8;
+      border-radius: 16px;
+      padding: 16px 14px;
+      text-align: center;
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: #475569;
     }
 
     .section-divider {
       border-top: 1px dashed #cbd5e1;
       padding-top: 10px;
       margin-top: 4px;
-      font-size: 0.78rem;
-      font-weight: 800;
+      font-size: 0.8rem;
+      font-weight: 900;
       color: var(--primary-dark);
       text-transform: uppercase;
     }
@@ -495,12 +588,12 @@
       align-items: center;
       justify-content: center;
       gap: 3px;
-      font-size: 0.78rem;
-      font-weight: 800;
+      font-size: 0.82rem;
+      font-weight: 900;
       color: var(--muted);
       cursor: pointer;
     }
-    .nav-icon { font-size: 1.45rem; line-height: 1; }
+    .nav-icon { font-size: 1.35rem; line-height: 1; }
     .nav-item.active {
       background: var(--primary-soft);
       border-color: #5eead4;
@@ -528,7 +621,7 @@
       box-shadow: 0 10px 20px rgba(0,0,0,0.15);
       margin-top: 4px;
     }
-    .sug-item { padding: 11px 12px; font-size: 0.9rem; border-bottom: 1px solid #f1f5f9; cursor: pointer; }
+    .sug-item { padding: 11px 12px; font-size: 0.92rem; font-weight: 700; border-bottom: 1px solid #f1f5f9; cursor: pointer; }
 
     .sub-screen { display: none; }
     .sos-grid {
@@ -555,11 +648,11 @@
     <section class="onboarding-screen" id="telaEntrada">
       <div class="onboarding-logo">
         <h1>🩺 Minha Saúde</h1>
-        <p>Guia rápido de hospitais, UPAs, clínicas e médicos especialistas</p>
+        <p>Guia rápido de hospitais, UPAs, clínicas, especialistas e odontologia</p>
       </div>
       <div class="onboarding-box">
-        <h2 style="font-size:1.15rem; margin-bottom:4px;">Primeiro Acesso</h2>
-        <p style="font-size:0.85rem; color:#64748b; margin-bottom:14px;">
+        <h2 style="font-size:1.2rem; font-weight:900; margin-bottom:4px;">Primeiro Acesso</h2>
+        <p style="font-size:0.88rem; font-weight:700; color:#475569; margin-bottom:14px;">
           Preencha uma única vez para personalizar sua cidade, plano e ficha de emergência.
         </p>
         <div style="display:grid; gap:11px;">
@@ -586,19 +679,19 @@
             <label for="cadPlano">Plano de Saúde (Opcional)</label>
             <select id="cadPlano">
               <option value="Nenhum">Não tenho plano (Uso Rede Pública ou Particular)</option>
-              <option value="GEAP">GEAP</option>
-              <option value="Unimed">Unimed</option>
-              <option value="Bradesco Saúde">Bradesco Saúde</option>
               <option value="Amil">Amil</option>
-              <option value="SulAmérica">SulAmérica</option>
-              <option value="Hapvida NotreDame">Hapvida NotreDame</option>
+              <option value="Bradesco Saúde">Bradesco Saúde</option>
+              <option value="Care Plus">Care Plus</option>
               <option value="Cassi">Cassi</option>
-              <option value="Saúde Petrobras">Saúde Petrobras</option>
+              <option value="GEAP">GEAP</option>
+              <option value="Golden Cross">Golden Cross</option>
+              <option value="Hapvida NotreDame">Hapvida NotreDame</option>
+              <option value="Omint">Omint</option>
               <option value="Porto Saúde">Porto Saúde</option>
               <option value="Prevent Senior">Prevent Senior</option>
-              <option value="Golden Cross">Golden Cross</option>
-              <option value="Care Plus">Care Plus</option>
-              <option value="Omint">Omint</option>
+              <option value="Saúde Petrobras">Saúde Petrobras</option>
+              <option value="SulAmérica">SulAmérica</option>
+              <option value="Unimed">Unimed</option>
             </select>
           </div>
 
@@ -619,13 +712,13 @@
           <button type="button" class="btn-primary" id="btnSalvarCadastro" style="width:100%; height:48px; margin-top:4px;">
             Salvar e Entrar no App
           </button>
-          <div id="msgCadastro" style="font-size:0.84rem; font-weight:700; text-align:center;"></div>
+          <div id="msgCadastro" style="font-size:0.86rem; font-weight:800; text-align:center;"></div>
         </div>
       </div>
     </section>
 
     <!-- =====================================================================
-         BLOCO 3: CABEÇALHO, 3 FRENTES INDEPENDENTES E FILTROS (HTML)
+         BLOCO 3: CABEÇALHO E ZONA SUPERIOR (ABAS, FILTROS E BUSCAR AGORA) (HTML)
          ===================================================================== -->
     <div id="appPrincipal" style="display:none; flex:1; flex-direction:column;">
       <header class="app-header">
@@ -640,83 +733,94 @@
 
       <main class="app-content">
         <div id="viewInicio">
-          <div class="segment-tabs">
-            <button type="button" class="seg-btn active-publico" id="tabPublico">
-              <span class="seg-icon">🏛️</span>
-              <span>Rede Pública</span>
-            </button>
-            <button type="button" class="seg-btn" id="tabPrivado">
-              <span class="seg-icon">🏥</span>
-              <span>Rede Privada</span>
-            </button>
-            <button type="button" class="seg-btn" id="tabEspecialistas">
-              <span class="seg-icon">👨‍⚕️</span>
-              <span>Consultórios / Especialistas</span>
-            </button>
-          </div>
+          <div class="zona-superior">
+            <div class="segment-tabs">
+              <button type="button" class="seg-btn active-publico" id="tabPublico">Rede Pública</button>
+              <button type="button" class="seg-btn" id="tabPrivado">Rede Privada</button>
+              <button type="button" class="seg-btn" id="tabEspecialistas">Consultórios / Especialistas</button>
+              <button type="button" class="seg-btn" id="tabOdonto">Odontologia</button>
+            </div>
 
-          <div class="filter-card">
-            <div class="row-2">
+            <div class="filter-card">
+              <div class="row-2">
+                <div>
+                  <label for="ufSelect">UF</label>
+                  <select id="ufSelect"></select>
+                </div>
+                <div style="position:relative;">
+                  <label for="cidadeInput">Cidade</label>
+                  <input id="cidadeInput" type="text" autocomplete="off" placeholder="Escolha ou digite a cidade..." />
+                  <div id="cidadeSugestoes" class="sug-box"></div>
+                </div>
+              </div>
+
+              <div id="boxFiltroPlano" style="display:none; margin-bottom:10px;">
+                <label for="planoFiltro">Atendimento por Convênio / Particular</label>
+                <select id="planoFiltro">
+                  <option value="TODOS_PRIVADOS">Todos (Planos e Particular)</option>
+                  <option value="Amil">Amil</option>
+                  <option value="Bradesco Saúde">Bradesco Saúde</option>
+                  <option value="Care Plus">Care Plus</option>
+                  <option value="Cassi">Cassi</option>
+                  <option value="GEAP">GEAP</option>
+                  <option value="Golden Cross">Golden Cross</option>
+                  <option value="Hapvida NotreDame">Hapvida NotreDame</option>
+                  <option value="Omint">Omint</option>
+                  <option value="PARTICULAR">Somente Particular</option>
+                  <option value="Porto Saúde">Porto Saúde</option>
+                  <option value="Prevent Senior">Prevent Senior</option>
+                  <option value="Saúde Petrobras">Saúde Petrobras</option>
+                  <option value="SulAmérica">SulAmérica</option>
+                  <option value="Unimed">Unimed</option>
+                </select>
+              </div>
+
               <div>
-                <label for="ufSelect">UF</label>
-                <select id="ufSelect"></select>
+                <label for="buscaTexto" id="labelBuscaTexto">Especialidade ou Nome</label>
+                <input id="buscaTexto" type="text" placeholder="Ex: UPA, Hospital, Clínica, Especialista..." />
               </div>
-              <div style="position:relative;">
-                <label for="cidadeInput">Cidade</label>
-                <input id="cidadeInput" type="text" autocomplete="off" placeholder="Escolha ou digite a cidade..." />
-                <div id="cidadeSugestoes" class="sug-box"></div>
+
+              <div class="saude-publica-acao-row" id="blocoAcaoPublica">
+                <div class="saude-publica-bloco">
+                  <span class="saude-publica-titulo">SAÚDE PÚBLICA</span>
+                  <button type="button" class="btn-saude-publica-box" id="btnSaudePublicaColuna">
+                    Locais A–Z
+                  </button>
+                </div>
+                <button type="button" class="btn-primary" id="btnBuscarAgora" style="width:100%;">
+                  🔍 Buscar Agora
+                </button>
               </div>
-            </div>
 
-            <div id="boxFiltroPlano" style="display:none; margin-bottom:10px;">
-              <label for="planoFiltro">Atendimento por Convênio / Particular</label>
-              <select id="planoFiltro">
-                <option value="TODOS_PRIVADOS">Todos (Planos e Particular)</option>
-                <option value="PARTICULAR">Somente Particular</option>
-                <option value="GEAP">GEAP</option>
-                <option value="Unimed">Unimed</option>
-                <option value="Bradesco Saúde">Bradesco Saúde</option>
-                <option value="Amil">Amil</option>
-                <option value="SulAmérica">SulAmérica</option>
-                <option value="Hapvida NotreDame">Hapvida NotreDame</option>
-                <option value="Cassi">Cassi</option>
-                <option value="Saúde Petrobras">Saúde Petrobras</option>
-                <option value="Porto Saúde">Porto Saúde</option>
-                <option value="Prevent Senior">Prevent Senior</option>
-                <option value="Golden Cross">Golden Cross</option>
-                <option value="Care Plus">Care Plus</option>
-                <option value="Omint">Omint</option>
-              </select>
-            </div>
-
-            <div>
-              <label for="buscaTexto" id="labelBuscaTexto">Especialidade ou Nome</label>
-              <input id="buscaTexto" type="text" placeholder="Ex: UPA, Hospital, Clínica, Cardiologista..." />
-            </div>
-
-            <div class="filter-actions">
-              <label class="check-24h">
-                <input type="checkbox" id="somente24h" />
-                Plantão 24h
-              </label>
-              <button type="button" class="btn-primary" id="btnBuscarAgora">🔍 Buscar Agora</button>
+              <div class="filter-footer-superior" id="rodapeSuperiorFinal">
+                <label class="check-24h">
+                  <input type="checkbox" id="somente24h" />
+                  Plantão 24h
+                </label>
+                <button type="button" class="btn-primary" id="btnBuscarAgoraRodape" style="display:none;">
+                  🔍 Buscar Agora
+                </button>
+              </div>
             </div>
           </div>
 
           <!-- ===============================================================
-               BLOCO 4: ÁREA DE PATROCÍNIO, CATEGORIAS/3 ÍCONES E RESULTADOS (HTML)
+               BLOCO 4: ÁREA DE RESULTADOS (SUPERIOR) E ZONA INFERIOR DE PROPAGANDAS (HTML)
                =============================================================== -->
-          <div id="areaPatrocinadores"></div>
-
-          <div class="cat-grid" id="categoriasGrid"></div>
+          <div id="colunaSaudePublicaAlfabetica" class="coluna-publica-alfabetica" style="display:none;"></div>
           <div id="painelEspecialistasIntegrado" style="display:none;"></div>
 
           <div id="statusBusca" class="status-text"></div>
           <div id="listaResultados"></div>
+
+          <section class="zona-inferior-propaganda" id="zonaInferiorPropaganda">
+            <div class="zona-inferior-titulo">📢 Propagandas e Patrocínios</div>
+            <div id="areaPatrocinadores"></div>
+          </section>
         </div>
 
         <div id="viewSos" class="sub-screen">
-          <h2 style="font-size:1.15rem; color:#dc2626; margin-bottom:12px;">🚨 Emergência (Ligação Direta)</h2>
+          <h2 style="font-size:1.15rem; font-weight:900; color:#dc2626; margin-bottom:12px;">🚨 Emergência (Ligação Direta)</h2>
           <div class="sos-grid">
             <div class="sos-card">
               <div class="sos-num">192</div>
@@ -759,8 +863,8 @@
 
         <div id="viewPerfil" class="sub-screen">
           <div class="filter-card">
-            <h2 style="font-size:1.15rem; margin-bottom:4px;">👤 Meu Cadastro e Ficha Médica</h2>
-            <p style="font-size:0.84rem; color:#64748b; margin-bottom:14px;">
+            <h2 style="font-size:1.15rem; font-weight:900; margin-bottom:4px;">👤 Meu Cadastro e Ficha Médica</h2>
+            <p style="font-size:0.86rem; font-weight:700; color:#475569; margin-bottom:14px;">
               Mantenha sua cidade, seu plano de saúde, alergias, medicamentos contínuos e contato de emergência salvos.
             </p>
             <div style="display:grid; gap:11px;">
@@ -787,19 +891,19 @@
                 <label for="editPlano">Plano de Saúde</label>
                 <select id="editPlano">
                   <option value="Nenhum">Não tenho plano (Uso Rede Pública ou Particular)</option>
-                  <option value="GEAP">GEAP</option>
-                  <option value="Unimed">Unimed</option>
-                  <option value="Bradesco Saúde">Bradesco Saúde</option>
                   <option value="Amil">Amil</option>
-                  <option value="SulAmérica">SulAmérica</option>
-                  <option value="Hapvida NotreDame">Hapvida NotreDame</option>
+                  <option value="Bradesco Saúde">Bradesco Saúde</option>
+                  <option value="Care Plus">Care Plus</option>
                   <option value="Cassi">Cassi</option>
-                  <option value="Saúde Petrobras">Saúde Petrobras</option>
+                  <option value="GEAP">GEAP</option>
+                  <option value="Golden Cross">Golden Cross</option>
+                  <option value="Hapvida NotreDame">Hapvida NotreDame</option>
+                  <option value="Omint">Omint</option>
                   <option value="Porto Saúde">Porto Saúde</option>
                   <option value="Prevent Senior">Prevent Senior</option>
-                  <option value="Golden Cross">Golden Cross</option>
-                  <option value="Care Plus">Care Plus</option>
-                  <option value="Omint">Omint</option>
+                  <option value="Saúde Petrobras">Saúde Petrobras</option>
+                  <option value="SulAmérica">SulAmérica</option>
+                  <option value="Unimed">Unimed</option>
                 </select>
               </div>
 
@@ -820,7 +924,7 @@
               <button type="button" class="btn-primary" id="btnAtualizarPerfil" style="width:100%; height:48px;">
                 Salvar Alterações
               </button>
-              <div id="msgPerfil" style="font-size:0.85rem; font-weight:700; color:#0f766e;"></div>
+              <div id="msgPerfil" style="font-size:0.88rem; font-weight:800; color:#0f766e;"></div>
             </div>
           </div>
         </div>
@@ -845,7 +949,7 @@
 
   <script>
     /* =====================================================================
-       BLOCO 5: CONFIGURAÇÃO SUPABASE, 26 ESTADOS + DF E VARIÁVEIS (JS)
+       BLOCO 5: SUPABASE, 26 ESTADOS + DF, 55 ESPECIALIDADES CFM E VARIÁVEIS (JS)
        ===================================================================== */
     const SUPABASE_URL = "https://xkorbbvjpjzmvjiatkzi.supabase.co";
     const SUPABASE_KEY = "sb_publishable_el47jsFKpsEq08THtdt9XQ__ZbVyUh-";
@@ -881,28 +985,82 @@
       { sigla: "TO", nome: "Tocantins" }
     ];
 
-    const LISTA_ESPECIALIDADES = [
-      { id: "TODOS", nome: "Todas Especialidades" },
-      { id: "CARDIOLOGISTA", nome: "Cardiologista" },
-      { id: "PNEUMOLOGISTA", nome: "Pneumologista" },
-      { id: "ORTOPEDISTA", nome: "Ortopedista" },
-      { id: "PEDIATRA", nome: "Pediatra" },
-      { id: "GINECOLOGISTA", nome: "Ginecologista" },
-      { id: "DERMATOLOGISTA", nome: "Dermatologista" },
-      { id: "DENTISTA", nome: "Odontologia" }
-    ];
+    // 55 especialidades médicas reconhecidas no Brasil (CFM/AMB), em ordem alfabética
+    const ESPECIALIDADES_MEDICAS_BRASIL = [
+      "Acupuntura",
+      "Alergia e Imunologia",
+      "Anestesiologia",
+      "Angiologia",
+      "Cardiologia",
+      "Cirurgia Cardiovascular",
+      "Cirurgia da Mão",
+      "Cirurgia de Cabeça e Pescoço",
+      "Cirurgia do Aparelho Digestivo",
+      "Cirurgia Geral",
+      "Cirurgia Oncológica",
+      "Cirurgia Pediátrica",
+      "Cirurgia Plástica",
+      "Cirurgia Torácica",
+      "Cirurgia Vascular",
+      "Clínica Médica",
+      "Coloproctologia",
+      "Dermatologia",
+      "Endocrinologia e Metabologia",
+      "Endoscopia",
+      "Gastroenterologia",
+      "Genética Médica",
+      "Geriatria",
+      "Ginecologia e Obstetrícia",
+      "Hematologia e Hemoterapia",
+      "Homeopatia",
+      "Infectologia",
+      "Mastologia",
+      "Medicina de Emergência",
+      "Medicina de Família e Comunidade",
+      "Medicina do Trabalho",
+      "Medicina do Tráfego",
+      "Medicina Esportiva",
+      "Medicina Física e Reabilitação",
+      "Medicina Intensiva",
+      "Medicina Legal e Perícia Médica",
+      "Medicina Nuclear",
+      "Medicina Preventiva e Social",
+      "Nefrologia",
+      "Neurocirurgia",
+      "Neurologia",
+      "Nutrologia",
+      "Oftalmologia",
+      "Oncologia Clínica",
+      "Ortopedia e Traumatologia",
+      "Otorrinolaringologia",
+      "Patologia",
+      "Patologia Clínica / Medicina Laboratorial",
+      "Pediatria",
+      "Pneumologia",
+      "Psiquiatria",
+      "Radiologia e Diagnóstico por Imagem",
+      "Radioterapia",
+      "Reumatologia",
+      "Urologia"
+    ].sort((a, b) => a.localeCompare(b, "pt-BR", { sensitivity: "base" }));
 
     let cidadesPorUfCache = {};
     let cidadeSelecionada = "";
     let redeAtual = "PUBLICO";
-    let categoriaAtiva = "TODOS";
     let resultadosBrutos = [];
     let planoUsuarioAtual = "Nenhum";
 
-    // Controle dos 3 ícones integrados (Especialidade -> Médico -> Localização/Transporte)
+    // Controle coluna Saúde Pública A–Z
+    let colunaSaudePublicaAberta = false;
+    let localPublicoSelecionado = null;
+
+    // Controle dos 3 ícones integrados para Consultórios / Especialistas médicos
     let etapaEspecialista = "ESPECIALIDADE";
-    let especialidadeEscolhida = "TODOS";
+    let especialidadeEscolhida = "TODAS";
     let medicoSelecionado = null;
+
+    // Controle de médico buscado dentro de Clínica Especializada (Rede Privada)
+    let filtroMedicoPorClinica = {};
 
     const ufSelect = document.getElementById("ufSelect");
     const cidadeInput = document.getElementById("cidadeInput");
@@ -911,10 +1069,19 @@
     const listaResultados = document.getElementById("listaResultados");
 
     /* =====================================================================
-       BLOCO 6: CLASSIFICAÇÃO PÚBLICO X PRIVADO X ESPECIALISTAS E UTILITÁRIOS (JS)
+       BLOCO 6: CLASSIFICAÇÃO E UTILITÁRIOS (JS)
        ===================================================================== */
     function normalizar(str) {
       return String(str || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+    }
+
+    function ordenarAlfabetico(lista, campo = "nome") {
+      return [...lista].sort((a, b) =>
+        String(a[campo] || "").trim().localeCompare(String(b[campo] || "").trim(), "pt-BR", {
+          sensitivity: "base",
+          numeric: true
+        })
+      );
     }
 
     function formatarTelefoneDigitacao(valor) {
@@ -950,31 +1117,27 @@
       return false;
     }
 
-    function isItemMedicoOuDentista(item) {
+    function isOdontologia(item) {
       const catItem = String(item.categoria || "").toUpperCase();
       const tudoNorm = normalizar(`${item.nome} ${item.subcategoria} ${catItem}`);
-      if (["MEDICO", "DENTISTA", "MEDICO_DENTISTA"].includes(catItem)) return true;
-      const termosMedDent = [
-        "dr.", "dra.", "doutor", "doutora", "medico", "cardiolog", "pneumolog",
-        "ortoped", "dermatolog", "ginecolog", "pediatr", "neurolog", "oftalmolog",
-        "otorrino", "urolog", "endocrin", "gastro", "psiquiatr", "vascular",
-        "reumatolog", "oncolog", "odont", "dentist"
-      ];
-      return termosMedDent.some(t => tudoNorm.includes(t));
+      return catItem === "DENTISTA" || catItem === "ODONTOLOGIA" || tudoNorm.includes("odonto") || tudoNorm.includes("dentist") || tudoNorm.includes("ortodont");
     }
 
-    function isConsultorioOuEspecialista(item) {
-      if (isEstabelecimentoPublico(item)) return false;
+    function isConsultorioMedicoProprio(item) {
+      if (isEstabelecimentoPublico(item) || isOdontologia(item)) return false;
       const catItem = String(item.categoria || "").toUpperCase();
       const tudoNorm = normalizar(`${item.nome} ${item.subcategoria} ${catItem}`);
-      if (["MEDICO", "CLINICA", "DENTISTA", "MEDICO_DENTISTA"].includes(catItem)) return true;
-      const termosEsp = [
-        "consultorio", "clinica", "dr.", "dra.", "doutor", "doutora", "medico",
-        "cardiolog", "pneumolog", "ortoped", "dermatolog", "ginecolog", "pediatr",
-        "neurolog", "oftalmolog", "otorrino", "urolog", "endocrin", "gastro",
-        "psiquiatr", "vascular", "reumatolog", "oncolog", "odont", "dentist"
-      ];
-      return termosEsp.some(t => tudoNorm.includes(t));
+      if (catItem === "MEDICO") return true;
+      const temDrOuConsultorio = ["consultorio", "dr.", "dra.", "doutor", "doutora", "especialista"].some(t => tudoNorm.includes(t));
+      const temEspecialidade = ESPECIALIDADES_MEDICAS_BRASIL.some(esp => tudoNorm.includes(normalizar(esp).slice(0, 7)));
+      return temDrOuConsultorio && temEspecialidade;
+    }
+
+    function isClinicaPrivadaEspecializada(item) {
+      if (isEstabelecimentoPublico(item) || isOdontologia(item) || isConsultorioMedicoProprio(item)) return false;
+      const catItem = String(item.categoria || "").toUpperCase();
+      const tudoNorm = normalizar(`${item.nome} ${item.subcategoria} ${catItem}`);
+      return ["CLINICA", "HOSPITAL", "EXAME"].includes(catItem) || tudoNorm.includes("clinica") || tudoNorm.includes("hospital") || tudoNorm.includes("diagnost");
     }
 
     /* =====================================================================
@@ -1020,6 +1183,7 @@
         listaCidades.unshift({ nome: "Fernando de Noronha", uf: "PE" });
       }
 
+      listaCidades = ordenarAlfabetico(listaCidades, "nome");
       cidadesPorUfCache[sigla] = listaCidades;
       return listaCidades;
     }
@@ -1038,7 +1202,7 @@
 
       boxEl.innerHTML = matches.map(c => `
         <div class="sug-item" data-nome="${c.nome}" data-uf="${c.uf}">
-          <strong>${c.nome}</strong> <span style="color:#64748b;">(${c.uf})</span>
+          <strong>${c.nome}</strong> <span style="color:#475569;">(${c.uf})</span>
         </div>
       `).join("");
       boxEl.style.display = "block";
@@ -1053,7 +1217,7 @@
     }
 
     /* =====================================================================
-       BLOCO 8: ROBÔ DE BUSCA AUTOMÁTICA E SUPABASE (JS)
+       BLOCO 8: BUSCA NO SUPABASE E ROBÔ OSM (JS)
        ===================================================================== */
     async function buscarEstabelecimentos() {
       const uf = ufSelect.value.trim();
@@ -1065,12 +1229,8 @@
         return;
       }
 
-      const nomeFrente = redeAtual === "PUBLICO"
-        ? "Rede Pública"
-        : (redeAtual === "ESPECIALISTAS" ? "Consultórios e Especialistas" : "Rede Privada");
-
-      statusBusca.textContent = `Buscando ${nomeFrente} em ${cidade}/${uf}...`;
-      carregarPatrocinadores(uf, cidade);
+      statusBusca.textContent = `Buscando em ${cidade}/${uf}...`;
+      carregarPropagandasInferiores(uf, cidade);
 
       let query = db.from("estabelecimentos_saude").select("*").ilike("cidade", cidade);
       if (uf) query = query.eq("uf", uf);
@@ -1079,11 +1239,11 @@
 
       if (!error && existentes && existentes.length > 0) {
         resultadosBrutos = existentes;
-        renderizarLista();
+        renderizarTela();
         return;
       }
 
-      statusBusca.textContent = `Robô mapeando hospitais, clínicas e consultórios de ${cidade}...`;
+      statusBusca.textContent = `Mapeando locais de saúde de ${cidade}...`;
       try {
         const overpassQuery = `
           [out:json][timeout:20];
@@ -1139,134 +1299,205 @@
 
         const { data: inseridos } = await db.from("estabelecimentos_saude").insert(novos).select();
         resultadosBrutos = inseridos && inseridos.length ? inseridos : novos;
-        renderizarLista();
+        renderizarTela();
       } catch {
         resultadosBrutos = [];
-        statusBusca.textContent = "Tempo esgotado na busca automática. Toque em 'Buscar Agora' novamente.";
+        statusBusca.textContent = "Tempo esgotado na busca. Toque em 'Buscar Agora' novamente.";
         listaResultados.innerHTML = "";
       }
     }
 
     /* =====================================================================
-       BLOCO 9: RENDERIZAÇÃO (3 ÍCONES INTEGRADOS, CARTÕES E PATROCÍNIOS) (JS)
+       BLOCO 9: COLUNA SAÚDE PÚBLICA A–Z, ESPECIALISTAS, PRIVADO E ODONTO (JS)
        ===================================================================== */
-    function filtrarMedicosPorEspecialidade() {
+    function gerarBotoesTransporte(item) {
+      const destino = `${item.nome}, ${item.endereco}, ${item.cidade} - ${item.uf}`;
+      const linkMaps = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(destino)}`;
+      const linkUber = `https://m.uber.com/ul/?action=setPickup&pickup=my_location&dropoff[formatted_address]=${encodeURIComponent(destino)}`;
+      const link99 = `https://99app.com/?dropoff=${encodeURIComponent(destino)}`;
+      const foneLimpo = String(item.telefone || "").replace(/\D/g, "");
+
+      return `
+        <div class="transport-grid">
+          <a class="btn-link btn-route" target="_blank" rel="noopener" href="${linkMaps}">🗺️ Rota no Mapa</a>
+          <a class="btn-link btn-uber" target="_blank" rel="noopener" href="${linkUber}">🚗 Pedir Uber</a>
+          <a class="btn-link btn-99" target="_blank" rel="noopener" href="${link99}">🚕 Pedir 99</a>
+          ${foneLimpo
+            ? `<a class="btn-link btn-call" href="tel:${foneLimpo}">📞 Ligar</a>`
+            : `<a class="btn-link btn-route" target="_blank" rel="noopener" href="${linkMaps}">🧭 Outro App GPS</a>`}
+        </div>
+      `;
+    }
+
+    function renderizarColunaSaudePublica() {
+      const box = document.getElementById("colunaSaudePublicaAlfabetica");
+      const btnToggle = document.getElementById("btnSaudePublicaColuna");
+
+      if (redeAtual !== "PUBLICO" || !colunaSaudePublicaAberta) {
+        box.style.display = "none";
+        box.innerHTML = "";
+        btnToggle.classList.remove("ativa");
+        return;
+      }
+
+      btnToggle.classList.add("ativa");
+      const texto = normalizar(document.getElementById("buscaTexto").value);
+      const so24h = document.getElementById("somente24h").checked;
+
+      const locaisPublicos = ordenarAlfabetico(
+        resultadosBrutos.filter(item => {
+          if (!isEstabelecimentoPublico(item)) return false;
+          if (so24h && !item.plantao_24h) return false;
+          if (texto) {
+            const alvo = normalizar(`${item.nome} ${item.subcategoria} ${item.endereco}`);
+            if (!alvo.includes(texto)) return false;
+          }
+          return true;
+        }),
+        "nome"
+      );
+
+      if (!locaisPublicos.length) {
+        box.style.display = "block";
+        box.innerHTML = `
+          <div class="coluna-publica-cabecalho">SAÚDE PÚBLICA (Ordem Alfabética)</div>
+          <div style="font-size:0.86rem; font-weight:700; color:#475569;">
+            Nenhum local público carregado ainda. Escolha a cidade e toque em Buscar Agora.
+          </div>
+        `;
+        return;
+      }
+
+      const detalheHtml = localPublicoSelecionado
+        ? `
+          <div class="place-card" style="margin-top:10px; border-color:#0369a1; border-width:2px;">
+            <div class="place-name">${localPublicoSelecionado.nome}</div>
+            <div class="place-addr">📍 ${localPublicoSelecionado.endereco} — ${localPublicoSelecionado.cidade}/${localPublicoSelecionado.uf}</div>
+            ${gerarBotoesTransporte(localPublicoSelecionado)}
+          </div>
+        `
+        : "";
+
+      box.style.display = "block";
+      box.innerHTML = `
+        <div class="coluna-publica-cabecalho">SAÚDE PÚBLICA — Escolha na coluna (A–Z)</div>
+        ${locaisPublicos.map((loc, idx) => {
+          const isSel = localPublicoSelecionado && localPublicoSelecionado.nome === loc.nome;
+          return `
+            <button type="button" class="coluna-publica-item ${isSel ? "selecionado" : ""}" data-pub-idx="${idx}">
+              <span>${loc.nome}</span>
+              <span>›</span>
+            </button>
+          `;
+        }).join("")}
+        ${detalheHtml}
+      `;
+
+      box.querySelectorAll(".coluna-publica-item").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const i = Number(btn.dataset.pubIdx);
+          localPublicoSelecionado = locaisPublicos[i] || null;
+          renderizarColunaSaudePublica();
+        });
+      });
+    }
+
+    function filtrarMedicosConsultorio() {
       const planoSel = document.getElementById("planoFiltro").value;
       const texto = normalizar(document.getElementById("buscaTexto").value);
       const so24h = document.getElementById("somente24h").checked;
 
-      const mapaEsp = {
-        CARDIOLOGISTA: ["cardiolog", "coracao"],
-        PNEUMOLOGISTA: ["pneumolog", "pulm"],
-        ORTOPEDISTA: ["ortoped", "traumatolog"],
-        PEDIATRA: ["pediatr", "infantil"],
-        GINECOLOGISTA: ["ginecolog", "obstetr"],
-        DERMATOLOGISTA: ["dermatolog", "pele"],
-        DENTISTA: ["odonto", "dent"]
-      };
+      return ordenarAlfabetico(
+        resultadosBrutos.filter(item => {
+          if (!isConsultorioMedicoProprio(item)) return false;
 
-      const lista = resultadosBrutos.filter(item => {
-        if (!isConsultorioOuEspecialista(item)) return false;
+          const tudoNorm = normalizar(`${item.nome} ${item.subcategoria} ${item.categoria || ""}`);
+          if (especialidadeEscolhida !== "TODAS") {
+            const chave = normalizar(especialidadeEscolhida).slice(0, 7);
+            if (!tudoNorm.includes(chave)) return false;
+          }
 
-        const catItem = String(item.categoria || "").toUpperCase();
-        const subItem = normalizar(item.subcategoria);
-        const nomeItem = normalizar(item.nome);
-        const tudoNorm = `${nomeItem} ${subItem} ${normalizar(catItem)}`;
+          if (so24h && !item.plantao_24h) return false;
 
-        if (especialidadeEscolhida !== "TODOS") {
-          const termosBusca = mapaEsp[especialidadeEscolhida] || [normalizar(especialidadeEscolhida)];
-          if (!termosBusca.some(t => tudoNorm.includes(t))) return false;
-        }
+          if (planoSel !== "TODOS_PRIVADOS") {
+            const listaPlanos = Array.isArray(item.planos_aceitos) ? item.planos_aceitos : [];
+            const temPlanoExato = listaPlanos.includes(planoSel);
+            const aceitaConsulta = planoSel !== "PARTICULAR" && listaPlanos.includes("Convênios (Consultar)");
+            if (!temPlanoExato && !aceitaConsulta) return false;
+          }
 
-        if (so24h && !item.plantao_24h) return false;
-
-        if (planoSel !== "TODOS_PRIVADOS") {
-          const listaPlanos = Array.isArray(item.planos_aceitos) ? item.planos_aceitos : [];
-          const temPlanoExato = listaPlanos.includes(planoSel);
-          const aceitaConsulta = planoSel !== "PARTICULAR" && listaPlanos.includes("Convênios (Consultar)");
-          if (!temPlanoExato && !aceitaConsulta) return false;
-        }
-
-        if (texto) {
-          const alvo = normalizar(`${item.nome} ${item.subcategoria} ${item.endereco}`);
-          if (!alvo.includes(texto)) return false;
-        }
-        return true;
-      });
-
-      lista.sort((a, b) => String(a.nome || "").localeCompare(String(b.nome || ""), "pt-BR", { sensitivity: "base", numeric: true }));
-      return lista;
+          if (texto) {
+            const alvo = normalizar(`${item.nome} ${item.subcategoria} ${item.endereco}`);
+            if (!alvo.includes(texto)) return false;
+          }
+          return true;
+        }),
+        "nome"
+      );
     }
 
-    function renderizarFluxoEspecialistas() {
+    function renderizarConsultoriosEspecialistas() {
       const painel = document.getElementById("painelEspecialistasIntegrado");
       painel.style.display = "block";
+      listaResultados.innerHTML = "";
 
-      const objEsp = LISTA_ESPECIALIDADES.find(e => e.id === especialidadeEscolhida) || LISTA_ESPECIALIDADES[0];
-      const medicosFiltrados = filtrarMedicosPorEspecialidade();
-
+      const medicosFiltrados = filtrarMedicosConsultorio();
       if (medicoSelecionado && !medicosFiltrados.some(m => m.nome === medicoSelecionado.nome)) {
         medicoSelecionado = medicosFiltrados[0] || null;
       }
 
-      const resumoMedico = medicoSelecionado ? medicoSelecionado.nome : "Selecionar";
-      const resumoLocal = medicoSelecionado ? (medicoSelecionado.endereco || medicoSelecionado.cidade) : "Ver rota / app";
+      const labelEsp = especialidadeEscolhida === "TODAS" ? "Todas (55)" : especialidadeEscolhida;
+      const labelMed = medicoSelecionado ? medicoSelecionado.nome : "Selecionar";
+      const labelLoc = medicoSelecionado ? (medicoSelecionado.endereco || medicoSelecionado.cidade) : "Mapa / Uber / 99";
 
-      let conteudoEtapa = "";
+      let etapaConteudo = "";
 
       if (etapaEspecialista === "ESPECIALIDADE") {
-        conteudoEtapa = `
-          <div class="filter-card" style="margin-bottom:10px;">
-            <label for="selectEspecialidadeStep">1. Escolha a Especialidade Médica</label>
-            <select id="selectEspecialidadeStep">
-              ${LISTA_ESPECIALIDADES.map(e => `
-                <option value="${e.id}" ${especialidadeEscolhida === e.id ? "selected" : ""}>${e.nome}</option>
+        etapaConteudo = `
+          <div class="filter-card">
+            <label for="selectEspecialidade55">1. Especialidade Médica (Ordem Alfabética)</label>
+            <select id="selectEspecialidade55">
+              <option value="TODAS" ${especialidadeEscolhida === "TODAS" ? "selected" : ""}>Todas as Especialidades Médicas</option>
+              ${ESPECIALIDADES_MEDICAS_BRASIL.map(esp => `
+                <option value="${esp}" ${especialidadeEscolhida === esp ? "selected" : ""}>${esp}</option>
               `).join("")}
             </select>
-            <button type="button" class="btn-primary" id="btnConfirmarEspecialidade" style="width:100%; margin-top:10px;">
-              Ver Médicos desta Especialidade →
+            <button type="button" class="btn-primary" id="btnAvancarParaMedicos" style="width:100%; margin-top:10px;">
+              Ir para Médicos Especialistas →
             </button>
           </div>
         `;
       } else if (etapaEspecialista === "MEDICO") {
         if (!medicosFiltrados.length) {
-          conteudoEtapa = `
+          etapaConteudo = `
             <div class="place-card" style="text-align:center;">
-              <div style="font-weight:800; color:#0f172a; margin-bottom:6px;">
-                Nenhum profissional encontrado para "${objEsp.nome}" com o filtro atual.
+              <div style="font-weight:900; margin-bottom:6px;">
+                Nenhum consultório médico encontrado para "${labelEsp}" com o filtro atual.
               </div>
-              <p style="font-size:0.84rem; color:#64748b; margin-bottom:12px;">
-                Você pode ampliar o filtro de convênio para ver todos os consultórios cadastrados na cidade.
-              </p>
-              <button type="button" class="btn-primary" id="btnAmpliarPlanoEsp" style="width:100%;">
-                Mostrar Todos (Planos e Particular)
+              <button type="button" class="btn-primary" id="btnAmpliarPlanoConsultorio" style="width:100%; margin-top:6px;">
+                Mostrar Todos os Convênios / Particular
               </button>
             </div>
           `;
         } else {
-          conteudoEtapa = medicosFiltrados.map((item, idx) => {
-            const planos = Array.isArray(item.planos_aceitos) ? item.planos_aceitos : ["PARTICULAR"];
-            const ativoCard = medicoSelecionado && medicoSelecionado.nome === item.nome;
+          etapaConteudo = medicosFiltrados.map((med, idx) => {
+            const planos = Array.isArray(med.planos_aceitos) ? med.planos_aceitos : ["PARTICULAR"];
             return `
-              <article class="place-card" style="${ativoCard ? "border-color:#4338ca; border-width:2px;" : ""}">
+              <article class="place-card">
                 <div class="place-top">
                   <div>
-                    <div class="place-name">${item.nome}</div>
-                    <div class="place-cat tag-esp">
-                      👨‍⚕️ ${objEsp.nome} • ${String(item.subcategoria || "Consultório").replace("_", " / ")}
-                    </div>
+                    <div class="place-name">${med.nome}</div>
+                    <div class="place-cat tag-esp">Consultório Médico • ${med.subcategoria || labelEsp}</div>
                   </div>
-                  <span class="badge ${item.plantao_24h ? "b-24h" : "b-std"}">
-                    ${item.plantao_24h ? "24H" : (item.horario || "Comercial")}
+                  <span class="badge ${med.plantao_24h ? "b-24h" : "b-std"}">
+                    ${med.plantao_24h ? "24H" : (med.horario || "Comercial")}
                   </span>
                 </div>
-                <div class="place-addr">${item.endereco} — ${item.cidade}/${item.uf}</div>
-                <div class="chips">
-                  ${planos.map(p => `<span class="chip chip-priv">${p}</span>`).join("")}
-                </div>
+                <div class="place-addr">${med.endereco} — ${med.cidade}/${med.uf}</div>
+                <div class="chips">${planos.map(p => `<span class="chip chip-priv">${p}</span>`).join("")}</div>
                 <div class="place-btns">
-                  <button type="button" class="btn-link btn-select-doc" data-doc-idx="${idx}">
-                    📍 Localização e Transporte (Uber / 99)
+                  <button type="button" class="btn-link btn-select-doc" data-med-idx="${idx}">
+                    Localização e Transporte (Uber / 99)
                   </button>
                 </div>
               </article>
@@ -1276,258 +1507,183 @@
       } else if (etapaEspecialista === "LOCALIZACAO") {
         const alvo = medicoSelecionado || medicosFiltrados[0] || null;
         if (!alvo) {
-          conteudoEtapa = `
-            <div class="place-card" style="text-align:center; color:#64748b;">
-              Selecione primeiro uma especialidade e um médico para ver a localização e pedir transporte.
+          etapaConteudo = `
+            <div class="place-card" style="text-align:center; font-weight:800; color:#475569;">
+              Escolha uma especialidade e um médico para ver a localização e pedir transporte.
             </div>
           `;
         } else {
-          const destinoTexto = `${alvo.nome}, ${alvo.endereco}, ${alvo.cidade} - ${alvo.uf}`;
-          const linkMaps = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(destinoTexto)}`;
-          const linkUber = `https://m.uber.com/ul/?action=setPickup&pickup=my_location&dropoff[formatted_address]=${encodeURIComponent(destinoTexto)}`;
-          const link99 = `https://99app.com/?dropoff=${encodeURIComponent(destinoTexto)}`;
-          const foneLimpo = String(alvo.telefone || "").replace(/\D/g, "");
-
-          conteudoEtapa = `
+          etapaConteudo = `
             <article class="place-card" style="border-color:#4338ca; border-width:2px;">
               <div class="place-name">${alvo.nome}</div>
-              <div class="place-cat tag-esp">👨‍⚕️ ${objEsp.nome}</div>
-              <div class="place-addr" style="font-weight:700; color:#0f172a; margin-top:10px;">
+              <div class="place-cat tag-esp">Consultório Médico • ${alvo.subcategoria || labelEsp}</div>
+              <div class="place-addr" style="color:#0f172a; margin-top:8px;">
                 📍 ${alvo.endereco} — ${alvo.cidade}/${alvo.uf}
               </div>
-              <div style="font-size:0.8rem; color:#64748b; margin-top:4px;">
-                Horário: ${alvo.plantao_24h ? "Plantão 24h" : (alvo.horario || "Horário comercial")}
-              </div>
-
-              <div class="transport-grid">
-                <a class="btn-link btn-route" target="_blank" rel="noopener" href="${linkMaps}">🗺️ Rota no Mapa</a>
-                <a class="btn-link btn-uber" target="_blank" rel="noopener" href="${linkUber}">🚗 Pedir Uber</a>
-                <a class="btn-link btn-99" target="_blank" rel="noopener" href="${link99}">🚕 Pedir 99</a>
-                ${foneLimpo
-                  ? `<a class="btn-link btn-call" href="tel:${foneLimpo}">📞 Ligar</a>`
-                  : `<a class="btn-link btn-route" target="_blank" rel="noopener" href="${linkMaps}">🧭 Outro App GPS</a>`}
-              </div>
+              ${gerarBotoesTransporte(alvo)}
             </article>
           `;
         }
       }
 
-      statusBusca.textContent = `${medicosFiltrados.length} profissional(is) em ${objEsp.nome}`;
-      listaResultados.innerHTML = "";
-
+      statusBusca.textContent = `${medicosFiltrados.length} consultório(s) em ${labelEsp}`;
       painel.innerHTML = `
         <div class="esp-flow-bar">
           <button type="button" class="esp-step-btn ${etapaEspecialista === "ESPECIALIDADE" ? "active" : ""}" data-step="ESPECIALIDADE">
-            <span class="step-ico">🩺</span>
             <span class="step-title">1. Especialidade</span>
-            <span class="step-sub">${objEsp.nome}</span>
+            <span class="step-sub">${labelEsp}</span>
           </button>
           <button type="button" class="esp-step-btn ${etapaEspecialista === "MEDICO" ? "active" : ""}" data-step="MEDICO">
-            <span class="step-ico">👨‍⚕️</span>
             <span class="step-title">2. Médico (${medicosFiltrados.length})</span>
-            <span class="step-sub">${resumoMedico}</span>
+            <span class="step-sub">${labelMed}</span>
           </button>
           <button type="button" class="esp-step-btn ${etapaEspecialista === "LOCALIZACAO" ? "active" : ""}" data-step="LOCALIZACAO">
-            <span class="step-ico">📍</span>
             <span class="step-title">3. Local / Carro</span>
-            <span class="step-sub">${resumoLocal}</span>
+            <span class="step-sub">${labelLoc}</span>
           </button>
         </div>
-        ${conteudoEtapa}
+        ${etapaConteudo}
       `;
 
       painel.querySelectorAll(".esp-step-btn").forEach(btn => {
         btn.addEventListener("click", () => {
           etapaEspecialista = btn.dataset.step;
-          renderizarFluxoEspecialistas();
+          renderizarConsultoriosEspecialistas();
         });
       });
 
-      const selEsp = document.getElementById("selectEspecialidadeStep");
+      const selEsp = document.getElementById("selectEspecialidade55");
       if (selEsp) {
         selEsp.addEventListener("change", () => {
           especialidadeEscolhida = selEsp.value;
           medicoSelecionado = null;
           etapaEspecialista = "MEDICO";
-          renderizarFluxoEspecialistas();
+          renderizarConsultoriosEspecialistas();
         });
       }
 
-      const btnConfEsp = document.getElementById("btnConfirmarEspecialidade");
-      if (btnConfEsp) {
-        btnConfEsp.addEventListener("click", () => {
+      const btnAvancar = document.getElementById("btnAvancarParaMedicos");
+      if (btnAvancar) {
+        btnAvancar.addEventListener("click", () => {
           if (selEsp) especialidadeEscolhida = selEsp.value;
           medicoSelecionado = null;
           etapaEspecialista = "MEDICO";
-          renderizarFluxoEspecialistas();
+          renderizarConsultoriosEspecialistas();
         });
       }
 
-      const btnAmpliar = document.getElementById("btnAmpliarPlanoEsp");
+      const btnAmpliar = document.getElementById("btnAmpliarPlanoConsultorio");
       if (btnAmpliar) {
         btnAmpliar.addEventListener("click", () => {
           document.getElementById("planoFiltro").value = "TODOS_PRIVADOS";
-          renderizarFluxoEspecialistas();
+          renderizarConsultoriosEspecialistas();
         });
       }
 
       painel.querySelectorAll(".btn-select-doc").forEach(btn => {
         btn.addEventListener("click", () => {
-          const idx = Number(btn.dataset.docIdx);
-          medicoSelecionado = medicosFiltrados[idx] || null;
+          const i = Number(btn.dataset.medIdx);
+          medicoSelecionado = medicosFiltrados[i] || null;
           etapaEspecialista = "LOCALIZACAO";
-          renderizarFluxoEspecialistas();
+          renderizarConsultoriosEspecialistas();
         });
       });
     }
 
-    function renderizarCategoriasPorRede() {
-      const grid = document.getElementById("categoriasGrid");
+    function renderizarTela() {
       const painelEsp = document.getElementById("painelEspecialistasIntegrado");
 
       if (redeAtual === "ESPECIALISTAS") {
-        grid.style.display = "none";
-        grid.innerHTML = "";
-        painelEsp.style.display = "block";
+        document.getElementById("colunaSaudePublicaAlfabetica").style.display = "none";
+        renderizarConsultoriosEspecialistas();
         return;
       }
 
       painelEsp.style.display = "none";
       painelEsp.innerHTML = "";
-      grid.style.display = "grid";
-
-      let opcoes = [];
-      if (redeAtual === "PUBLICO") {
-        opcoes = [
-          { cat: "TODOS", label: "Todos Públicos" },
-          { cat: "URGENCIA", label: "Urgência / Emergência" },
-          { cat: "UPA", label: "UPAs" },
-          { cat: "UBS", label: "UBS / Postos" },
-          { cat: "POLICLINICA", label: "Policlínicas e Clínicas" },
-          { cat: "IMAGEM", label: "Exames de Imagem" },
-          { cat: "LABORATORIO", label: "Exames Laboratoriais" },
-          { cat: "ESPECIALIZADO", label: "CAPS / CAIC / Especializados" }
-        ];
-      } else {
-        opcoes = [
-          { cat: "TODOS", label: "Todos Privados" },
-          { cat: "HOSPITAL", label: "Hospitais" },
-          { cat: "CLINICA", label: "Clínicas Especializadas" },
-          { cat: "EXAME", label: "Exames e Imagem" }
-        ];
-      }
-
-      grid.innerHTML = opcoes.map(op => `
-        <button type="button" class="cat-tile ${categoriaAtiva === op.cat ? "active" : ""}" data-cat="${op.cat}">
-          <span class="cat-label">${op.label}</span>
-        </button>
-      `).join("");
-
-      grid.querySelectorAll(".cat-tile").forEach(btn => {
-        btn.addEventListener("click", () => {
-          categoriaAtiva = btn.dataset.cat;
-          renderizarCategoriasPorRede();
-          renderizarLista();
-        });
-      });
-    }
-
-    function renderizarLista() {
-      if (redeAtual === "ESPECIALISTAS") {
-        renderizarFluxoEspecialistas();
-        return;
-      }
+      renderizarColunaSaudePublica();
 
       const planoSel = document.getElementById("planoFiltro").value;
       const texto = normalizar(document.getElementById("buscaTexto").value);
       const so24h = document.getElementById("somente24h").checked;
 
-      const filtrados = resultadosBrutos.filter(item => {
-        const ehPub = isEstabelecimentoPublico(item);
+      const filtrados = ordenarAlfabetico(
+        resultadosBrutos.filter(item => {
+          if (redeAtual === "PUBLICO" && !isEstabelecimentoPublico(item)) return false;
+          if (redeAtual === "PRIVADO" && !isClinicaPrivadaEspecializada(item)) return false;
+          if (redeAtual === "ODONTO" && !isOdontologia(item)) return false;
 
-        if (redeAtual === "PUBLICO" && !ehPub) return false;
-        if (redeAtual === "PRIVADO") {
-          if (ehPub) return false;
-          if (isItemMedicoOuDentista(item)) return false;
-        }
+          if (so24h && !item.plantao_24h) return false;
 
-        if (categoriaAtiva !== "TODOS") {
-          const catItem = String(item.categoria || "").toUpperCase();
-          const subItem = normalizar(item.subcategoria);
-          const nomeItem = normalizar(item.nome);
-          const tudoNorm = `${nomeItem} ${subItem} ${normalizar(catItem)}`;
-
-          if (redeAtual === "PUBLICO") {
-            if (categoriaAtiva === "UPA") {
-              if (!tudoNorm.includes("upa") && !tudoNorm.includes("pronto atendimento")) return false;
-            } else if (categoriaAtiva === "UBS") {
-              const termosUbs = ["ubs", "usf", "ama ", "unidade basica", "unidade de saude", "saude da familia", "posto de saude", "centro de saude"];
-              if (!termosUbs.some(t => tudoNorm.includes(t))) return false;
-            } else if (categoriaAtiva === "URGENCIA") {
-              const termosUrg = ["28 de agosto", "joao lucio", "platao araujo", "delphina", "francisca mendes", "adriano jorge", "getulio vargas", "pronto socorro", "pronto-socorro", "urgencia", "emergencia", "spa ", "hps ", "maternidade", "hospital regional", "hospital geral"];
-              if (!termosUrg.some(t => tudoNorm.includes(t)) && catItem !== "HOSPITAL") return false;
-            } else if (categoriaAtiva === "POLICLINICA") {
-              if (!tudoNorm.includes("policlinica") && !tudoNorm.includes("clinica") && !tudoNorm.includes("ambulatorio") && !tudoNorm.includes("araujo lima")) return false;
-            } else if (categoriaAtiva === "IMAGEM") {
-              const termosImg = ["imagem", "raio-x", "raio x", "tomografia", "ressonancia", "ultrassom", "ecografia", "mamografia"];
-              if (!termosImg.some(t => tudoNorm.includes(t))) return false;
-            } else if (categoriaAtiva === "LABORATORIO") {
-              const termosLab = ["laboratorio", "exame", "analise", "coleta", "patologia", "hemocentro"];
-              if (!termosLab.some(t => tudoNorm.includes(t))) return false;
-            } else if (categoriaAtiva === "ESPECIALIZADO") {
-              const termosEsp = ["caps", "caic", "especializ", "centro de atencao", "reabilitacao", "cer ", "cis ", "policlinica"];
-              if (!termosEsp.some(t => tudoNorm.includes(t))) return false;
-            }
-          } else if (redeAtual === "PRIVADO") {
-            if (categoriaAtiva === "EXAME" && catItem !== "EXAME" && !nomeItem.includes("lab") && !nomeItem.includes("imagem") && !nomeItem.includes("diagnost")) return false;
-            if ((categoriaAtiva === "HOSPITAL" || categoriaAtiva === "CLINICA") && catItem !== categoriaAtiva) return false;
+          if ((redeAtual === "PRIVADO" || redeAtual === "ODONTO") && planoSel !== "TODOS_PRIVADOS") {
+            const listaPlanos = Array.isArray(item.planos_aceitos) ? item.planos_aceitos : [];
+            const temPlanoExato = listaPlanos.includes(planoSel);
+            const aceitaConsulta = planoSel !== "PARTICULAR" && listaPlanos.includes("Convênios (Consultar)");
+            if (!temPlanoExato && !aceitaConsulta) return false;
           }
-        }
 
-        if (so24h && !item.plantao_24h) return false;
+          if (texto) {
+            const alvo = normalizar(`${item.nome} ${item.subcategoria} ${item.endereco}`);
+            if (!alvo.includes(texto)) return false;
+          }
+          return true;
+        }),
+        "nome"
+      );
 
-        if (redeAtual === "PRIVADO" && planoSel !== "TODOS_PRIVADOS") {
-          const listaPlanos = Array.isArray(item.planos_aceitos) ? item.planos_aceitos : [];
-          const temPlanoExato = listaPlanos.includes(planoSel);
-          const aceitaConsulta = planoSel !== "PARTICULAR" && listaPlanos.includes("Convênios (Consultar)");
-          if (!temPlanoExato && !aceitaConsulta) return false;
-        }
-
-        if (texto) {
-          const alvo = normalizar(`${item.nome} ${item.subcategoria} ${item.endereco}`);
-          if (!alvo.includes(texto)) return false;
-        }
-        return true;
-      });
-
-      filtrados.sort((a, b) => {
-        const nomeA = String(a.nome || "").trim();
-        const nomeB = String(b.nome || "").trim();
-        return nomeA.localeCompare(nomeB, "pt-BR", { sensitivity: "base", numeric: true });
-      });
-
-      const nomeRede = redeAtual === "PUBLICO" ? "Rede Pública" : "Rede Privada";
-      statusBusca.textContent = `${filtrados.length} local(is) encontrado(s) em ${nomeRede}`;
+      const mapaNomes = {
+        PUBLICO: "Rede Pública",
+        PRIVADO: "Rede Privada",
+        ODONTO: "Odontologia"
+      };
+      statusBusca.textContent = `${filtrados.length} local(is) encontrado(s) em ${mapaNomes[redeAtual]}`;
 
       if (!filtrados.length) {
         listaResultados.innerHTML = `
-          <div class="place-card" style="text-align:center; color:#64748b;">
+          <div class="place-card" style="text-align:center; font-weight:800; color:#475569;">
             Nenhum local encontrado nesta aba com os filtros atuais.
           </div>`;
         return;
       }
 
-      listaResultados.innerHTML = filtrados.map(item => {
-        const ehPub = isEstabelecimentoPublico(item);
+      listaResultados.innerHTML = filtrados.map((item, idx) => {
+        const ehPub = redeAtual === "PUBLICO";
+        const ehOdo = redeAtual === "ODONTO";
         const planos = Array.isArray(item.planos_aceitos) ? item.planos_aceitos : ["PARTICULAR"];
         const rota = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(item.nome + " " + item.endereco + " " + item.cidade)}`;
         const foneLimpo = String(item.telefone || "").replace(/\D/g, "");
 
-        const classeTag = ehPub ? "tag-pub" : "tag-priv";
-        const rotuloTag = ehPub ? "🏛️ Rede Pública" : "🏥 Rede Privada";
+        const classeTag = ehPub ? "tag-pub" : (ehOdo ? "tag-odo" : "tag-priv");
+        const rotuloTag = ehPub ? "Rede Pública" : (ehOdo ? "Odontologia" : "Clínica / Rede Privada");
         const chipsHtml = ehPub
           ? ""
           : `<div class="chips">${planos.map(p => `<span class="chip chip-priv">${p}</span>`).join("")}</div>`;
+
+        // Na Rede Privada (Clínicas Especializadas), permite buscar/filtrar o médico da especialidade desejada dentro da clínica
+        const filtroClinicaAtual = filtroMedicoPorClinica[idx] || "";
+        const blocoBuscaMedicoClinica = redeAtual === "PRIVADO"
+          ? `
+            <div class="clinica-filtro-medico-box">
+              <label for="buscaMedClinica_${idx}" style="font-size:0.76rem; margin-bottom:4px;">
+                Encontrar médico da especialidade nesta clínica
+              </label>
+              <input
+                id="buscaMedClinica_${idx}"
+                type="text"
+                class="input-med-clinica"
+                data-clinica-idx="${idx}"
+                value="${filtroClinicaAtual}"
+                placeholder="Ex: Cardiologista, Ortopedista, Dr. ..."
+                style="height:38px; font-size:0.88rem; background:#ffffff;"
+              />
+              ${filtroClinicaAtual
+                ? `<div style="font-size:0.8rem; font-weight:800; color:#0f766e; margin-top:5px;">
+                    Disponibilidade para "${filtroClinicaAtual}" — consulte a recepção da clínica.
+                  </div>`
+                : ""}
+            </div>
+          `
+          : "";
 
         return `
           <article class="place-card">
@@ -1544,6 +1700,7 @@
             </div>
             <div class="place-addr">${item.endereco} — ${item.cidade}/${item.uf}</div>
             ${chipsHtml}
+            ${blocoBuscaMedicoClinica}
             <div class="place-btns">
               ${foneLimpo ? `<a class="btn-link btn-call" href="tel:${foneLimpo}">📞 Ligar</a>` : ""}
               <a class="btn-link btn-route" target="_blank" rel="noopener" href="${rota}">🗺️ Rota no Mapa</a>
@@ -1551,28 +1708,36 @@
           </article>
         `;
       }).join("");
+
+      listaResultados.querySelectorAll(".input-med-clinica").forEach(inp => {
+        inp.addEventListener("input", (e) => {
+          const idx = Number(e.target.dataset.clinicaIdx);
+          filtroMedicoPorClinica[idx] = e.target.value;
+          renderizarTela();
+        });
+      });
     }
 
-    async function carregarPatrocinadores(uf, cidade) {
+    async function carregarPropagandasInferiores(uf, cidade) {
       const area = document.getElementById("areaPatrocinadores");
       try {
         const { data } = await db.from("patrocinadores_saude").select("*").eq("ativo", true).limit(3);
-        if (!data || !data.length) {
-          area.innerHTML = "";
-          return;
-        }
-        const filtrados = data.filter(p =>
+        const filtrados = (data || []).filter(p =>
           p.uf === "NACIONAL" || (p.uf === uf && (p.cidade === "TODAS" || normalizar(p.cidade) === normalizar(cidade)))
         );
+        if (!filtrados.length) {
+          area.innerHTML = `<div class="sponsor-vazio">Espaço reservado para propagandas e parceiros locais.</div>`;
+          return;
+        }
         area.innerHTML = filtrados.map(p => `
           <div class="sponsor-box">
-            <div style="font-size:0.7rem; font-weight:800; color:#0369a1;">PATROCINADOR</div>
-            <div style="font-weight:800; font-size:0.95rem;">${p.titulo}</div>
-            <div style="font-size:0.82rem; color:#334155;">${p.descricao || ""}</div>
+            <div style="font-size:0.74rem; font-weight:900; color:#0369a1;">PATROCÍNIO</div>
+            <div style="font-weight:900; font-size:0.98rem;">${p.titulo}</div>
+            <div style="font-size:0.86rem; font-weight:700; color:#334155; margin-top:2px;">${p.descricao || ""}</div>
           </div>
         `).join("");
       } catch {
-        area.innerHTML = "";
+        area.innerHTML = `<div class="sponsor-vazio">Espaço reservado para propagandas e parceiros locais.</div>`;
       }
     }
 
@@ -1628,6 +1793,7 @@
 
       aplicarPlanoPadraoNoFiltro();
       carregarCidadesPorUf(ufAtiva);
+      carregarPropagandasInferiores(ufAtiva, u.cidade || "");
       buscarEstabelecimentos();
     }
 
@@ -1729,24 +1895,47 @@
       document.getElementById("tabPublico").className = novaRede === "PUBLICO" ? "seg-btn active-publico" : "seg-btn";
       document.getElementById("tabPrivado").className = novaRede === "PRIVADO" ? "seg-btn active-privado" : "seg-btn";
       document.getElementById("tabEspecialistas").className = novaRede === "ESPECIALISTAS" ? "seg-btn active-especialista" : "seg-btn";
+      document.getElementById("tabOdonto").className = novaRede === "ODONTO" ? "seg-btn active-odonto" : "seg-btn";
 
-      const usaPlano = novaRede === "PRIVADO" || novaRede === "ESPECIALISTAS";
+      const usaPlano = novaRede === "PRIVADO" || novaRede === "ODONTO";
       document.getElementById("boxFiltroPlano").style.display = usaPlano ? "block" : "none";
       if (usaPlano) aplicarPlanoPadraoNoFiltro();
 
-      document.getElementById("buscaTexto").placeholder = novaRede === "ESPECIALISTAS"
-        ? "Ex: Cardiologista, Pneumologista, Dr. João..."
-        : "Ex: UPA, Hospital, Clínica...";
+      const blocoPublica = document.getElementById("blocoAcaoPublica");
+      const btnRodapeBuscar = document.getElementById("btnBuscarAgoraRodape");
 
-      categoriaAtiva = "TODOS";
+      if (novaRede === "PUBLICO") {
+        blocoPublica.style.display = "grid";
+        btnRodapeBuscar.style.display = "none";
+      } else {
+        blocoPublica.style.display = "none";
+        btnRodapeBuscar.style.display = "inline-flex";
+      }
+
+      if (novaRede === "ESPECIALISTAS") {
+        document.getElementById("buscaTexto").placeholder = "Ex: Cardiologista, Pneumologista, Dr. João...";
+      } else if (novaRede === "ODONTO") {
+        document.getElementById("buscaTexto").placeholder = "Ex: Ortodontia, Implante, Dentista...";
+      } else {
+        document.getElementById("buscaTexto").placeholder = "Ex: Hospital, Clínica, Especialidade...";
+      }
+
+      colunaSaudePublicaAberta = false;
+      localPublicoSelecionado = null;
       etapaEspecialista = "ESPECIALIDADE";
-      renderizarCategoriasPorRede();
-      renderizarLista();
+      renderizarTela();
     }
 
     document.getElementById("tabPublico").addEventListener("click", () => ativarAbaRede("PUBLICO"));
     document.getElementById("tabPrivado").addEventListener("click", () => ativarAbaRede("PRIVADO"));
     document.getElementById("tabEspecialistas").addEventListener("click", () => ativarAbaRede("ESPECIALISTAS"));
+    document.getElementById("tabOdonto").addEventListener("click", () => ativarAbaRede("ODONTO"));
+
+    document.getElementById("btnSaudePublicaColuna").addEventListener("click", () => {
+      colunaSaudePublicaAberta = !colunaSaudePublicaAberta;
+      if (!colunaSaudePublicaAberta) localPublicoSelecionado = null;
+      renderizarColunaSaudePublica();
+    });
 
     function abrirTelaNav(qual) {
       document.getElementById("viewInicio").style.display = qual === "inicio" ? "block" : "none";
@@ -1886,12 +2075,13 @@
     });
 
     document.getElementById("btnBuscarAgora").addEventListener("click", buscarEstabelecimentos);
-    document.getElementById("planoFiltro").addEventListener("change", renderizarLista);
-    document.getElementById("buscaTexto").addEventListener("input", renderizarLista);
-    document.getElementById("somente24h").addEventListener("change", renderizarLista);
+    document.getElementById("btnBuscarAgoraRodape").addEventListener("click", buscarEstabelecimentos);
+    document.getElementById("planoFiltro").addEventListener("change", renderizarTela);
+    document.getElementById("buscaTexto").addEventListener("input", renderizarTela);
+    document.getElementById("somente24h").addEventListener("change", renderizarTela);
 
     preencherEstadosFixos();
-    renderizarCategoriasPorRede();
+    renderizarTela();
     iniciarSessaoUsuario();
   </script>
 </body>
