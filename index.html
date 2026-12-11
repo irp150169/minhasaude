@@ -1,4 +1,4 @@
-<!-- PPT 005 — index.html (Minha Saúde) -->
+<!-- PPT 006 — index.html (Minha Saúde) -->
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -507,9 +507,10 @@
               <label for="cadUf">UF *</label>
               <select id="cadUf"></select>
             </div>
-            <div>
+            <div style="position:relative;">
               <label for="cadCidade">Cidade *</label>
-              <input id="cadCidade" type="text" placeholder="Sua cidade" />
+              <input id="cadCidade" type="text" autocomplete="off" placeholder="Escolha ou digite a cidade..." />
+              <div id="cadCidadeSugestoes" class="sug-box"></div>
             </div>
           </div>
           <div>
@@ -593,7 +594,7 @@
               </div>
               <div style="position:relative;">
                 <label for="cidadeInput">Cidade</label>
-                <input id="cidadeInput" type="text" autocomplete="off" placeholder="Digite a cidade..." />
+                <input id="cidadeInput" type="text" autocomplete="off" placeholder="Escolha ou digite a cidade..." />
                 <div id="cidadeSugestoes" class="sug-box"></div>
               </div>
             </div>
@@ -705,9 +706,10 @@
                   <label for="editUf">UF</label>
                   <select id="editUf"></select>
                 </div>
-                <div>
+                <div style="position:relative;">
                   <label for="editCidade">Cidade</label>
-                  <input id="editCidade" type="text" />
+                  <input id="editCidade" type="text" autocomplete="off" placeholder="Escolha ou digite a cidade..." />
+                  <div id="editCidadeSugestoes" class="sug-box"></div>
                 </div>
               </div>
               <div>
@@ -772,13 +774,44 @@
 
   <script>
     /* =====================================================================
-       BLOCO 5: CONFIGURAÇÃO SUPABASE E VARIÁVEIS GLOBAIS (JS)
+       BLOCO 5: CONFIGURAÇÃO SUPABASE, 26 ESTADOS + DF E VARIÁVEIS (JS)
        ===================================================================== */
     const SUPABASE_URL = "https://xkorbbvjpjzmvjiatkzi.supabase.co";
     const SUPABASE_KEY = "sb_publishable_el47jsFKpsEq08THtdt9XQ__ZbVyUh-";
     const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-    let todasCidades = [];
+    // 26 Estados + Distrito Federal fixos na base (Fernando de Noronha vinculado a PE)
+    const ESTADOS_BRASIL = [
+      { sigla: "AC", nome: "Acre" },
+      { sigla: "AL", nome: "Alagoas" },
+      { sigla: "AP", nome: "Amapá" },
+      { sigla: "AM", nome: "Amazonas" },
+      { sigla: "BA", nome: "Bahia" },
+      { sigla: "CE", nome: "Ceará" },
+      { sigla: "DF", nome: "Distrito Federal" },
+      { sigla: "ES", nome: "Espírito Santo" },
+      { sigla: "GO", nome: "Goiás" },
+      { sigla: "MA", nome: "Maranhão" },
+      { sigla: "MT", nome: "Mato Grosso" },
+      { sigla: "MS", nome: "Mato Grosso do Sul" },
+      { sigla: "MG", nome: "Minas Gerais" },
+      { sigla: "PA", nome: "Pará" },
+      { sigla: "PB", nome: "Paraíba" },
+      { sigla: "PR", nome: "Paraná" },
+      { sigla: "PE", nome: "Pernambuco (inclui Fernando de Noronha)" },
+      { sigla: "PI", nome: "Piauí" },
+      { sigla: "RJ", nome: "Rio de Janeiro" },
+      { sigla: "RN", nome: "Rio Grande do Norte" },
+      { sigla: "RS", nome: "Rio Grande do Sul" },
+      { sigla: "RO", nome: "Rondônia" },
+      { sigla: "RR", nome: "Roraima" },
+      { sigla: "SC", nome: "Santa Catarina" },
+      { sigla: "SP", nome: "São Paulo" },
+      { sigla: "SE", nome: "Sergipe" },
+      { sigla: "TO", nome: "Tocantins" }
+    ];
+
+    let cidadesPorUfCache = {};
     let cidadeSelecionada = "";
     let redeAtual = "PUBLICO";
     let categoriaAtiva = "TODOS";
@@ -859,65 +892,79 @@
     }
 
     /* =====================================================================
-       BLOCO 7: ESTADOS E CIDADES VIA IBGE (JS)
+       BLOCO 7: ESTADOS FIXOS E CIDADES POR UF (SUPABASE + IBGE) (JS)
        ===================================================================== */
-    async function carregarEstados() {
-      try {
-        const res = await fetch("https://servicodados.ibge.gov.br/api/v1/localidades/estados?orderBy=nome");
-        const estados = await res.json();
-        const optsSigla = estados.map(e => `<option value="${e.sigla}">${e.sigla}</option>`).join("");
-        ufSelect.innerHTML = optsSigla;
-        document.getElementById("cadUf").innerHTML = optsSigla;
-        document.getElementById("editUf").innerHTML = optsSigla;
-      } catch {
-        const fallback = `<option value="AM">AM</option><option value="CE">CE</option><option value="SP">SP</option>`;
-        ufSelect.innerHTML = fallback;
-        document.getElementById("cadUf").innerHTML = fallback;
-        document.getElementById("editUf").innerHTML = fallback;
-      }
+    function preencherEstadosFixos() {
+      const optsSigla = ESTADOS_BRASIL
+        .map(e => `<option value="${e.sigla}">${e.sigla} — ${e.nome}</option>`)
+        .join("");
+      ufSelect.innerHTML = optsSigla;
+      document.getElementById("cadUf").innerHTML = optsSigla;
+      document.getElementById("editUf").innerHTML = optsSigla;
     }
 
-    async function carregarCidades(uf) {
+    async function carregarCidadesPorUf(uf) {
+      const sigla = (uf || "AM").toUpperCase();
+      if (cidadesPorUfCache[sigla]) return cidadesPorUfCache[sigla];
+
+      let listaCidades = [];
+
+      // 1) Tenta buscar cidades relacionadas à UF no Supabase (se tabela existir)
       try {
-        const url = uf
-          ? `https://servicodados.ibge.gov.br/api/v1/localidades/estados/${uf}/municipios?orderBy=nome`
-          : `https://servicodados.ibge.gov.br/api/v1/localidades/municipios?orderBy=nome`;
-        const res = await fetch(url);
-        const lista = await res.json();
-        todasCidades = lista.map(c => ({
-          nome: c.nome,
-          uf: c.uf?.sigla || c.microrregiao?.mesorregiao?.UF?.sigla || uf || ""
-        }));
-      } catch {
-        todasCidades = [{ nome: "Manaus", uf: "AM" }, { nome: "Fortaleza", uf: "CE" }];
+        const { data, error } = await db
+          .from("cidades_uf")
+          .select("nome")
+          .eq("uf", sigla)
+          .order("nome", { ascending: true });
+        if (!error && Array.isArray(data) && data.length > 0) {
+          listaCidades = data.map(item => ({ nome: item.nome, uf: sigla }));
+        }
+      } catch {}
+
+      // 2) Complementa/busca no IBGE caso ainda não haja lista no Supabase para a UF
+      if (!listaCidades.length) {
+        try {
+          const res = await fetch(`https://servicodados.ibge.gov.br/api/v1/localidades/estados/${sigla}/municipios?orderBy=nome`);
+          const lista = await res.json();
+          listaCidades = (lista || []).map(c => ({ nome: c.nome, uf: sigla }));
+        } catch {
+          listaCidades = sigla === "AM" ? [{ nome: "Manaus", uf: "AM" }] : [];
+        }
       }
+
+      // Garante Fernando de Noronha acessível em PE
+      if (sigla === "PE" && !listaCidades.some(c => normalizar(c.nome).includes("fernando de noronha"))) {
+        listaCidades.unshift({ nome: "Fernando de Noronha", uf: "PE" });
+      }
+
+      cidadesPorUfCache[sigla] = listaCidades;
+      return listaCidades;
     }
 
-    function mostrarSugestoes() {
-      const termo = normalizar(cidadeInput.value);
-      if (!termo) {
-        cidadeSugestoes.style.display = "none";
-        return;
-      }
-      const matches = todasCidades.filter(c => normalizar(c.nome).startsWith(termo)).slice(0, 15);
+    async function mostrarSugestoesCampo(uf, inputEl, boxEl, aoEscolher) {
+      const listaUf = await carregarCidadesPorUf(uf);
+      const termo = normalizar(inputEl.value);
+      const matches = termo
+        ? listaUf.filter(c => normalizar(c.nome).includes(termo)).slice(0, 20)
+        : listaUf.slice(0, 20);
+
       if (!matches.length) {
-        cidadeSugestoes.style.display = "none";
+        boxEl.style.display = "none";
         return;
       }
-      cidadeSugestoes.innerHTML = matches.map(c => `
+
+      boxEl.innerHTML = matches.map(c => `
         <div class="sug-item" data-nome="${c.nome}" data-uf="${c.uf}">
           <strong>${c.nome}</strong> <span style="color:#64748b;">(${c.uf})</span>
         </div>
       `).join("");
-      cidadeSugestoes.style.display = "block";
+      boxEl.style.display = "block";
 
-      document.querySelectorAll(".sug-item").forEach(el => {
+      boxEl.querySelectorAll(".sug-item").forEach(el => {
         el.addEventListener("click", () => {
-          cidadeSelecionada = el.dataset.nome;
-          cidadeInput.value = el.dataset.nome;
-          if (el.dataset.uf) ufSelect.value = el.dataset.uf;
-          cidadeSugestoes.style.display = "none";
-          buscarEstabelecimentos();
+          inputEl.value = el.dataset.nome;
+          boxEl.style.display = "none";
+          if (typeof aoEscolher === "function") aoEscolher(el.dataset.nome, el.dataset.uf);
         });
       });
     }
@@ -930,7 +977,7 @@
       const cidade = (cidadeSelecionada || cidadeInput.value).trim();
 
       if (!cidade) {
-        statusBusca.textContent = "Digite uma cidade ou toque em 'Meu GPS' no topo.";
+        statusBusca.textContent = "Escolha ou digite uma cidade, ou toque em 'Meu GPS' no topo.";
         listaResultados.innerHTML = "";
         return;
       }
@@ -1230,7 +1277,7 @@
     }
 
     /* =====================================================================
-       BLOCO 10: CADASTRO ÚNICO, PERFIL, GPS E EVENTOS DE CLIQUE (JS)
+       BLOCO 10: ABERTURA SEGURA, CADASTRO, PERFIL, GPS E EVENTOS (JS)
        ===================================================================== */
     function aplicarPlanoPadraoNoFiltro() {
       const sel = document.getElementById("planoFiltro");
@@ -1243,27 +1290,36 @@
     }
 
     function iniciarSessaoUsuario() {
-      const salvo = localStorage.getItem("minha_saude_usuario");
-      if (!salvo) {
+      let u = null;
+      try {
+        const salvo = localStorage.getItem("minha_saude_usuario");
+        if (salvo) u = JSON.parse(salvo);
+      } catch {
+        u = null;
+      }
+
+      if (!u || !u.nome || !u.cidade) {
         document.getElementById("telaEntrada").style.display = "flex";
         document.getElementById("appPrincipal").style.display = "none";
+        document.getElementById("cadUf").value = "AM";
+        carregarCidadesPorUf("AM");
         return;
       }
 
-      const u = JSON.parse(salvo);
       planoUsuarioAtual = u.plano_saude || "Nenhum";
 
       document.getElementById("telaEntrada").style.display = "none";
       document.getElementById("appPrincipal").style.display = "flex";
-      document.getElementById("headerUserInfo").textContent = `${u.nome} • ${u.cidade}/${u.uf}`;
+      document.getElementById("headerUserInfo").textContent = `${u.nome} • ${u.cidade}/${u.uf || "AM"}`;
 
-      ufSelect.value = u.uf || "AM";
+      const ufAtiva = u.uf || "AM";
+      ufSelect.value = ufAtiva;
       cidadeInput.value = u.cidade || "";
       cidadeSelecionada = u.cidade || "";
 
       document.getElementById("editNome").value = u.nome || "";
       document.getElementById("editCelular").value = formatarTelefoneDigitacao(u.celular || "");
-      document.getElementById("editUf").value = u.uf || "AM";
+      document.getElementById("editUf").value = ufAtiva;
       document.getElementById("editCidade").value = u.cidade || "";
       document.getElementById("editPlano").value = u.plano_saude || "Nenhum";
       document.getElementById("editContatoEmergencia").value = u.contato_emergencia || "";
@@ -1271,7 +1327,8 @@
       document.getElementById("editMedicamentos").value = u.medicamentos_continuos || "";
 
       aplicarPlanoPadraoNoFiltro();
-      carregarCidades(u.uf).then(() => buscarEstabelecimentos());
+      carregarCidadesPorUf(ufAtiva);
+      buscarEstabelecimentos();
     }
 
     ["cadCelular", "editCelular"].forEach(idCampo => {
@@ -1315,7 +1372,10 @@
         await db.from("usuarios_minha_saude").upsert({ nome, celular, uf, cidade, plano_saude }, { onConflict: "celular" });
       } catch {}
 
-      localStorage.setItem("minha_saude_usuario", JSON.stringify(registroLocal));
+      try {
+        localStorage.setItem("minha_saude_usuario", JSON.stringify(registroLocal));
+      } catch {}
+
       iniciarSessaoUsuario();
     });
 
@@ -1351,7 +1411,9 @@
         await db.from("usuarios_minha_saude").upsert({ nome, celular, uf, cidade, plano_saude }, { onConflict: "celular" });
       } catch {}
 
-      localStorage.setItem("minha_saude_usuario", JSON.stringify(registroLocal));
+      try {
+        localStorage.setItem("minha_saude_usuario", JSON.stringify(registroLocal));
+      } catch {}
 
       msg.style.color = "#0f766e";
       msg.textContent = "Cadastro atualizado com sucesso!";
@@ -1400,40 +1462,128 @@
     document.getElementById("navPerfil").addEventListener("click", () => abrirTelaNav("perfil"));
 
     document.getElementById("btnGps").addEventListener("click", () => {
-      if (!navigator.geolocation) return;
-      statusBusca.textContent = "Obtendo localização pelo GPS...";
-      navigator.geolocation.getCurrentPosition(async (pos) => {
-        try {
-          const { latitude, longitude } = pos.coords;
-          const r = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${latitude}&lon=${longitude}`);
-          const d = await r.json();
-          const addr = d.address || {};
-          const cidadeGps = addr.city || addr.town || addr.municipality || "";
-          if (cidadeGps) {
-            cidadeSelecionada = cidadeGps;
-            cidadeInput.value = cidadeGps;
-            buscarEstabelecimentos();
+      if (!navigator.geolocation) {
+        statusBusca.textContent = "GPS não disponível neste dispositivo.";
+        return;
+      }
+      statusBusca.textContent = "Obtendo localização do GPS para a rede médica local...";
+      navigator.geolocation.getCurrentPosition(
+        async (pos) => {
+          try {
+            const { latitude, longitude } = pos.coords;
+            const r = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${latitude}&lon=${longitude}`);
+            const d = await r.json();
+            const addr = d.address || {};
+            const cidadeGps = addr.city || addr.town || addr.municipality || addr.village || "";
+            const estadoNome = normalizar(addr.state || "");
+            const estadoEncontrado = ESTADOS_BRASIL.find(e => normalizar(e.nome).startsWith(estadoNome) || (estadoNome.includes("noronha") && e.sigla === "PE"));
+
+            if (estadoEncontrado) {
+              ufSelect.value = estadoEncontrado.sigla;
+              await carregarCidadesPorUf(estadoEncontrado.sigla);
+            }
+            if (cidadeGps) {
+              cidadeSelecionada = cidadeGps;
+              cidadeInput.value = cidadeGps;
+              buscarEstabelecimentos();
+            } else {
+              statusBusca.textContent = "Localização obtida, mas não foi possível identificar a cidade.";
+            }
+          } catch {
+            statusBusca.textContent = "Não foi possível consultar a cidade pelo GPS.";
           }
-        } catch {
-          statusBusca.textContent = "Não foi possível obter a cidade pelo GPS.";
+        },
+        () => {
+          statusBusca.textContent = "Permissão de GPS negada ou indisponível.";
         }
-      });
+      );
     });
 
+    // Mudança de UF na tela principal carrega automaticamente as cidades da UF
     ufSelect.addEventListener("change", async () => {
       cidadeSelecionada = "";
       cidadeInput.value = "";
-      await carregarCidades(ufSelect.value);
+      await carregarCidadesPorUf(ufSelect.value);
+      mostrarSugestoesCampo(ufSelect.value, cidadeInput, cidadeSugestoes, (nomeCidade) => {
+        cidadeSelecionada = nomeCidade;
+        buscarEstabelecimentos();
+      });
+    });
+
+    cidadeInput.addEventListener("focus", () => {
+      mostrarSugestoesCampo(ufSelect.value, cidadeInput, cidadeSugestoes, (nomeCidade) => {
+        cidadeSelecionada = nomeCidade;
+        buscarEstabelecimentos();
+      });
     });
 
     cidadeInput.addEventListener("input", () => {
       cidadeSelecionada = "";
-      mostrarSugestoes();
+      mostrarSugestoesCampo(ufSelect.value, cidadeInput, cidadeSugestoes, (nomeCidade) => {
+        cidadeSelecionada = nomeCidade;
+        buscarEstabelecimentos();
+      });
+    });
+
+    // Mudança de UF no cadastro inicial
+    document.getElementById("cadUf").addEventListener("change", async (e) => {
+      const cadCid = document.getElementById("cadCidade");
+      const cadBox = document.getElementById("cadCidadeSugestoes");
+      cadCid.value = "";
+      await carregarCidadesPorUf(e.target.value);
+      mostrarSugestoesCampo(e.target.value, cadCid, cadBox);
+    });
+
+    document.getElementById("cadCidade").addEventListener("focus", () => {
+      mostrarSugestoesCampo(
+        document.getElementById("cadUf").value,
+        document.getElementById("cadCidade"),
+        document.getElementById("cadCidadeSugestoes")
+      );
+    });
+
+    document.getElementById("cadCidade").addEventListener("input", () => {
+      mostrarSugestoesCampo(
+        document.getElementById("cadUf").value,
+        document.getElementById("cadCidade"),
+        document.getElementById("cadCidadeSugestoes")
+      );
+    });
+
+    // Mudança de UF ao editar perfil
+    document.getElementById("editUf").addEventListener("change", async (e) => {
+      const editCid = document.getElementById("editCidade");
+      const editBox = document.getElementById("editCidadeSugestoes");
+      editCid.value = "";
+      await carregarCidadesPorUf(e.target.value);
+      mostrarSugestoesCampo(e.target.value, editCid, editBox);
+    });
+
+    document.getElementById("editCidade").addEventListener("focus", () => {
+      mostrarSugestoesCampo(
+        document.getElementById("editUf").value,
+        document.getElementById("editCidade"),
+        document.getElementById("editCidadeSugestoes")
+      );
+    });
+
+    document.getElementById("editCidade").addEventListener("input", () => {
+      mostrarSugestoesCampo(
+        document.getElementById("editUf").value,
+        document.getElementById("editCidade"),
+        document.getElementById("editCidadeSugestoes")
+      );
     });
 
     document.addEventListener("click", (e) => {
       if (!e.target.closest("#cidadeInput") && !e.target.closest("#cidadeSugestoes")) {
         cidadeSugestoes.style.display = "none";
+      }
+      if (!e.target.closest("#cadCidade") && !e.target.closest("#cadCidadeSugestoes")) {
+        document.getElementById("cadCidadeSugestoes").style.display = "none";
+      }
+      if (!e.target.closest("#editCidade") && !e.target.closest("#editCidadeSugestoes")) {
+        document.getElementById("editCidadeSugestoes").style.display = "none";
       }
     });
 
@@ -1442,12 +1592,10 @@
     document.getElementById("buscaTexto").addEventListener("input", renderizarLista);
     document.getElementById("somente24h").addEventListener("change", renderizarLista);
 
+    // Inicialização imediata protegida contra tela branca
+    preencherEstadosFixos();
     renderizarCategoriasPorRede();
-    carregarEstados().then(() => {
-      carregarCidades("AM").then(() => {
-        iniciarSessaoUsuario();
-      });
-    });
+    iniciarSessaoUsuario();
   </script>
 </body>
 </html>
