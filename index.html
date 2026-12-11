@@ -1,3 +1,4 @@
+<!-- PPT 001 — index.html (Minha Saúde) -->
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -18,6 +19,8 @@
       --publico-soft: #e0f2fe;
       --privado: #0f766e;
       --privado-soft: #ccfbf1;
+      --especialista: #4338ca;
+      --especialista-soft: #e0e7ff;
       --danger: #dc2626;
       --danger-soft: #fee2e2;
       --bg-outer: #cbd5e1;
@@ -141,8 +144,8 @@
 
     .segment-tabs {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
       background: #cbd5e1;
       padding: 6px;
       border-radius: 18px;
@@ -151,8 +154,8 @@
     .seg-btn {
       border: none;
       border-radius: 14px;
-      padding: 12px 8px;
-      font-size: 0.88rem;
+      padding: 10px 6px;
+      font-size: 0.78rem;
       font-weight: 800;
       cursor: pointer;
       background: transparent;
@@ -160,9 +163,12 @@
       display: flex;
       flex-direction: column;
       align-items: center;
+      justify-content: center;
       gap: 4px;
+      text-align: center;
+      line-height: 1.15;
     }
-    .seg-icon { font-size: 1.35rem; line-height: 1; }
+    .seg-icon { font-size: 1.25rem; line-height: 1; }
     .seg-btn.active-publico {
       background: var(--publico);
       color: #fff;
@@ -172,6 +178,11 @@
       background: var(--privado);
       color: #fff;
       box-shadow: 0 4px 12px rgba(15, 118, 110, 0.32);
+    }
+    .seg-btn.active-especialista {
+      background: var(--especialista);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(67, 56, 202, 0.32);
     }
 
     .filter-card {
@@ -196,7 +207,7 @@
       text-transform: uppercase;
       margin-bottom: 4px;
     }
-    input, select {
+    input, select, textarea {
       width: 100%;
       height: 44px;
       padding: 0 12px;
@@ -207,7 +218,12 @@
       color: var(--text);
       outline: none;
     }
-    input:focus, select:focus {
+    textarea {
+      height: auto;
+      padding: 10px 12px;
+      resize: vertical;
+    }
+    input:focus, select:focus, textarea:focus {
       border-color: var(--primary);
       background: #fff;
     }
@@ -317,6 +333,7 @@
     }
     .tag-pub { color: var(--publico); }
     .tag-priv { color: var(--privado); }
+    .tag-esp { color: var(--especialista); }
 
     .badge {
       padding: 5px 10px;
@@ -375,6 +392,16 @@
       border-radius: 16px;
       padding: 12px 14px;
       margin-bottom: 12px;
+    }
+
+    .section-divider {
+      border-top: 1px dashed #cbd5e1;
+      padding-top: 10px;
+      margin-top: 4px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      text-transform: uppercase;
     }
 
     .bottom-nav {
@@ -460,12 +487,12 @@
     <section class="onboarding-screen" id="telaEntrada">
       <div class="onboarding-logo">
         <h1>🩺 Minha Saúde</h1>
-        <p>Guia rápido de hospitais, UPAs, clínicas e médicos</p>
+        <p>Guia rápido de hospitais, UPAs, clínicas e médicos especialistas</p>
       </div>
       <div class="onboarding-box">
         <h2 style="font-size:1.15rem; margin-bottom:4px;">Primeiro Acesso</h2>
         <p style="font-size:0.85rem; color:#64748b; margin-bottom:14px;">
-          Preencha uma única vez para personalizar sua cidade e seu plano.
+          Preencha uma única vez para personalizar sua cidade, plano e ficha de emergência.
         </p>
         <div style="display:grid; gap:11px;">
           <div>
@@ -505,6 +532,21 @@
               <option value="Omint">Omint</option>
             </select>
           </div>
+
+          <div class="section-divider">Ficha Pessoal e Emergência (Opcional)</div>
+          <div>
+            <label for="cadContatoEmergencia">Contato de Emergência (Nome e Telefone)</label>
+            <input id="cadContatoEmergencia" type="text" placeholder="Ex: Maria (92) 99999-9999" />
+          </div>
+          <div>
+            <label for="cadAlergias">Alergias</label>
+            <input id="cadAlergias" type="text" placeholder="Ex: Dipirona, Penicilina ou Nenhuma" />
+          </div>
+          <div>
+            <label for="cadMedicamentos">Remédios de Uso Contínuo</label>
+            <textarea id="cadMedicamentos" rows="2" placeholder="Ex: Losartana 50mg (1x ao dia)"></textarea>
+          </div>
+
           <button type="button" class="btn-primary" id="btnSalvarCadastro" style="width:100%; height:48px; margin-top:4px;">
             Salvar e Entrar no App
           </button>
@@ -514,7 +556,7 @@
     </section>
 
     <!-- =====================================================================
-         BLOCO 3: CABEÇALHO, ABAS PÚBLICO X PRIVADO E FILTROS (HTML)
+         BLOCO 3: CABEÇALHO, 3 FRENTES INDEPENDENTES E FILTROS (HTML)
          ===================================================================== -->
     <div id="appPrincipal" style="display:none; flex:1; flex-direction:column;">
       <header class="app-header">
@@ -536,7 +578,11 @@
             </button>
             <button type="button" class="seg-btn" id="tabPrivado">
               <span class="seg-icon">🏥</span>
-              <span>Rede Privada / Planos</span>
+              <span>Rede Privada</span>
+            </button>
+            <button type="button" class="seg-btn" id="tabEspecialistas">
+              <span class="seg-icon">👨‍⚕️</span>
+              <span>Consultórios / Especialistas</span>
             </button>
           </div>
 
@@ -554,9 +600,9 @@
             </div>
 
             <div id="boxFiltroPlano" style="display:none; margin-bottom:10px;">
-              <label for="planoFiltro">Filtrar Rede Privada por Convênio / Particular</label>
+              <label for="planoFiltro">Atendimento por Convênio / Particular</label>
               <select id="planoFiltro">
-                <option value="TODOS_PRIVADOS">Todos os Privados (Planos e Particular)</option>
+                <option value="TODOS_PRIVADOS">Todos (Planos e Particular)</option>
                 <option value="PARTICULAR">Somente Particular</option>
                 <option value="GEAP">GEAP</option>
                 <option value="Unimed">Unimed</option>
@@ -575,8 +621,8 @@
             </div>
 
             <div>
-              <label for="buscaTexto">Especialidade ou Nome</label>
-              <input id="buscaTexto" type="text" placeholder="Ex: UPA, Hospital, Clínica, Dentista..." />
+              <label for="buscaTexto" id="labelBuscaTexto">Especialidade ou Nome</label>
+              <input id="buscaTexto" type="text" placeholder="Ex: UPA, Hospital, Clínica, Cardiologista..." />
             </div>
 
             <div class="filter-actions">
@@ -642,9 +688,9 @@
 
         <div id="viewPerfil" class="sub-screen">
           <div class="filter-card">
-            <h2 style="font-size:1.15rem; margin-bottom:4px;">👤 Atualizar Meu Cadastro</h2>
+            <h2 style="font-size:1.15rem; margin-bottom:4px;">👤 Meu Cadastro e Ficha Médica</h2>
             <p style="font-size:0.84rem; color:#64748b; margin-bottom:14px;">
-              Altere sua cidade padrão ou seu plano de saúde quando precisar.
+              Mantenha sua cidade, seu plano de saúde, alergias, medicamentos contínuos e contato de emergência salvos.
             </p>
             <div style="display:grid; gap:11px;">
               <div>
@@ -684,6 +730,21 @@
                   <option value="Omint">Omint</option>
                 </select>
               </div>
+
+              <div class="section-divider">Ficha Pessoal e Contato de Emergência</div>
+              <div>
+                <label for="editContatoEmergencia">Contato de Emergência (Nome e Telefone)</label>
+                <input id="editContatoEmergencia" type="text" placeholder="Ex: Maria (92) 99999-9999" />
+              </div>
+              <div>
+                <label for="editAlergias">Alergias</label>
+                <input id="editAlergias" type="text" placeholder="Ex: Dipirona, Penicilina ou Nenhuma" />
+              </div>
+              <div>
+                <label for="editMedicamentos">Remédios de Uso Contínuo</label>
+                <textarea id="editMedicamentos" rows="3" placeholder="Liste os medicamentos e horários que você usa"></textarea>
+              </div>
+
               <button type="button" class="btn-primary" id="btnAtualizarPerfil" style="width:100%; height:48px;">
                 Salvar Alterações
               </button>
@@ -723,6 +784,7 @@
     let redeAtual = "PUBLICO";
     let categoriaAtiva = "TODOS";
     let resultadosBrutos = [];
+    let planoUsuarioAtual = "Nenhum";
 
     const ufSelect = document.getElementById("ufSelect");
     const cidadeInput = document.getElementById("cidadeInput");
@@ -731,7 +793,7 @@
     const listaResultados = document.getElementById("listaResultados");
 
     /* =====================================================================
-       BLOCO 6: CLASSIFICAÇÃO PÚBLICO X PRIVADO E UTILITÁRIOS (JS)
+       BLOCO 6: CLASSIFICAÇÃO PÚBLICO X PRIVADO X ESPECIALISTAS E UTILITÁRIOS (JS)
        ===================================================================== */
     function normalizar(str) {
       return String(str || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
@@ -751,6 +813,20 @@
       if (palavrasPublicas.some(p => nomeNorm.includes(p))) return true;
       if (planos.length === 1 && planos[0] === "SUS") return true;
       return false;
+    }
+
+    function isConsultorioOuEspecialista(item) {
+      if (isEstabelecimentoPublico(item)) return false;
+      const catItem = String(item.categoria || "").toUpperCase();
+      const tudoNorm = normalizar(`${item.nome} ${item.subcategoria} ${catItem}`);
+      if (["MEDICO", "CLINICA", "DENTISTA", "MEDICO_DENTISTA"].includes(catItem)) return true;
+      const termosEsp = [
+        "consultorio", "clinica", "dr.", "dra.", "doutor", "doutora", "medico",
+        "cardiolog", "pneumolog", "ortoped", "dermatolog", "ginecolog", "pediatr",
+        "neurolog", "oftalmolog", "otorrino", "urolog", "endocrin", "gastro",
+        "psiquiatr", "vascular", "reumatolog", "oncolog", "odont", "dentist"
+      ];
+      return termosEsp.some(t => tudoNorm.includes(t));
     }
 
     /* =====================================================================
@@ -830,7 +906,11 @@
         return;
       }
 
-      statusBusca.textContent = `Buscando rede ${redeAtual === "PUBLICO" ? "pública" : "privada"} em ${cidade}/${uf}...`;
+      const nomeFrente = redeAtual === "PUBLICO"
+        ? "Rede Pública (SUS)"
+        : (redeAtual === "ESPECIALISTAS" ? "Consultórios e Especialistas" : "Rede Privada");
+
+      statusBusca.textContent = `Buscando ${nomeFrente} em ${cidade}/${uf}...`;
       carregarPatrocinadores(uf, cidade);
 
       let query = db.from("estabelecimentos_saude").select("*").ilike("cidade", cidade);
@@ -844,7 +924,7 @@
         return;
       }
 
-      statusBusca.textContent = `Robô mapeando hospitais e clínicas de ${cidade}...`;
+      statusBusca.textContent = `Robô mapeando hospitais, clínicas e consultórios de ${cidade}...`;
       try {
         const overpassQuery = `
           [out:json][timeout:20];
@@ -913,24 +993,40 @@
        ===================================================================== */
     function renderizarCategoriasPorRede() {
       const grid = document.getElementById("categoriasGrid");
-      const opcoes = redeAtual === "PUBLICO"
-        ? [
-            { cat: "URGENCIA", label: "Urgência / Emergência" },
-            { cat: "UPA", label: "UPAs" },
-            { cat: "UBS", label: "UBS" },
-            { cat: "POLICLINICA", label: "Policlínicas e Clínicas" },
-            { cat: "IMAGEM", label: "Exames de Imagem" },
-            { cat: "LABORATORIO", label: "Exames Laboratoriais" },
-            { cat: "ESPECIALIZADO", label: "CAPS / Especializados" }
-          ]
-        : [
-            { cat: "TODOS", label: "Todos Privados" },
-            { cat: "HOSPITAL", label: "Hospitais" },
-            { cat: "CLINICA", label: "Clínicas e Consultórios" },
-            { cat: "EXAME", label: "Exames e Imagem" },
-            { cat: "MEDICO", label: "Médicos" },
-            { cat: "DENTISTA", label: "Dentistas" }
-          ];
+      let opcoes = [];
+
+      if (redeAtual === "PUBLICO") {
+        opcoes = [
+          { cat: "TODOS", label: "Todos do SUS" },
+          { cat: "URGENCIA", label: "Urgência / Emergência" },
+          { cat: "UPA", label: "UPAs" },
+          { cat: "UBS", label: "UBS" },
+          { cat: "POLICLINICA", label: "Policlínicas e Clínicas" },
+          { cat: "IMAGEM", label: "Exames de Imagem" },
+          { cat: "LABORATORIO", label: "Exames Laboratoriais" },
+          { cat: "ESPECIALIZADO", label: "CAPS / Especializados" }
+        ];
+      } else if (redeAtual === "PRIVADO") {
+        opcoes = [
+          { cat: "TODOS", label: "Todos Privados" },
+          { cat: "HOSPITAL", label: "Hospitais" },
+          { cat: "CLINICA", label: "Clínicas e Consultórios" },
+          { cat: "EXAME", label: "Exames e Imagem" },
+          { cat: "MEDICO", label: "Médicos" },
+          { cat: "DENTISTA", label: "Dentistas" }
+        ];
+      } else {
+        opcoes = [
+          { cat: "TODOS", label: "Todas Especialidades" },
+          { cat: "CARDIOLOGISTA", label: "Cardiologista" },
+          { cat: "PNEUMOLOGISTA", label: "Pneumologista" },
+          { cat: "ORTOPEDISTA", label: "Ortopedista" },
+          { cat: "PEDIATRA", label: "Pediatra" },
+          { cat: "GINECOLOGISTA", label: "Ginecologista" },
+          { cat: "DERMATOLOGISTA", label: "Dermatologista" },
+          { cat: "DENTISTA", label: "Odontologia" }
+        ];
+      }
 
       grid.innerHTML = opcoes.map(op => `
         <button type="button" class="cat-tile ${categoriaAtiva === op.cat ? "active" : ""}" data-cat="${op.cat}">
@@ -957,6 +1053,7 @@
 
         if (redeAtual === "PUBLICO" && !ehPub) return false;
         if (redeAtual === "PRIVADO" && ehPub) return false;
+        if (redeAtual === "ESPECIALISTAS" && !isConsultorioOuEspecialista(item)) return false;
 
         if (categoriaAtiva !== "TODOS") {
           const catItem = String(item.categoria || "").toUpperCase();
@@ -984,17 +1081,29 @@
               const termosEsp = ["caps", "especializ", "centro de atencao", "reabilitacao", "cer ", "policlinica"];
               if (!termosEsp.some(t => tudoNorm.includes(t))) return false;
             }
-          } else {
+          } else if (redeAtual === "PRIVADO") {
             if (categoriaAtiva === "MEDICO" && catItem !== "MEDICO" && catItem !== "MEDICO_DENTISTA") return false;
             if (categoriaAtiva === "DENTISTA" && catItem !== "DENTISTA" && !nomeItem.includes("odonto") && !nomeItem.includes("dent")) return false;
             if (categoriaAtiva === "EXAME" && catItem !== "EXAME" && !nomeItem.includes("lab") && !nomeItem.includes("imagem") && !nomeItem.includes("diagnost")) return false;
             if ((categoriaAtiva === "HOSPITAL" || categoriaAtiva === "CLINICA") && catItem !== categoriaAtiva) return false;
+          } else if (redeAtual === "ESPECIALISTAS") {
+            const mapaEsp = {
+              CARDIOLOGISTA: ["cardiolog", "coracao"],
+              PNEUMOLOGISTA: ["pneumolog", "pulm"],
+              ORTOPEDISTA: ["ortoped", "traumatolog"],
+              PEDIATRA: ["pediatr", "infantil"],
+              GINECOLOGISTA: ["ginecolog", "obstetr"],
+              DERMATOLOGISTA: ["dermatolog", "pele"],
+              DENTISTA: ["odonto", "dent"]
+            };
+            const termosBusca = mapaEsp[categoriaAtiva] || [normalizar(categoriaAtiva)];
+            if (!termosBusca.some(t => tudoNorm.includes(t))) return false;
           }
         }
 
         if (so24h && !item.plantao_24h) return false;
 
-        if (redeAtual === "PRIVADO" && planoSel !== "TODOS_PRIVADOS") {
+        if ((redeAtual === "PRIVADO" || redeAtual === "ESPECIALISTAS") && planoSel !== "TODOS_PRIVADOS") {
           const listaPlanos = Array.isArray(item.planos_aceitos) ? item.planos_aceitos : [];
           const temPlanoExato = listaPlanos.includes(planoSel);
           const aceitaConsulta = planoSel !== "PARTICULAR" && listaPlanos.includes("Convênios (Consultar)");
@@ -1014,8 +1123,11 @@
         return nomeA.localeCompare(nomeB, "pt-BR", { sensitivity: "base", numeric: true });
       });
 
-      const nomeRede = redeAtual === "PUBLICO" ? "Rede Pública (SUS)" : "Rede Privada";
-      statusBusca.textContent = `${filtrados.length} local(is) encontrado(s) na ${nomeRede}`;
+      const nomeRede = redeAtual === "PUBLICO"
+        ? "Rede Pública (SUS)"
+        : (redeAtual === "ESPECIALISTAS" ? "Consultórios e Especialistas" : "Rede Privada");
+
+      statusBusca.textContent = `${filtrados.length} local(is) encontrado(s) em ${nomeRede}`;
 
       if (!filtrados.length) {
         listaResultados.innerHTML = `
@@ -1027,17 +1139,23 @@
 
       listaResultados.innerHTML = filtrados.map(item => {
         const ehPub = isEstabelecimentoPublico(item);
+        const ehEsp = redeAtual === "ESPECIALISTAS";
         const planos = Array.isArray(item.planos_aceitos) ? item.planos_aceitos : (ehPub ? ["SUS"] : ["PARTICULAR"]);
         const rota = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(item.nome + " " + item.endereco + " " + item.cidade)}`;
         const foneLimpo = String(item.telefone || "").replace(/\D/g, "");
+
+        const classeTag = ehPub ? "tag-pub" : (ehEsp ? "tag-esp" : "tag-priv");
+        const rotuloTag = ehPub
+          ? "🏛️ Rede Pública (SUS)"
+          : (ehEsp ? "👨‍⚕️ Consultório / Especialista" : "🏥 Rede Privada");
 
         return `
           <article class="place-card">
             <div class="place-top">
               <div>
                 <div class="place-name">${item.nome}</div>
-                <div class="place-cat ${ehPub ? "tag-pub" : "tag-priv"}">
-                  ${ehPub ? "🏛️ Rede Pública (SUS)" : "🏥 Rede Privada"} • ${String(item.categoria || "").replace("_", " / ")}
+                <div class="place-cat ${classeTag}">
+                  ${rotuloTag} • ${String(item.subcategoria || item.categoria || "").replace("_", " / ")}
                 </div>
               </div>
               <span class="badge ${item.plantao_24h ? "b-24h" : "b-std"}">
@@ -1083,6 +1201,16 @@
     /* =====================================================================
        BLOCO 10: CADASTRO ÚNICO, PERFIL, GPS E EVENTOS DE CLIQUE (JS)
        ===================================================================== */
+    function aplicarPlanoPadraoNoFiltro() {
+      const sel = document.getElementById("planoFiltro");
+      if (planoUsuarioAtual && planoUsuarioAtual !== "Nenhum") {
+        const existeOpcao = Array.from(sel.options).some(opt => opt.value === planoUsuarioAtual);
+        sel.value = existeOpcao ? planoUsuarioAtual : "TODOS_PRIVADOS";
+      } else {
+        sel.value = "TODOS_PRIVADOS";
+      }
+    }
+
     function iniciarSessaoUsuario() {
       const salvo = localStorage.getItem("minha_saude_usuario");
       if (!salvo) {
@@ -1092,6 +1220,8 @@
       }
 
       const u = JSON.parse(salvo);
+      planoUsuarioAtual = u.plano_saude || "Nenhum";
+
       document.getElementById("telaEntrada").style.display = "none";
       document.getElementById("appPrincipal").style.display = "flex";
       document.getElementById("headerUserInfo").textContent = `${u.nome} • ${u.cidade}/${u.uf}`;
@@ -1105,7 +1235,11 @@
       document.getElementById("editUf").value = u.uf || "AM";
       document.getElementById("editCidade").value = u.cidade || "";
       document.getElementById("editPlano").value = u.plano_saude || "Nenhum";
+      document.getElementById("editContatoEmergencia").value = u.contato_emergencia || "";
+      document.getElementById("editAlergias").value = u.alergias || "";
+      document.getElementById("editMedicamentos").value = u.medicamentos_continuos || "";
 
+      aplicarPlanoPadraoNoFiltro();
       carregarCidades(u.uf).then(() => buscarEstabelecimentos());
     }
 
@@ -1115,6 +1249,9 @@
       const uf = document.getElementById("cadUf").value;
       const cidade = document.getElementById("cadCidade").value.trim();
       const plano_saude = document.getElementById("cadPlano").value;
+      const contato_emergencia = document.getElementById("cadContatoEmergencia").value.trim();
+      const alergias = document.getElementById("cadAlergias").value.trim();
+      const medicamentos_continuos = document.getElementById("cadMedicamentos").value.trim();
       const msg = document.getElementById("msgCadastro");
 
       if (!nome || !celular || !uf || !cidade) {
@@ -1126,10 +1263,22 @@
       msg.style.color = "#0f766e";
       msg.textContent = "Salvando e abrindo o app...";
 
-      const registro = { nome, celular, uf, cidade, plano_saude };
-      await db.from("usuarios_minha_saude").upsert(registro, { onConflict: "celular" });
+      const registroLocal = {
+        nome,
+        celular,
+        uf,
+        cidade,
+        plano_saude,
+        contato_emergencia,
+        alergias,
+        medicamentos_continuos
+      };
 
-      localStorage.setItem("minha_saude_usuario", JSON.stringify(registro));
+      try {
+        await db.from("usuarios_minha_saude").upsert({ nome, celular, uf, cidade, plano_saude }, { onConflict: "celular" });
+      } catch {}
+
+      localStorage.setItem("minha_saude_usuario", JSON.stringify(registroLocal));
       iniciarSessaoUsuario();
     });
 
@@ -1139,6 +1288,9 @@
       const uf = document.getElementById("editUf").value;
       const cidade = document.getElementById("editCidade").value.trim();
       const plano_saude = document.getElementById("editPlano").value;
+      const contato_emergencia = document.getElementById("editContatoEmergencia").value.trim();
+      const alergias = document.getElementById("editAlergias").value.trim();
+      const medicamentos_continuos = document.getElementById("editMedicamentos").value.trim();
       const msg = document.getElementById("msgPerfil");
 
       if (!nome || !celular || !uf || !cidade) {
@@ -1147,9 +1299,22 @@
         return;
       }
 
-      const registro = { nome, celular, uf, cidade, plano_saude };
-      await db.from("usuarios_minha_saude").upsert(registro, { onConflict: "celular" });
-      localStorage.setItem("minha_saude_usuario", JSON.stringify(registro));
+      const registroLocal = {
+        nome,
+        celular,
+        uf,
+        cidade,
+        plano_saude,
+        contato_emergencia,
+        alergias,
+        medicamentos_continuos
+      };
+
+      try {
+        await db.from("usuarios_minha_saude").upsert({ nome, celular, uf, cidade, plano_saude }, { onConflict: "celular" });
+      } catch {}
+
+      localStorage.setItem("minha_saude_usuario", JSON.stringify(registroLocal));
 
       msg.style.color = "#0f766e";
       msg.textContent = "Cadastro atualizado com sucesso!";
@@ -1160,25 +1325,28 @@
       }, 900);
     });
 
-    document.getElementById("tabPublico").addEventListener("click", () => {
-      redeAtual = "PUBLICO";
-      document.getElementById("tabPublico").className = "seg-btn active-publico";
-      document.getElementById("tabPrivado").className = "seg-btn";
-      document.getElementById("boxFiltroPlano").style.display = "none";
-      categoriaAtiva = "TODOS";
-      renderizarCategoriasPorRede();
-      renderizarLista();
-    });
+    function ativarAbaRede(novaRede) {
+      redeAtual = novaRede;
+      document.getElementById("tabPublico").className = novaRede === "PUBLICO" ? "seg-btn active-publico" : "seg-btn";
+      document.getElementById("tabPrivado").className = novaRede === "PRIVADO" ? "seg-btn active-privado" : "seg-btn";
+      document.getElementById("tabEspecialistas").className = novaRede === "ESPECIALISTAS" ? "seg-btn active-especialista" : "seg-btn";
 
-    document.getElementById("tabPrivado").addEventListener("click", () => {
-      redeAtual = "PRIVADO";
-      document.getElementById("tabPrivado").className = "seg-btn active-privado";
-      document.getElementById("tabPublico").className = "seg-btn";
-      document.getElementById("boxFiltroPlano").style.display = "block";
+      const usaPlano = novaRede === "PRIVADO" || novaRede === "ESPECIALISTAS";
+      document.getElementById("boxFiltroPlano").style.display = usaPlano ? "block" : "none";
+      if (usaPlano) aplicarPlanoPadraoNoFiltro();
+
+      document.getElementById("buscaTexto").placeholder = novaRede === "ESPECIALISTAS"
+        ? "Ex: Cardiologista, Pneumologista, Dr. João..."
+        : "Ex: UPA, Hospital, Clínica, Dentista...";
+
       categoriaAtiva = "TODOS";
       renderizarCategoriasPorRede();
       renderizarLista();
-    });
+    }
+
+    document.getElementById("tabPublico").addEventListener("click", () => ativarAbaRede("PUBLICO"));
+    document.getElementById("tabPrivado").addEventListener("click", () => ativarAbaRede("PRIVADO"));
+    document.getElementById("tabEspecialistas").addEventListener("click", () => ativarAbaRede("ESPECIALISTAS"));
 
     function abrirTelaNav(qual) {
       document.getElementById("viewInicio").style.display = qual === "inicio" ? "block" : "none";
