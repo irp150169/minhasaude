@@ -1,4 +1,4 @@
-<!-- PPT 010 — index.html (Minha Saúde) -->
+<!-- PPT 012 — index.html (Minha Saúde) -->
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -1132,7 +1132,9 @@
       const textoCheck = `${nomeNorm} ${subNorm}`;
       const planos = Array.isArray(item.planos_aceitos) ? item.planos_aceitos : [];
       const palavrasPublicas = [
-        "sus", "upa", "ubs", "caic", "usf", "ama ", "cis ", "cer ", "caps",
+        "sus", "upa", "ubs", "caic", "caimi", "ada rodrigues viana", "ses-am", "ses am",
+        "centro de parto", "centro de parto normal", "cpn", "cpni", "casa de parto",
+        "usf", "ama ", "cis ", "cer ", "caps",
         "unidade basica", "unidade de saude", "unidade mista", "saude da familia",
         "posto de saude", "centro de saude", "ambulatorio", "araujo lima",
         "municipal", "estadual", "federal", "publico", "prefeitura", "secretaria",
@@ -1148,6 +1150,7 @@
     }
 
     function isOdontologia(item) {
+      if (isEstabelecimentoPublico(item)) return false;
       const catItem = String(item.categoria || "").toUpperCase();
       const tudoNorm = normalizar(`${item.nome} ${item.subcategoria} ${catItem}`);
       return catItem === "DENTISTA" || catItem === "ODONTOLOGIA" || tudoNorm.includes("odonto") || tudoNorm.includes("dentist") || tudoNorm.includes("ortodont");
