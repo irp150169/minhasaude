@@ -1,4 +1,4 @@
-<!-- PPT 012 — index.html (Minha Saúde) -->
+<!-- PPT 013 — index.html (Minha Saúde) -->
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -450,6 +450,12 @@
       gap: 8px;
       margin-top: 12px;
     }
+    .transport-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-top: 12px;
+    }
     .btn-uber {
       background: #0f172a;
       color: #ffffff;
@@ -528,22 +534,26 @@
 
     .place-btns {
       display: flex;
-      gap: 8px;
+      gap: 6px;
       margin-top: 12px;
+      flex-wrap: wrap;
     }
     .btn-link {
       flex: 1;
-      height: 42px;
+      min-width: 92px;
+      height: 40px;
+      padding: 0 6px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      gap: 4px;
       text-decoration: none;
-      border-radius: 12px;
-      font-size: 0.88rem;
+      border-radius: 11px;
+      font-size: 0.82rem;
       font-weight: 900;
       border: none;
       cursor: pointer;
+      white-space: nowrap;
     }
     .btn-call { background: #16a34a; color: #fff; }
     .btn-route { background: #0284c7; color: #fff; }
@@ -1099,7 +1109,7 @@
     const listaResultados = document.getElementById("listaResultados");
 
     /* =====================================================================
-       BLOCO 6: CLASSIFICAÇÃO E UTILITÁRIOS (JS)
+       BLOCO 6: CLASSIFICAÇÃO, ENDEREÇO E UTILITÁRIOS (JS)
        ===================================================================== */
     function normalizar(str) {
       return String(str || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
@@ -1126,6 +1136,18 @@
       return `(${ddd}) ${parte1} ${parte2}`;
     }
 
+    function formatarEnderecoExibicao(item) {
+      const cidadeUf = `${item.cidade || ""} - ${item.uf || ""}`.trim();
+      const endLimpo = String(item.endereco || "").trim();
+      if (!endLimpo || normalizar(endLimpo) === normalizar(cidadeUf) || normalizar(endLimpo) === normalizar(item.cidade || "")) {
+        return cidadeUf ? `${cidadeUf} (endereço detalhado no mapa)` : "Endereço detalhado no mapa";
+      }
+      if (normalizar(endLimpo).includes(normalizar(cidadeUf))) {
+        return endLimpo;
+      }
+      return cidadeUf ? `${endLimpo} — ${cidadeUf}` : endLimpo;
+    }
+
     function isEstabelecimentoPublico(item) {
       const nomeNorm = normalizar(item.nome);
       const subNorm = normalizar(item.subcategoria);
@@ -1139,8 +1161,8 @@
         "posto de saude", "centro de saude", "ambulatorio", "araujo lima",
         "municipal", "estadual", "federal", "publico", "prefeitura", "secretaria",
         "pronto socorro", "pronto-socorro", "pronto atendimento", "spa ", "hps ",
-        "policlinica", "maternidade estadual", "maternidade municipal",
-        "hospital regional", "hospital geral", "fundacao", "hospital universitario",
+        "policlinica", "maternidade", "hospital regional", "hospital geral",
+        "fundacao", "hospital universitario", "alfredo da mata", "fuham",
         "getulio vargas", "28 de agosto", "joao lucio", "platao araujo",
         "delphina", "francisca mendes", "adriano jorge", "chapota"
       ];
@@ -1356,7 +1378,8 @@
        BLOCO 9: COLUNA SAÚDE PÚBLICA A–Z, ESPECIALISTAS, PRIVADO E ODONTO (JS)
        ===================================================================== */
     function gerarBotoesTransporte(item) {
-      const destino = `${item.nome}, ${item.endereco}, ${item.cidade} - ${item.uf}`;
+      const endCurto = formatarEnderecoExibicao(item).replace(" (endereço detalhado no mapa)", "");
+      const destino = `${item.nome}, ${endCurto}`;
       const linkMaps = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(destino)}`;
       const linkUber = `https://m.uber.com/ul/?action=setPickup&pickup=my_location&dropoff[formatted_address]=${encodeURIComponent(destino)}`;
       const link99 = `https://99app.com/?dropoff=${encodeURIComponent(destino)}`;
@@ -1364,12 +1387,30 @@
 
       return `
         <div class="transport-grid">
-          <a class="btn-link btn-route" target="_blank" rel="noopener" href="${linkMaps}">🗺️ Rota no Mapa</a>
-          <a class="btn-link btn-uber" target="_blank" rel="noopener" href="${linkUber}">🚗 Pedir Uber</a>
-          <a class="btn-link btn-99" target="_blank" rel="noopener" href="${link99}">🚕 Pedir 99</a>
+          <a class="btn-link btn-route" target="_blank" rel="noopener" href="${linkMaps}">📍 Localização</a>
+          <a class="btn-link btn-uber" target="_blank" rel="noopener" href="${linkUber}">🚗 Uber</a>
+          <a class="btn-link btn-99" target="_blank" rel="noopener" href="${link99}">🚕 99</a>
           ${foneLimpo
             ? `<a class="btn-link btn-call" href="tel:${foneLimpo}">📞 Ligar</a>`
-            : `<a class="btn-link btn-route" target="_blank" rel="noopener" href="${linkMaps}">🧭 Outro App GPS</a>`}
+            : `<a class="btn-link btn-route" target="_blank" rel="noopener" href="${linkMaps}">🗺️ Ver no Maps</a>`}
+        </div>
+      `;
+    }
+
+    function gerarBotoesCardLocal(item) {
+      const endCurto = formatarEnderecoExibicao(item).replace(" (endereço detalhado no mapa)", "");
+      const destino = `${item.nome}, ${endCurto}`;
+      const linkMaps = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(destino)}`;
+      const linkUber = `https://m.uber.com/ul/?action=setPickup&pickup=my_location&dropoff[formatted_address]=${encodeURIComponent(destino)}`;
+      const link99 = `https://99app.com/?dropoff=${encodeURIComponent(destino)}`;
+      const foneLimpo = String(item.telefone || "").replace(/\D/g, "");
+
+      return `
+        <div class="place-btns">
+          <a class="btn-link btn-route" target="_blank" rel="noopener" href="${linkMaps}">📍 Localização</a>
+          <a class="btn-link btn-uber" target="_blank" rel="noopener" href="${linkUber}">🚗 Uber</a>
+          <a class="btn-link btn-99" target="_blank" rel="noopener" href="${link99}">🚕 99</a>
+          ${foneLimpo ? `<a class="btn-link btn-call" href="tel:${foneLimpo}">📞 Ligar</a>` : ""}
         </div>
       `;
     }
@@ -1417,7 +1458,7 @@
         ? `
           <div class="place-card" style="margin-top:10px; border-color:#0369a1; border-width:2px;">
             <div class="place-name">${localPublicoSelecionado.nome}</div>
-            <div class="place-addr">📍 ${localPublicoSelecionado.endereco} — ${localPublicoSelecionado.cidade} - ${localPublicoSelecionado.uf}</div>
+            <div class="place-addr">📍 ${formatarEnderecoExibicao(localPublicoSelecionado)}</div>
             ${gerarBotoesTransporte(localPublicoSelecionado)}
           </div>
         `
@@ -1486,7 +1527,7 @@
 
       const labelEsp = especialidadeEscolhida === "TODAS" ? "Todas (55)" : especialidadeEscolhida;
       const labelMed = medicoSelecionado ? medicoSelecionado.nome : "Selecionar";
-      const labelLoc = medicoSelecionado ? (medicoSelecionado.endereco || medicoSelecionado.cidade) : "Mapa / Uber / 99";
+      const labelLoc = medicoSelecionado ? formatarEnderecoExibicao(medicoSelecionado) : "Local / Uber / 99";
 
       let etapaConteudo = "";
 
@@ -1531,7 +1572,7 @@
                     ${med.plantao_24h ? "24H" : (med.horario || "Comercial")}
                   </span>
                 </div>
-                <div class="place-addr">${med.endereco} — ${med.cidade} - ${med.uf}</div>
+                <div class="place-addr">📍 ${formatarEnderecoExibicao(med)}</div>
                 <div class="chips">${planos.map(p => `<span class="chip chip-priv">${p}</span>`).join("")}</div>
                 <div class="place-btns">
                   <button type="button" class="btn-link btn-select-doc" data-med-idx="${idx}">
@@ -1556,7 +1597,7 @@
               <div class="place-name">${alvo.nome}</div>
               <div class="place-cat tag-esp">Consultório Médico • ${alvo.subcategoria || labelEsp}</div>
               <div class="place-addr" style="color:#0f172a; margin-top:8px;">
-                📍 ${alvo.endereco} — ${alvo.cidade} - ${alvo.uf}
+                📍 ${formatarEnderecoExibicao(alvo)}
               </div>
               ${gerarBotoesTransporte(alvo)}
             </article>
@@ -1686,8 +1727,6 @@
         const ehPub = redeAtual === "PUBLICO";
         const ehOdo = redeAtual === "ODONTO";
         const planos = Array.isArray(item.planos_aceitos) ? item.planos_aceitos : ["PARTICULAR"];
-        const rota = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(item.nome + " " + item.endereco + " " + item.cidade)}`;
-        const foneLimpo = String(item.telefone || "").replace(/\D/g, "");
 
         const classeTag = ehPub ? "tag-pub" : (ehOdo ? "tag-odo" : "tag-priv");
         const rotuloTag = ehPub ? "Rede Pública" : (ehOdo ? "Odontologia" : "Clínica / Rede Privada");
@@ -1733,13 +1772,10 @@
                 ${item.plantao_24h ? "24H" : (item.horario || "Comercial")}
               </span>
             </div>
-            <div class="place-addr">${item.endereco} — ${item.cidade} - ${item.uf}</div>
+            <div class="place-addr">📍 ${formatarEnderecoExibicao(item)}</div>
             ${chipsHtml}
             ${blocoBuscaMedicoClinica}
-            <div class="place-btns">
-              ${foneLimpo ? `<a class="btn-link btn-call" href="tel:${foneLimpo}">📞 Ligar</a>` : ""}
-              <a class="btn-link btn-route" target="_blank" rel="noopener" href="${rota}">🗺️ Rota no Mapa</a>
-            </div>
+            ${gerarBotoesCardLocal(item)}
           </article>
         `;
       }).join("");
