@@ -1,4 +1,4 @@
-<!-- PPT 001 — index.html (Minha Saúde) -->
+<!-- PPT 003 — index.html (Minha Saúde) -->
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -501,7 +501,7 @@
           </div>
           <div>
             <label for="cadCelular">Celular com DDD *</label>
-            <input id="cadCelular" type="tel" placeholder="Ex: 92999999999" />
+            <input id="cadCelular" type="tel" inputmode="numeric" maxlength="15" placeholder="(99) 9999 9999" />
           </div>
           <div class="row-2" style="margin-bottom:0;">
             <div>
@@ -536,7 +536,7 @@
           <div class="section-divider">Ficha Pessoal e Emergência (Opcional)</div>
           <div>
             <label for="cadContatoEmergencia">Contato de Emergência (Nome e Telefone)</label>
-            <input id="cadContatoEmergencia" type="text" placeholder="Ex: Maria (92) 99999-9999" />
+            <input id="cadContatoEmergencia" type="text" placeholder="Ex: Maria (92) 9999 9999" />
           </div>
           <div>
             <label for="cadAlergias">Alergias</label>
@@ -699,7 +699,7 @@
               </div>
               <div>
                 <label for="editCelular">Celular</label>
-                <input id="editCelular" type="tel" />
+                <input id="editCelular" type="tel" inputmode="numeric" maxlength="15" placeholder="(99) 9999 9999" />
               </div>
               <div class="row-2" style="margin-bottom:0;">
                 <div>
@@ -734,7 +734,7 @@
               <div class="section-divider">Ficha Pessoal e Contato de Emergência</div>
               <div>
                 <label for="editContatoEmergencia">Contato de Emergência (Nome e Telefone)</label>
-                <input id="editContatoEmergencia" type="text" placeholder="Ex: Maria (92) 99999-9999" />
+                <input id="editContatoEmergencia" type="text" placeholder="Ex: Maria (92) 9999 9999" />
               </div>
               <div>
                 <label for="editAlergias">Alergias</label>
@@ -799,6 +799,18 @@
       return String(str || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
     }
 
+    function formatarTelefoneDigitacao(valor) {
+      const digitos = String(valor || "").replace(/\D/g, "").slice(0, 11);
+      if (!digitos) return "";
+      if (digitos.length <= 2) return `(${digitos}`;
+      const ddd = digitos.slice(0, 2);
+      const resto = digitos.slice(2);
+      if (resto.length <= 4) return `(${ddd}) ${resto}`;
+      const parte1 = resto.slice(0, resto.length - 4);
+      const parte2 = resto.slice(-4);
+      return `(${ddd}) ${parte1} ${parte2}`;
+    }
+
     function isEstabelecimentoPublico(item) {
       const nomeNorm = normalizar(item.nome);
       const planos = Array.isArray(item.planos_aceitos) ? item.planos_aceitos : [];
@@ -813,6 +825,19 @@
       if (palavrasPublicas.some(p => nomeNorm.includes(p))) return true;
       if (planos.length === 1 && planos[0] === "SUS") return true;
       return false;
+    }
+
+    function isItemMedicoOuDentista(item) {
+      const catItem = String(item.categoria || "").toUpperCase();
+      const tudoNorm = normalizar(`${item.nome} ${item.subcategoria} ${catItem}`);
+      if (["MEDICO", "DENTISTA", "MEDICO_DENTISTA"].includes(catItem)) return true;
+      const termosMedDent = [
+        "dr.", "dra.", "doutor", "doutora", "medico", "cardiolog", "pneumolog",
+        "ortoped", "dermatolog", "ginecolog", "pediatr", "neurolog", "oftalmolog",
+        "otorrino", "urolog", "endocrin", "gastro", "psiquiatr", "vascular",
+        "reumatolog", "oncolog", "odont", "dentist"
+      ];
+      return termosMedDent.some(t => tudoNorm.includes(t));
     }
 
     function isConsultorioOuEspecialista(item) {
@@ -1010,10 +1035,8 @@
         opcoes = [
           { cat: "TODOS", label: "Todos Privados" },
           { cat: "HOSPITAL", label: "Hospitais" },
-          { cat: "CLINICA", label: "Clínicas e Consultórios" },
-          { cat: "EXAME", label: "Exames e Imagem" },
-          { cat: "MEDICO", label: "Médicos" },
-          { cat: "DENTISTA", label: "Dentistas" }
+          { cat: "CLINICA", label: "Clínicas Especializadas" },
+          { cat: "EXAME", label: "Exames e Imagem" }
         ];
       } else {
         opcoes = [
@@ -1052,7 +1075,10 @@
         const ehPub = isEstabelecimentoPublico(item);
 
         if (redeAtual === "PUBLICO" && !ehPub) return false;
-        if (redeAtual === "PRIVADO" && ehPub) return false;
+        if (redeAtual === "PRIVADO") {
+          if (ehPub) return false;
+          if (isItemMedicoOuDentista(item)) return false;
+        }
         if (redeAtual === "ESPECIALISTAS" && !isConsultorioOuEspecialista(item)) return false;
 
         if (categoriaAtiva !== "TODOS") {
@@ -1082,8 +1108,6 @@
               if (!termosEsp.some(t => tudoNorm.includes(t))) return false;
             }
           } else if (redeAtual === "PRIVADO") {
-            if (categoriaAtiva === "MEDICO" && catItem !== "MEDICO" && catItem !== "MEDICO_DENTISTA") return false;
-            if (categoriaAtiva === "DENTISTA" && catItem !== "DENTISTA" && !nomeItem.includes("odonto") && !nomeItem.includes("dent")) return false;
             if (categoriaAtiva === "EXAME" && catItem !== "EXAME" && !nomeItem.includes("lab") && !nomeItem.includes("imagem") && !nomeItem.includes("diagnost")) return false;
             if ((categoriaAtiva === "HOSPITAL" || categoriaAtiva === "CLINICA") && catItem !== categoriaAtiva) return false;
           } else if (redeAtual === "ESPECIALISTAS") {
@@ -1231,7 +1255,7 @@
       cidadeSelecionada = u.cidade || "";
 
       document.getElementById("editNome").value = u.nome || "";
-      document.getElementById("editCelular").value = u.celular || "";
+      document.getElementById("editCelular").value = formatarTelefoneDigitacao(u.celular || "");
       document.getElementById("editUf").value = u.uf || "AM";
       document.getElementById("editCidade").value = u.cidade || "";
       document.getElementById("editPlano").value = u.plano_saude || "Nenhum";
@@ -1242,6 +1266,12 @@
       aplicarPlanoPadraoNoFiltro();
       carregarCidades(u.uf).then(() => buscarEstabelecimentos());
     }
+
+    ["cadCelular", "editCelular"].forEach(idCampo => {
+      document.getElementById(idCampo).addEventListener("input", (e) => {
+        e.target.value = formatarTelefoneDigitacao(e.target.value);
+      });
+    });
 
     document.getElementById("btnSalvarCadastro").addEventListener("click", async () => {
       const nome = document.getElementById("cadNome").value.trim();
@@ -1337,7 +1367,7 @@
 
       document.getElementById("buscaTexto").placeholder = novaRede === "ESPECIALISTAS"
         ? "Ex: Cardiologista, Pneumologista, Dr. João..."
-        : "Ex: UPA, Hospital, Clínica, Dentista...";
+        : "Ex: UPA, Hospital, Clínica...";
 
       categoriaAtiva = "TODOS";
       renderizarCategoriasPorRede();
