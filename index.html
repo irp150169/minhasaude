@@ -25,7 +25,7 @@
       --card: #ffffff;
       --text: #0f172a;
       --muted: #64748b;
-      --border: #e2e8f0;
+      --border: #cbd5e1;
     }
 
     * {
@@ -143,7 +143,7 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 8px;
-      background: #e2e8f0;
+      background: #cbd5e1;
       padding: 6px;
       border-radius: 18px;
       margin-bottom: 14px;
@@ -156,7 +156,7 @@
       font-weight: 800;
       cursor: pointer;
       background: transparent;
-      color: var(--muted);
+      color: #334155;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -176,11 +176,11 @@
 
     .filter-card {
       background: var(--card);
-      border: 1px solid var(--border);
+      border: 1.5px solid #cbd5e1;
       border-radius: 20px;
       padding: 14px;
       margin-bottom: 14px;
-      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
     }
     .row-2 {
       display: grid;
@@ -200,7 +200,7 @@
       width: 100%;
       height: 44px;
       padding: 0 12px;
-      border: 1.5px solid var(--border);
+      border: 1.5px solid #94a3b8;
       border-radius: 12px;
       font-size: 0.94rem;
       background: #f8fafc;
@@ -258,40 +258,27 @@
     }
     .cat-tile {
       background: #ffffff;
-      border: 1.5px solid var(--border);
+      border: 2px solid #94a3b8;
       border-radius: 16px;
-      padding: 12px 10px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      cursor: pointer;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
-      text-align: left;
-    }
-    .cat-icon-box {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
-      background: #f1f5f9;
+      padding: 11px 10px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.35rem;
-      flex-shrink: 0;
+      gap: 8px;
+      cursor: pointer;
+      box-shadow: 0 3px 8px rgba(15, 23, 42, 0.08);
+      text-align: center;
     }
     .cat-label {
       font-size: 0.84rem;
       font-weight: 800;
-      color: var(--text);
+      color: #0f172a;
       line-height: 1.2;
     }
     .cat-tile.active {
       background: #0f172a;
       border-color: #0f172a;
-      box-shadow: 0 6px 14px rgba(15, 23, 42, 0.18);
-    }
-    .cat-tile.active .cat-icon-box {
-      background: rgba(255, 255, 255, 0.16);
+      box-shadow: 0 6px 14px rgba(15, 23, 42, 0.24);
     }
     .cat-tile.active .cat-label {
       color: #ffffff;
@@ -305,11 +292,11 @@
     }
     .place-card {
       background: #fff;
-      border: 1px solid var(--border);
+      border: 1.5px solid #94a3b8;
       border-radius: 18px;
       padding: 15px;
       margin-bottom: 12px;
-      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.07);
     }
     .place-top {
       display: flex;
@@ -339,7 +326,7 @@
       white-space: nowrap;
     }
     .b-24h { background: #dbeafe; color: #1d4ed8; }
-    .b-std { background: #f1f5f9; color: #475569; }
+    .b-std { background: #e2e8f0; color: #334155; }
 
     .place-addr {
       font-size: 0.86rem;
@@ -359,8 +346,8 @@
       padding: 4px 9px;
       border-radius: 8px;
     }
-    .chip-sus { background: #e0f2fe; color: #0369a1; }
-    .chip-priv { background: #ccfbf1; color: #0f766e; }
+    .chip-sus { background: #e0f2fe; color: #0369a1; border: 1px solid #7dd3fc; }
+    .chip-priv { background: #ccfbf1; color: #0f766e; border: 1px solid #5eead4; }
 
     .place-btns {
       display: flex;
@@ -384,7 +371,7 @@
 
     .sponsor-box {
       background: linear-gradient(90deg, #eff6ff, #f0fdfa);
-      border: 1.5px solid #bae6fd;
+      border: 1.5px solid #93c5fd;
       border-radius: 16px;
       padding: 12px 14px;
       margin-bottom: 12px;
@@ -397,15 +384,15 @@
       max-width: 480px;
       height: 72px;
       background: #ffffff;
-      border-top: 1px solid var(--border);
+      border-top: 1.5px solid #94a3b8;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       padding: 6px 8px;
       z-index: 150;
-      box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.08);
+      box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.1);
     }
     .nav-item {
-      border: none;
+      border: 1px solid transparent;
       background: transparent;
       border-radius: 14px;
       display: flex;
@@ -421,11 +408,13 @@
     .nav-icon { font-size: 1.45rem; line-height: 1; }
     .nav-item.active {
       background: var(--primary-soft);
+      border-color: #5eead4;
       color: var(--primary-dark);
     }
     .nav-sos { color: var(--danger); }
     .nav-sos.active {
       background: var(--danger-soft);
+      border-color: #fca5a5;
       color: var(--danger);
     }
 
@@ -454,7 +443,7 @@
     }
     .sos-card {
       background: #fef2f2;
-      border: 1.5px solid #fecaca;
+      border: 1.5px solid #f87171;
       border-radius: 18px;
       padding: 14px 10px;
       text-align: center;
@@ -748,21 +737,21 @@
       return String(str || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
     }
 
-   function isEstabelecimentoPublico(item) {
-  const nomeNorm = normalizar(item.nome);
-  const planos = Array.isArray(item.planos_aceitos) ? item.planos_aceitos : [];
-  const palavrasPublicas = [
-    "sus", "upa", "ubs", "unidade basica", "saude da familia", "ambulatorio",
-    "araujo lima", "municipal", "estadual", "federal", "publico",
-    "pronto socorro", "pronto-socorro", "spa ", "policlinica", "maternidade estadual",
-    "maternidade municipal", "fundacao", "hospital universitario", "getulio vargas",
-    "28 de agosto", "joao lucio", "platao araujo", "delphina", "francisca mendes",
-    "adriano jorge", "chapota", "hps "
-  ];
-  if (palavrasPublicas.some(p => nomeNorm.includes(p))) return true;
-  if (planos.length === 1 && planos[0] === "SUS") return true;
-  return false;
-}
+    function isEstabelecimentoPublico(item) {
+      const nomeNorm = normalizar(item.nome);
+      const planos = Array.isArray(item.planos_aceitos) ? item.planos_aceitos : [];
+      const palavrasPublicas = [
+        "sus", "upa", "ubs", "unidade basica", "saude da familia", "ambulatorio",
+        "araujo lima", "municipal", "estadual", "federal", "publico",
+        "pronto socorro", "pronto-socorro", "spa ", "policlinica", "maternidade estadual",
+        "maternidade municipal", "fundacao", "hospital universitario", "getulio vargas",
+        "28 de agosto", "joao lucio", "platao araujo", "delphina", "francisca mendes",
+        "adriano jorge", "chapota", "hps "
+      ];
+      if (palavrasPublicas.some(p => nomeNorm.includes(p))) return true;
+      if (planos.length === 1 && planos[0] === "SUS") return true;
+      return false;
+    }
 
     /* =====================================================================
        BLOCO 7: ESTADOS E CIDADES VIA IBGE (JS)
@@ -923,40 +912,41 @@
        BLOCO 9: RENDERIZAÇÃO DOS CARTÕES E PATROCINADORES (JS)
        ===================================================================== */
     function renderizarCategoriasPorRede() {
-  const grid = document.getElementById("categoriasGrid");
-  const opcoes = redeAtual === "PUBLICO"
-    ? [
-        { cat: "URGENCIA", label: "Urgência / Emergência" },
-        { cat: "UPA", label: "UPAs" },
-        { cat: "UBS", label: "UBS" },
-        { cat: "POLICLINICA", label: "Policlínicas e Clínicas" },
-        { cat: "IMAGEM", label: "Exames de Imagem" },
-        { cat: "LABORATORIO", label: "Exames Laboratoriais" },
-        { cat: "ESPECIALIZADO", label: "CAPS / Especializados" }
-      ]
-    : [
-        { cat: "TODOS", label: "Todos Privados" },
-        { cat: "HOSPITAL", label: "Hospitais" },
-        { cat: "CLINICA", label: "Clínicas e Consultórios" },
-        { cat: "EXAME", label: "Exames e Imagem" },
-        { cat: "MEDICO", label: "Médicos" },
-        { cat: "DENTISTA", label: "Dentistas" }
-      ];
+      const grid = document.getElementById("categoriasGrid");
+      const opcoes = redeAtual === "PUBLICO"
+        ? [
+            { cat: "URGENCIA", label: "Urgência / Emergência" },
+            { cat: "UPA", label: "UPAs" },
+            { cat: "UBS", label: "UBS" },
+            { cat: "POLICLINICA", label: "Policlínicas e Clínicas" },
+            { cat: "IMAGEM", label: "Exames de Imagem" },
+            { cat: "LABORATORIO", label: "Exames Laboratoriais" },
+            { cat: "ESPECIALIZADO", label: "CAPS / Especializados" }
+          ]
+        : [
+            { cat: "TODOS", label: "Todos Privados" },
+            { cat: "HOSPITAL", label: "Hospitais" },
+            { cat: "CLINICA", label: "Clínicas e Consultórios" },
+            { cat: "EXAME", label: "Exames e Imagem" },
+            { cat: "MEDICO", label: "Médicos" },
+            { cat: "DENTISTA", label: "Dentistas" }
+          ];
 
-  grid.innerHTML = opcoes.map(op => `
-    <button type="button" class="cat-tile ${categoriaAtiva === op.cat ? "active" : ""}" data-cat="${op.cat}" style="justify-content:center; padding:10px 8px;">
-      <span class="cat-label">${op.label}</span>
-    </button>
-  `).join("");
+      grid.innerHTML = opcoes.map(op => `
+        <button type="button" class="cat-tile ${categoriaAtiva === op.cat ? "active" : ""}" data-cat="${op.cat}">
+          <span class="cat-label">${op.label}</span>
+        </button>
+      `).join("");
 
-  grid.querySelectorAll(".cat-tile").forEach(btn => {
-    btn.addEventListener("click", () => {
-      categoriaAtiva = btn.dataset.cat;
-      renderizarCategoriasPorRede();
-      renderizarLista();
-    });
-  });
-}
+      grid.querySelectorAll(".cat-tile").forEach(btn => {
+        btn.addEventListener("click", () => {
+          categoriaAtiva = btn.dataset.cat;
+          renderizarCategoriasPorRede();
+          renderizarLista();
+        });
+      });
+    }
+
     function renderizarLista() {
       const planoSel = document.getElementById("planoFiltro").value;
       const texto = normalizar(document.getElementById("buscaTexto").value);
@@ -969,12 +959,37 @@
         if (redeAtual === "PRIVADO" && ehPub) return false;
 
         if (categoriaAtiva !== "TODOS") {
-          const catItem = item.categoria || "";
+          const catItem = String(item.categoria || "").toUpperCase();
+          const subItem = normalizar(item.subcategoria);
           const nomeItem = normalizar(item.nome);
-          if (categoriaAtiva === "MEDICO" && catItem !== "MEDICO" && catItem !== "MEDICO_DENTISTA") return false;
-          if (categoriaAtiva === "DENTISTA" && catItem !== "DENTISTA" && !nomeItem.includes("odonto") && !nomeItem.includes("dent")) return false;
-          if (categoriaAtiva === "EXAME" && catItem !== "EXAME" && !nomeItem.includes("lab") && !nomeItem.includes("imagem") && !nomeItem.includes("diagnost")) return false;
-          if ((categoriaAtiva === "HOSPITAL" || categoriaAtiva === "CLINICA") && catItem !== categoriaAtiva) return false;
+          const tudoNorm = `${nomeItem} ${subItem} ${normalizar(catItem)}`;
+
+          if (redeAtual === "PUBLICO") {
+            if (categoriaAtiva === "UPA") {
+              if (!tudoNorm.includes("upa") && !tudoNorm.includes("pronto atendimento")) return false;
+            } else if (categoriaAtiva === "UBS") {
+              if (!tudoNorm.includes("ubs") && !tudoNorm.includes("unidade basica") && !tudoNorm.includes("saude da familia") && !tudoNorm.includes("posto de saude")) return false;
+            } else if (categoriaAtiva === "URGENCIA") {
+              const termosUrg = ["28 de agosto", "joao lucio", "platao araujo", "delphina", "francisca mendes", "adriano jorge", "getulio vargas", "pronto socorro", "pronto-socorro", "urgencia", "emergencia", "spa ", "hps ", "maternidade"];
+              if (!termosUrg.some(t => tudoNorm.includes(t)) && catItem !== "HOSPITAL") return false;
+            } else if (categoriaAtiva === "POLICLINICA") {
+              if (!tudoNorm.includes("policlinica") && !tudoNorm.includes("clinica") && !tudoNorm.includes("ambulatorio") && !tudoNorm.includes("araujo lima")) return false;
+            } else if (categoriaAtiva === "IMAGEM") {
+              const termosImg = ["imagem", "raio-x", "raio x", "tomografia", "ressonancia", "ultrassom", "ecografia", "mamografia"];
+              if (!termosImg.some(t => tudoNorm.includes(t))) return false;
+            } else if (categoriaAtiva === "LABORATORIO") {
+              const termosLab = ["laboratorio", "exame", "analise", "coleta", "patologia", "hemocentro"];
+              if (!termosLab.some(t => tudoNorm.includes(t))) return false;
+            } else if (categoriaAtiva === "ESPECIALIZADO") {
+              const termosEsp = ["caps", "especializ", "centro de atencao", "reabilitacao", "cer ", "policlinica"];
+              if (!termosEsp.some(t => tudoNorm.includes(t))) return false;
+            }
+          } else {
+            if (categoriaAtiva === "MEDICO" && catItem !== "MEDICO" && catItem !== "MEDICO_DENTISTA") return false;
+            if (categoriaAtiva === "DENTISTA" && catItem !== "DENTISTA" && !nomeItem.includes("odonto") && !nomeItem.includes("dent")) return false;
+            if (categoriaAtiva === "EXAME" && catItem !== "EXAME" && !nomeItem.includes("lab") && !nomeItem.includes("imagem") && !nomeItem.includes("diagnost")) return false;
+            if ((categoriaAtiva === "HOSPITAL" || categoriaAtiva === "CLINICA") && catItem !== categoriaAtiva) return false;
+          }
         }
 
         if (so24h && !item.plantao_24h) return false;
@@ -992,18 +1007,13 @@
         }
         return true;
       });
-      
-       filtrados.sort((a, b) => {
-  const espA = normalizar(a.subcategoria || a.categoria || "");
-  const espB = normalizar(b.subcategoria || b.categoria || "");
-  const cmpEsp = espA.localeCompare(espB, "pt-BR", { sensitivity: "base", numeric: true });
-  if (cmpEsp !== 0) return cmpEsp;
 
-  const nomeA = String(a.nome || "").trim();
-  const nomeB = String(b.nome || "").trim();
-  return nomeA.localeCompare(nomeB, "pt-BR", { sensitivity: "base", numeric: true });
-});
-      
+      filtrados.sort((a, b) => {
+        const nomeA = String(a.nome || "").trim();
+        const nomeB = String(b.nome || "").trim();
+        return nomeA.localeCompare(nomeB, "pt-BR", { sensitivity: "base", numeric: true });
+      });
+
       const nomeRede = redeAtual === "PUBLICO" ? "Rede Pública (SUS)" : "Rede Privada";
       statusBusca.textContent = `${filtrados.length} local(is) encontrado(s) na ${nomeRede}`;
 
@@ -1027,7 +1037,7 @@
               <div>
                 <div class="place-name">${item.nome}</div>
                 <div class="place-cat ${ehPub ? "tag-pub" : "tag-priv"}">
-                  ${ehPub ? "🏛️ Rede Pública (SUS)" : "🏥 Rede Privada"} • ${item.categoria.replace("_", " / ")}
+                  ${ehPub ? "🏛️ Rede Pública (SUS)" : "🏥 Rede Privada"} • ${String(item.categoria || "").replace("_", " / ")}
                 </div>
               </div>
               <span class="badge ${item.plantao_24h ? "b-24h" : "b-std"}">
@@ -1155,18 +1165,18 @@
       document.getElementById("tabPublico").className = "seg-btn active-publico";
       document.getElementById("tabPrivado").className = "seg-btn";
       document.getElementById("boxFiltroPlano").style.display = "none";
-     categoriaAtiva = "TODOS";
-     renderizarCategoriasPorRede();
-     renderizarLista();
+      categoriaAtiva = "TODOS";
+      renderizarCategoriasPorRede();
+      renderizarLista();
     });
 
     document.getElementById("tabPrivado").addEventListener("click", () => {
       redeAtual = "PRIVADO";
       document.getElementById("tabPrivado").className = "seg-btn active-privado";
-      categoriaAtiva = "TODOS";
-   renderizarCategoriasPorRede();
       document.getElementById("tabPublico").className = "seg-btn";
       document.getElementById("boxFiltroPlano").style.display = "block";
+      categoriaAtiva = "TODOS";
+      renderizarCategoriasPorRede();
       renderizarLista();
     });
 
@@ -1183,15 +1193,6 @@
     document.getElementById("navInicio").addEventListener("click", () => abrirTelaNav("inicio"));
     document.getElementById("navSos").addEventListener("click", () => abrirTelaNav("sos"));
     document.getElementById("navPerfil").addEventListener("click", () => abrirTelaNav("perfil"));
-
-    document.querySelectorAll(".cat-tile").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".cat-tile").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        categoriaAtiva = btn.dataset.cat;
-        renderizarLista();
-      });
-    });
 
     document.getElementById("btnGps").addEventListener("click", () => {
       if (!navigator.geolocation) return;
@@ -1235,6 +1236,7 @@
     document.getElementById("planoFiltro").addEventListener("change", renderizarLista);
     document.getElementById("buscaTexto").addEventListener("input", renderizarLista);
     document.getElementById("somente24h").addEventListener("change", renderizarLista);
+
     renderizarCategoriasPorRede();
     carregarEstados().then(() => {
       carregarCidades("AM").then(() => {
