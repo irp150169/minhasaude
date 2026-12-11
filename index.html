@@ -1421,4 +1421,33 @@
     });
 
     ufSelect.addEventListener("change", async () => {
-      cidadeSelecion
+      cidadeSelecionada = "";
+      cidadeInput.value = "";
+      await carregarCidades(ufSelect.value);
+    });
+
+    cidadeInput.addEventListener("input", () => {
+      cidadeSelecionada = "";
+      mostrarSugestoes();
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!e.target.closest("#cidadeInput") && !e.target.closest("#cidadeSugestoes")) {
+        cidadeSugestoes.style.display = "none";
+      }
+    });
+
+    document.getElementById("btnBuscarAgora").addEventListener("click", buscarEstabelecimentos);
+    document.getElementById("planoFiltro").addEventListener("change", renderizarLista);
+    document.getElementById("buscaTexto").addEventListener("input", renderizarLista);
+    document.getElementById("somente24h").addEventListener("change", renderizarLista);
+
+    renderizarCategoriasPorRede();
+    carregarEstados().then(() => {
+      carregarCidades("AM").then(() => {
+        iniciarSessaoUsuario();
+      });
+    });
+  </script>
+</body>
+</html>
