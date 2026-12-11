@@ -1,4 +1,4 @@
-<!-- PPT 004 — index.html (Minha Saúde) -->
+<!-- PPT 005 — index.html (Minha Saúde) -->
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -363,7 +363,6 @@
       padding: 4px 9px;
       border-radius: 8px;
     }
-    .chip-sus { background: #e0f2fe; color: #0369a1; border: 1px solid #7dd3fc; }
     .chip-priv { background: #ccfbf1; color: #0f766e; border: 1px solid #5eead4; }
 
     .place-btns {
@@ -516,7 +515,7 @@
           <div>
             <label for="cadPlano">Plano de Saúde (Opcional)</label>
             <select id="cadPlano">
-              <option value="Nenhum">Não tenho plano (Uso SUS ou Particular)</option>
+              <option value="Nenhum">Não tenho plano (Uso Rede Pública ou Particular)</option>
               <option value="GEAP">GEAP</option>
               <option value="Unimed">Unimed</option>
               <option value="Bradesco Saúde">Bradesco Saúde</option>
@@ -574,7 +573,7 @@
           <div class="segment-tabs">
             <button type="button" class="seg-btn active-publico" id="tabPublico">
               <span class="seg-icon">🏛️</span>
-              <span>Rede Pública (SUS)</span>
+              <span>Rede Pública</span>
             </button>
             <button type="button" class="seg-btn" id="tabPrivado">
               <span class="seg-icon">🏥</span>
@@ -680,7 +679,7 @@
             <div class="sos-card">
               <div class="sos-num">136</div>
               <strong>Disque Saúde</strong>
-              <p style="font-size:0.8rem; margin:4px 0 10px;">Informações do SUS</p>
+              <p style="font-size:0.8rem; margin:4px 0 10px;">Informações de Saúde</p>
               <a class="btn-link btn-call" href="tel:136">📞 Ligar 136</a>
             </div>
           </div>
@@ -714,7 +713,7 @@
               <div>
                 <label for="editPlano">Plano de Saúde</label>
                 <select id="editPlano">
-                  <option value="Nenhum">Não tenho plano (Uso SUS ou Particular)</option>
+                  <option value="Nenhum">Não tenho plano (Uso Rede Pública ou Particular)</option>
                   <option value="GEAP">GEAP</option>
                   <option value="Unimed">Unimed</option>
                   <option value="Bradesco Saúde">Bradesco Saúde</option>
@@ -813,16 +812,21 @@
 
     function isEstabelecimentoPublico(item) {
       const nomeNorm = normalizar(item.nome);
+      const subNorm = normalizar(item.subcategoria);
+      const textoCheck = `${nomeNorm} ${subNorm}`;
       const planos = Array.isArray(item.planos_aceitos) ? item.planos_aceitos : [];
       const palavrasPublicas = [
-        "sus", "upa", "ubs", "caic", "unidade basica", "saude da familia", "ambulatorio",
-        "araujo lima", "municipal", "estadual", "federal", "publico",
-        "pronto socorro", "pronto-socorro", "spa ", "policlinica", "maternidade estadual",
-        "maternidade municipal", "fundacao", "hospital universitario", "getulio vargas",
-        "28 de agosto", "joao lucio", "platao araujo", "delphina", "francisca mendes",
-        "adriano jorge", "chapota", "hps "
+        "sus", "upa", "ubs", "caic", "usf", "ama ", "cis ", "cer ", "caps",
+        "unidade basica", "unidade de saude", "unidade mista", "saude da familia",
+        "posto de saude", "centro de saude", "ambulatorio", "araujo lima",
+        "municipal", "estadual", "federal", "publico", "prefeitura", "secretaria",
+        "pronto socorro", "pronto-socorro", "pronto atendimento", "spa ", "hps ",
+        "policlinica", "maternidade estadual", "maternidade municipal",
+        "hospital regional", "hospital geral", "fundacao", "hospital universitario",
+        "getulio vargas", "28 de agosto", "joao lucio", "platao araujo",
+        "delphina", "francisca mendes", "adriano jorge", "chapota"
       ];
-      if (palavrasPublicas.some(p => nomeNorm.includes(p))) return true;
+      if (palavrasPublicas.some(p => textoCheck.includes(p))) return true;
       if (planos.length === 1 && planos[0] === "SUS") return true;
       return false;
     }
@@ -932,7 +936,7 @@
       }
 
       const nomeFrente = redeAtual === "PUBLICO"
-        ? "Rede Pública (SUS)"
+        ? "Rede Pública"
         : (redeAtual === "ESPECIALISTAS" ? "Consultórios e Especialistas" : "Rede Privada");
 
       statusBusca.textContent = `Buscando ${nomeFrente} em ${cidade}/${uf}...`;
@@ -986,7 +990,7 @@
           const bairro = t["addr:suburb"] || "";
           const endereco = [rua, num, bairro].filter(Boolean).join(", ") || `${cidade}/${uf}`;
           const is24h = (t.opening_hours === "24/7") || /upa|pronto|24h|emerg|spa |hps /i.test(t.name);
-          const ehPub = isEstabelecimentoPublico({ nome: t.name, planos_aceitos: [] });
+          const ehPub = isEstabelecimentoPublico({ nome: t.name, subcategoria: t.healthcare || "", planos_aceitos: [] });
 
           return {
             nome: t.name,
@@ -1022,14 +1026,14 @@
 
       if (redeAtual === "PUBLICO") {
         opcoes = [
-          { cat: "TODOS", label: "Todos do SUS" },
+          { cat: "TODOS", label: "Todos Públicos" },
           { cat: "URGENCIA", label: "Urgência / Emergência" },
           { cat: "UPA", label: "UPAs" },
-          { cat: "UBS", label: "UBS" },
+          { cat: "UBS", label: "UBS / Postos" },
           { cat: "POLICLINICA", label: "Policlínicas e Clínicas" },
           { cat: "IMAGEM", label: "Exames de Imagem" },
           { cat: "LABORATORIO", label: "Exames Laboratoriais" },
-          { cat: "ESPECIALIZADO", label: "CAPS / Especializados" }
+          { cat: "ESPECIALIZADO", label: "CAPS / CAIC / Especializados" }
         ];
       } else if (redeAtual === "PRIVADO") {
         opcoes = [
@@ -1091,9 +1095,10 @@
             if (categoriaAtiva === "UPA") {
               if (!tudoNorm.includes("upa") && !tudoNorm.includes("pronto atendimento")) return false;
             } else if (categoriaAtiva === "UBS") {
-              if (!tudoNorm.includes("ubs") && !tudoNorm.includes("unidade basica") && !tudoNorm.includes("saude da familia") && !tudoNorm.includes("posto de saude")) return false;
+              const termosUbs = ["ubs", "usf", "ama ", "unidade basica", "unidade de saude", "saude da familia", "posto de saude", "centro de saude"];
+              if (!termosUbs.some(t => tudoNorm.includes(t))) return false;
             } else if (categoriaAtiva === "URGENCIA") {
-              const termosUrg = ["28 de agosto", "joao lucio", "platao araujo", "delphina", "francisca mendes", "adriano jorge", "getulio vargas", "pronto socorro", "pronto-socorro", "urgencia", "emergencia", "spa ", "hps ", "maternidade"];
+              const termosUrg = ["28 de agosto", "joao lucio", "platao araujo", "delphina", "francisca mendes", "adriano jorge", "getulio vargas", "pronto socorro", "pronto-socorro", "urgencia", "emergencia", "spa ", "hps ", "maternidade", "hospital regional", "hospital geral"];
               if (!termosUrg.some(t => tudoNorm.includes(t)) && catItem !== "HOSPITAL") return false;
             } else if (categoriaAtiva === "POLICLINICA") {
               if (!tudoNorm.includes("policlinica") && !tudoNorm.includes("clinica") && !tudoNorm.includes("ambulatorio") && !tudoNorm.includes("araujo lima")) return false;
@@ -1104,7 +1109,7 @@
               const termosLab = ["laboratorio", "exame", "analise", "coleta", "patologia", "hemocentro"];
               if (!termosLab.some(t => tudoNorm.includes(t))) return false;
             } else if (categoriaAtiva === "ESPECIALIZADO") {
-              const termosEsp = ["caps", "especializ", "centro de atencao", "reabilitacao", "cer ", "policlinica"];
+              const termosEsp = ["caps", "caic", "especializ", "centro de atencao", "reabilitacao", "cer ", "cis ", "policlinica"];
               if (!termosEsp.some(t => tudoNorm.includes(t))) return false;
             }
           } else if (redeAtual === "PRIVADO") {
@@ -1148,7 +1153,7 @@
       });
 
       const nomeRede = redeAtual === "PUBLICO"
-        ? "Rede Pública (SUS)"
+        ? "Rede Pública"
         : (redeAtual === "ESPECIALISTAS" ? "Consultórios e Especialistas" : "Rede Privada");
 
       statusBusca.textContent = `${filtrados.length} local(is) encontrado(s) em ${nomeRede}`;
@@ -1164,14 +1169,18 @@
       listaResultados.innerHTML = filtrados.map(item => {
         const ehPub = isEstabelecimentoPublico(item);
         const ehEsp = redeAtual === "ESPECIALISTAS";
-        const planos = Array.isArray(item.planos_aceitos) ? item.planos_aceitos : (ehPub ? ["SUS"] : ["PARTICULAR"]);
+        const planos = Array.isArray(item.planos_aceitos) ? item.planos_aceitos : ["PARTICULAR"];
         const rota = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(item.nome + " " + item.endereco + " " + item.cidade)}`;
         const foneLimpo = String(item.telefone || "").replace(/\D/g, "");
 
         const classeTag = ehPub ? "tag-pub" : (ehEsp ? "tag-esp" : "tag-priv");
         const rotuloTag = ehPub
-          ? "🏛️ Rede Pública (SUS)"
+          ? "🏛️ Rede Pública"
           : (ehEsp ? "👨‍⚕️ Consultório / Especialista" : "🏥 Rede Privada");
+
+        const chipsHtml = ehPub
+          ? ""
+          : `<div class="chips">${planos.map(p => `<span class="chip chip-priv">${p}</span>`).join("")}</div>`;
 
         return `
           <article class="place-card">
@@ -1187,9 +1196,7 @@
               </span>
             </div>
             <div class="place-addr">${item.endereco} — ${item.cidade}/${item.uf}</div>
-            <div class="chips">
-              ${planos.map(p => `<span class="chip ${ehPub ? "chip-sus" : "chip-priv"}">${p}</span>`).join("")}
-            </div>
+            ${chipsHtml}
             <div class="place-btns">
               ${foneLimpo ? `<a class="btn-link btn-call" href="tel:${foneLimpo}">📞 Ligar</a>` : ""}
               <a class="btn-link btn-route" target="_blank" rel="noopener" href="${rota}">🗺️ Rota no Mapa</a>
@@ -1414,33 +1421,4 @@
     });
 
     ufSelect.addEventListener("change", async () => {
-      cidadeSelecionada = "";
-      cidadeInput.value = "";
-      await carregarCidades(ufSelect.value);
-    });
-
-    cidadeInput.addEventListener("input", () => {
-      cidadeSelecionada = "";
-      mostrarSugestoes();
-    });
-
-    document.addEventListener("click", (e) => {
-      if (!e.target.closest("#cidadeInput") && !e.target.closest("#cidadeSugestoes")) {
-        cidadeSugestoes.style.display = "none";
-      }
-    });
-
-    document.getElementById("btnBuscarAgora").addEventListener("click", buscarEstabelecimentos);
-    document.getElementById("planoFiltro").addEventListener("change", renderizarLista);
-    document.getElementById("buscaTexto").addEventListener("input", renderizarLista);
-    document.getElementById("somente24h").addEventListener("change", renderizarLista);
-
-    renderizarCategoriasPorRede();
-    carregarEstados().then(() => {
-      carregarCidades("AM").then(() => {
-        iniciarSessaoUsuario();
-      });
-    });
-  </script>
-</body>
-</html>
+      cidadeSelecion
